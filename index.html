@@ -21,6 +21,16 @@ button:focus-visible{outline:2px solid #0B6BFF;outline-offset:2px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#CBD5E3;border-radius:2px}
 .num{font-family:'JetBrains Mono','SF Mono',ui-monospace,'Menlo',monospace;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+@keyframes scrInFwd{from{opacity:0;transform:translate3d(24px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes scrInBack{from{opacity:0;transform:translate3d(-24px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes infoIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+/* animations play unconditionally (Safari + macOS Reduce Motion would otherwise suppress them); motion is small + brief */
+.scr-fwd{animation:scrInFwd .34s cubic-bezier(.22,.61,.36,1) both;will-change:transform,opacity}
+.scr-back{animation:scrInBack .34s cubic-bezier(.22,.61,.36,1) both;will-change:transform,opacity}
+.info-in{animation:infoIn .4s cubic-bezier(.22,.61,.36,1) both}
+.dot{transition:width .24s ease,background .24s ease}
+.dot:hover{background:#9AA4B1}
+.swipe-hint{display:none}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
@@ -39,7 +49,7 @@ button:focus-visible{outline:2px solid #0B6BFF;outline-offset:2px}
 </template>
 <div id="root"></div>
 <script type="text/babel">
-const {useState,useEffect}=React;
+const {useState,useEffect,useRef}=React;
 /* Aviation palette: azure accent + deep navy surfaces + cool greys + gold for miles */
 const R="#0B6BFF",D="#0A1A2E",BG="#F6F8FC",G1="#68727F",G2="#9AA4B1",G3="#E4E9F0",G4="#EEF2F8",GOLD="#E0A43B";
 
@@ -348,7 +358,7 @@ delivery:{title:"Заказ пластика",content:()=>(
 
 /* ========== PHONE FRAME ========== */
 
-function Phone({screenKey}){
+function Phone({screenKey,animKey,dir}){
   const s=S[screenKey]||S.offer;
   return(
     <div style={{width:276,height:560,borderRadius:40,background:"#0F1620",padding:9,boxShadow:"0 40px 80px -20px rgba(10,26,46,.35), 0 0 0 1px rgba(10,26,46,.08)",flexShrink:0,position:"relative"}}>
@@ -359,7 +369,9 @@ function Phone({screenKey}){
       <div style={{borderRadius:31,overflow:"hidden",background:"#F5F6F8",height:"100%",position:"relative"}}>
         <div style={{position:"absolute",top:8,left:"50%",transform:"translateX(-50%)",width:88,height:26,background:"#000",borderRadius:14,zIndex:5}}/>
         <div style={{paddingTop:40,height:"100%",display:"flex",flexDirection:"column"}}>
-          <ScreenShell title={s.title}>{s.content()}</ScreenShell>
+          <div key={animKey} className={dir<0?"scr-back":"scr-fwd"} style={{flex:1,minHeight:0,display:"flex",flexDirection:"column"}}>
+            <ScreenShell title={s.title}>{s.content()}</ScreenShell>
+          </div>
           <div style={{height:20,display:"flex",alignItems:"center",justifyContent:"center",background:"#F5F6F8"}}>
             <div style={{width:100,height:4,background:"#000",borderRadius:2,opacity:.85}}/>
           </div>
@@ -376,9 +388,14 @@ const AIRLINES=["S7 Airlines","Уральские авиалинии","NordStar"
 function App(){
   const[as,setAs]=useState(0);
   const[st,setSt]=useState(0);
+  const[dir,setDir]=useState(1);
   const[sm,setSm]=useState(true);
   const sc=scenarios[as],step=sc.steps[st];
+  const touch=useRef({x:0,y:0,t:0});
   useEffect(()=>{setSt(0)},[as]);
+  const go=(next,d)=>{const n=Math.max(0,Math.min(sc.steps.length-1,next));if(n!==st){setDir(d);setSt(n);}};
+  const onTS=e=>{const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY,t:Date.now()};};
+  const onTE=e=>{const t=e.changedTouches[0],dx=t.clientX-touch.current.x,dy=t.clientY-touch.current.y,dt=Date.now()-touch.current.t;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3&&dt<700){dx<0?go(st+1,1):go(st-1,-1);}};
 
   return(
 <div style={{minHeight:"100vh",background:BG,color:D}}>
@@ -441,7 +458,7 @@ function App(){
       <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:"rgba(255,255,255,.4)",marginBottom:10,fontWeight:500}}>Сценарий</div>
       <div style={{display:"inline-flex",background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.1)",borderRadius:14,padding:4,gap:2,flexWrap:"wrap",maxWidth:"100%"}}>
         {scenarios.map((s,i)=>(
-          <button key={s.id} onClick={()=>setAs(i)}
+          <button key={s.id} onClick={()=>{setDir(i>=as?1:-1);setAs(i);setSt(0);}}
             style={{background:i===as?"#fff":"transparent",color:i===as?D:"rgba(255,255,255,.7)",padding:"10px 18px",borderRadius:10,fontSize:13,fontWeight:600,letterSpacing:"-.01em",transition:"all .18s",display:"flex",alignItems:"center",gap:8}}>
             <span style={{display:"inline-flex",width:18,height:18,alignItems:"center",justifyContent:"center",borderRadius:"50%",background:i===as?D:"rgba(255,255,255,.12)",color:i===as?"#fff":"rgba(255,255,255,.8)",fontSize:10,fontWeight:700}} className="num">{i+1}</span>
             {s.label}
@@ -468,7 +485,7 @@ function App(){
       {sc.steps.map((s,i)=>{
         const active=i===st, past=i<st;
         return(
-          <button key={i} onClick={()=>setSt(i)}
+          <button key={i} onClick={()=>go(i,i>=st?1:-1)}
             style={{textAlign:"left",padding:"10px 8px 0 0",borderTop:`2px solid ${active?R:past?D:G3}`,marginTop:-1,transition:"all .18s",background:"transparent"}}>
             <div style={{fontSize:11,fontWeight:600,color:active?R:past?D:G2,letterSpacing:".02em",marginBottom:4}} className="num">
               {String(i+1).padStart(2,"0")}
@@ -483,9 +500,25 @@ function App(){
 
   {/* work area */}
   <section style={{display:"grid",gridTemplateColumns:"auto 1fr",gap:56,alignItems:"start"}} className="work-grid">
-    <div style={{display:"flex",justifyContent:"center"}}><Phone screenKey={step.screen}/></div>
+    <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:16}}>
+      <div onTouchStart={onTS} onTouchEnd={onTE} style={{touchAction:"pan-y",userSelect:"none"}}>
+        <Phone screenKey={step.screen} animKey={as+"-"+st} dir={dir}/>
+      </div>
+      <div style={{display:"flex",alignItems:"center",gap:7}} role="tablist" aria-label="Шаги">
+        {sc.steps.map((_,i)=>(
+          <button key={i} onClick={()=>go(i,i>=st?1:-1)} aria-label={"Шаг "+(i+1)} aria-selected={i===st}
+            className="dot" style={{height:6,width:i===st?22:6,borderRadius:3,background:i===st?R:G3,padding:0,border:"none",cursor:"pointer"}}/>
+        ))}
+      </div>
+      <div className="swipe-hint" style={{alignItems:"center",gap:8,color:G2,fontSize:11,fontWeight:500,letterSpacing:".02em"}}>
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M8.5 3L4.5 7l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        Свайп для навигации
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M5.5 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      </div>
+    </div>
 
     <div style={{minWidth:0,paddingTop:8}}>
+      <div key={as+"-"+st} className="info-in">
       <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:18,flexWrap:"wrap"}}>
         <span style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:G1,fontWeight:600}}>Шаг {st+1}</span>
         <span style={{width:3,height:3,borderRadius:"50%",background:G2}}/>
@@ -524,15 +557,16 @@ function App(){
           </div>
         </div>
       </div>)}
+      </div>
 
       {/* nav */}
       <div style={{display:"flex",gap:8,marginTop:32}}>
-        <button disabled={st===0} onClick={()=>setSt(p=>p-1)}
+        <button disabled={st===0} onClick={()=>go(st-1,-1)}
           style={{display:"flex",alignItems:"center",gap:8,padding:"12px 20px",border:"1px solid "+G3,borderRadius:10,fontSize:13,fontWeight:600,color:st===0?G2:D,background:"#fff",cursor:st===0?"default":"pointer",transition:"all .18s",opacity:st===0?.5:1}}>
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8.5 3L4.5 7l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
           Назад
         </button>
-        <button disabled={st===sc.steps.length-1} onClick={()=>setSt(p=>p+1)}
+        <button disabled={st===sc.steps.length-1} onClick={()=>go(st+1,1)}
           style={{display:"flex",alignItems:"center",gap:8,padding:"12px 22px",border:"none",borderRadius:10,fontSize:13,fontWeight:600,color:"#fff",background:st===sc.steps.length-1?G2:R,cursor:st===sc.steps.length-1?"default":"pointer",transition:"all .18s"}}>
           Далее
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.5 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -595,6 +629,7 @@ function App(){
 }
 @media (max-width: 900px){
   .work-grid{grid-template-columns: 1fr !important; gap: 36px !important;}
+  .swipe-hint{display: inline-flex !important;}
   .benefits-grid{grid-template-columns: repeat(2, minmax(0, 1fr)) !important;}
   .benefit-cell:nth-child(3n){border-right: 1px solid ${G3} !important;}
   .benefit-cell:nth-child(2n){border-right: none !important;}
