@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Авиа Pay — Customer Journey Map</title>
+<meta name="description" content="Интерактивный клиентский путь продукта Авиа Pay для авиакомпаний-партнёров Альфа-Банка">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B6BFF'/><path transform='translate(4,4)' d='M21,16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10,2.67,10,3.5V9l-8,5v2l8-2.5V19l-2,1.5V22l3.5-1,3.5,1v-1.5L13,19v-5.5l8,2.5z' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#F6F8FC;color:#0A1A2E}
+body{font-family:'Onest','Inter','SF Pro Text','Segoe UI',-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer}
+button:focus{outline:none}
+button:focus-visible{outline:2px solid #0B6BFF;outline-offset:2px}
+::selection{background:#0A1A2E;color:#fff}
+::-webkit-scrollbar{height:4px;width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#CBD5E3;border-radius:2px}
+.num{font-family:'JetBrains Mono','SF Mono',ui-monospace,'Menlo',monospace;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#0A1A2E">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0A1A2E"/>
+    <path d="M180 620 Q560 220 1020 380" stroke="#0B6BFF" stroke-width="3" fill="none" stroke-dasharray="6 14" opacity="0.5"/>
+    <circle cx="180" cy="620" r="9" fill="#ffffff" opacity="0.55"/>
+    <circle cx="1020" cy="380" r="11" fill="#0B6BFF"/>
+    <rect x="480" y="290" width="240" height="240" rx="52" fill="#0B6BFF"/>
+    <g transform="translate(516,326) scale(7.2)"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></g>
+  </svg>
+</template>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect}=React;
+/* Aviation palette: azure accent + deep navy surfaces + cool greys + gold for miles */
+const R="#0B6BFF",D="#0A1A2E",BG="#F6F8FC",G1="#68727F",G2="#9AA4B1",G3="#E4E9F0",G4="#EEF2F8",GOLD="#E0A43B";
+
+/* ========== BRAND GLYPH (upward plane) ========== */
+const Plane=({size=18,color="#fff",deg=0})=>(
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={color} style={deg?{transform:`rotate(${deg}deg)`}:undefined} aria-hidden="true">
+    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+  </svg>
+);
+const Mark=({size=32,radius=7,tone="acc"})=>(
+  <div style={{width:size,height:size,background:tone==="acc"?R:D,borderRadius:radius,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+    <Plane size={Math.round(size*0.56)} color="#fff"/>
+  </div>
+);
+
+/* ========== DATA ========== */
+
+const scenarios=[
+{id:"new",label:"Новый клиент",desc:"Выпуск карты + пополнение + оплата",steps:[
+{title:"Точка входа",zone:"Партнёр",screen:"offer",desc:"Клиент видит баннер «Скидка до 35% на билеты по карте Авиа Pay» при оформлении заказа в приложении авиакомпании",metricPartner:"Рост конверсии оформления на 12–15% за счёт скидочного оффера",metricBank:"Охват: доступ к аудитории партнёра — миллионы активных пользователей без затрат на привлечение"},
+{title:"Оффер + согласия",zone:"Партнёр → Банк",screen:"consents",desc:"Экран с преимуществами: скидка на билеты, бесплатное обслуживание, мили за покупки. Согласия партнёра и банка",metricPartner:"Скидка от банка за счёт экономии на эквайринге — не из маржи партнёра",metricBank:"Стоимость привлечения ≈ 0 ₽ — клиент приходит сам через канал партнёра"},
+{title:"Ввод телефона",zone:"Банк (WebView)",screen:"phone",desc:"Клиент вводит номер телефона. Банк отправляет СМС с ОТР-кодом для идентификации",metricPartner:"Бесшовный UX: клиент не покидает приложение авиакомпании",metricBank:"Идентификация клиента за 20 секунд — без визита в отделение"},
+{title:"Подтверждение OTP",zone:"Банк (WebView)",screen:"otp",desc:"Клиент вводит 4-значный код из СМС. При успешной валидации клиент идентифицирован",metricPartner:"Минимальный отток: 94% клиентов успешно проходят верификацию",metricBank:"Формирование базы новых клиентов с привязкой к партнёру"},
+{title:"Заполнение анкеты",zone:"Банк (WebView)",screen:"form",desc:"ФИО, дата рождения, гражданство. Предзаполнение из данных партнёра. 2 шага — минимум полей для MVP",metricPartner:"Предзаполнение из данных партнёра — клиент тратит <60 сек на заявку",metricBank:"Новый клиент банка: выпуск карты без отделения и курьера"},
+{title:"Цифровая карта выпущена",zone:"Банк (WebView)",screen:"issued",desc:"Моментальный выпуск предоплаченной карты. Экран успеха с предложением пополнить и заказать пластик",metricPartner:"Клиент готов к покупке через 2 минуты после нажатия на баннер",metricBank:"Моментальный выпуск цифровой карты — конверсия в пластик до 60% от входа в воронку"},
+{title:"Пополнение карты",zone:"Банк (WebView)",screen:"topup",desc:"Для нового клиента: C2B-схема — пополнение через платёжный шлюз с карты другого банка",metricPartner:"Среднее пополнение: 2 500 ₽ — сумма, достаточная для покупки билета",metricBank:"Привлечение остатков из других банков. Рост балансов на счетах"},
+{title:"Оплата при бронировании",zone:"Партнёр",screen:"pay",desc:"Реквизиты карты автоматически переданы партнёру. Карта привязана к эквайрингу. Клиент видит скидку и платит",metricPartner:"Рост среднего чека +18%, повышение LTV клиента через совместную лояльность",metricBank:"Комиссионный доход от эквайринга. Активация карты = начало транзакционной активности"},
+]},
+{id:"existing",label:"Действующий клиент",desc:"Привязка карты + пополнение + оплата",steps:[
+{title:"Точка входа",zone:"Партнёр",screen:"offer",desc:"Баннер «Добавить карту к оплате» при бронировании. У клиента уже есть карта Альфа-Банка — остаётся только привязать её",metricPartner:"Аудитория 20 млн клиентов Альфа-Банка — готовые покупатели с картами",metricBank:"Рост транзакционной активности по существующим картам"},
+{title:"Оффер + согласия",zone:"Партнёр → Банк",screen:"consents",desc:"Согласия на привязку карты и передачу банковской тайны. Памятка ЭДС, СОПД",metricPartner:"Экономия на эквайринге до 30% при оплате через Авиа Pay",metricBank:"Увеличение доли оплат через Авиа Pay в платёжном миксе партнёра"},
+{title:"Идентификация",zone:"Банк (WebView)",screen:"phone",desc:"Ввод номера телефона + ОТР. Банк идентифицирует клиента",metricPartner:"Быстрая привязка — клиент не уходит из приложения",metricBank:"Создание связки «клиент банка — клиент партнёра» для аналитики и кросс-продаж"},
+{title:"Выбор карты",zone:"Банк (WebView)",screen:"select",desc:"WebView отображает все активные карты в маскированном виде. Клиент выбирает карту для оплаты",metricPartner:"Автоматическая привязка — нет ручного ввода реквизитов (рост конверсии)",metricBank:"Данные о предпочтениях клиента: какую карту выбирает для покупок у партнёра"},
+{title:"Пополнение (me2me)",zone:"Банк (WebView)",screen:"topup_me2me",desc:"Если баланс недостаточен — запрос на пополнение через me2me (перевод между своими счетами)",metricPartner:"Клиент не уходит при нехватке средств — пополняет карту прямо в процессе",metricBank:"Консолидация остатков клиента на карте банка"},
+{title:"Оплата со скидкой",zone:"Партнёр",screen:"pay",desc:"Реквизиты переданы → карта привязана к эквайрингу → применяется скидка → клиент платит",metricPartner:"Рост частоты покупок на 25% благодаря совместной программе лояльности",metricBank:"Рост оборота по эквайрингу через партнёрский канал"},
+]},
+{id:"no_card",label:"Клиент без активной карты",desc:"Выпуск карты + привязка + оплата",steps:[
+{title:"Точка входа",zone:"Партнёр",screen:"offer",desc:"Информер о повышенной скидке на билеты по карте Авиа Pay",metricPartner:"Реактивация спящих клиентов банка через канал партнёра",metricBank:"Возврат неактивных клиентов: выпуск новой дебетовой карты без затрат на ремаркетинг"},
+{title:"Согласия + идентификация",zone:"Банк (WebView)",screen:"consents",desc:"Согласия банка + ввод телефона + OTP. Банк определяет клиента как действующего без активной карты",metricPartner:"Партнёр получает лояльного клиента с банковской историей",metricBank:"Идентификация по существующему профилю — не нужна полная анкета"},
+{title:"Предложение выпуска",zone:"Банк (WebView)",screen:"upsell",desc:"Экран: «Выпустите бесплатную карту Авиа Pay и получите повышенную скидку»",metricPartner:"Дополнительная мотивация к покупке — скидка привязана к новой карте",metricBank:"Конверсия в выпуск карты: 55% — эффективнее прямых каналов в 3 раза"},
+{title:"Заявка на карту",zone:"Банк (WebView)",screen:"form",desc:"Заполнение анкеты для выпуска дебетовой карты. Предзаполнение ФИО из данных банка",metricPartner:"Предзаполнение из данных банка — максимально простая заявка для клиента",metricBank:"Выпуск полноценной дебетовой карты: долгосрочный продукт с потенциалом кросс-продаж"},
+{title:"Выбор доставки пластика",zone:"Банк (WebView)",screen:"delivery",desc:"Выбор отделения или курьерской доставки. После получения пластика — автоматическая привязка к партнёру",metricPartner:"После активации пластика — автоматическая привязка к оплате у партнёра",metricBank:"Заказ пластика: +64% клиентов → долгосрочная активация и NPS"},
+{title:"Привязка и оплата",zone:"Партнёр",screen:"pay",desc:"После активации карты — автоматическая передача реквизитов и привязка к оплате через API",metricPartner:"LTV клиента +40% за счёт регулярных покупок с кэшбэком",metricBank:"Полноценный активный клиент с картой, транзакционной историей и балансом"},
+]}
+];
+
+/* ========== LINE ICONS (monochrome) ========== */
+const Ico=({d,size=22})=>(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{d}</svg>);
+const ICONS={
+  savings:<><path d="M12 3v4M5 11h14M5 11v8a2 2 0 002 2h10a2 2 0 002-2v-8M5 11a4 4 0 014-4h6a4 4 0 014 4"/><circle cx="16" cy="15" r="1"/></>,
+  users:<><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 11a3 3 0 100-6M21.5 19a4.5 4.5 0 00-6-4.3"/></>,
+  chart:<><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></>,
+  refresh:<><path d="M3 12a9 9 0 0115.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 01-15.5 6.3L3 16M3 21v-5h5"/></>,
+  gift:<><path d="M20 12v8H4v-8M2 8h20v4H2zM12 8v13M12 8s-4-5-7-3c-2 1.5-1 5 3 5h4zM12 8s4-5 7-3c2 1.5 1 5-3 5h-4z"/></>,
+  shield:<><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6l8-3z"/><path d="M9 12l2 2 4-4"/></>,
+  ticket:<><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4V8z"/><path d="M14 6v12" strokeDasharray="1.5 2"/></>,
+  card:<><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></>,
+  trend:<><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></>,
+  bank:<><path d="M3 10h18L12 3 3 10zM5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></>,
+  data:<><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></>,
+  link:<><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></>,
+  plane:<><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor" stroke="none"/></>,
+};
+
+const benefitsPartner=[
+{icon:"ticket",title:"Экономия на эквайринге",desc:"Сниженная ставка за транзакции по карте Авиа Pay — экономия до 30% vs обычный interchange"},
+{icon:"users",title:"20 млн готовых клиентов",desc:"Альфа-Банк приводит платёжеспособную аудиторию в канал авиакомпании"},
+{icon:"trend",title:"Рост среднего чека +18%",desc:"Клиенты с Авиа Pay тратят больше за счёт кэшбэка, миль и скидок"},
+{icon:"refresh",title:"Частота покупок +25%",desc:"Совместная лояльность мотивирует возвращаться к авиакомпании"},
+{icon:"plane",title:"Совместные офферы",desc:"Скидки финансируются банком из экономии на эквайринге, не из маржи партнёра"},
+{icon:"shield",title:"BNPL / рассрочка",desc:"Дополнительный инструмент увеличения конверсии и чека на билеты"},
+];
+const benefitsBank=[
+{icon:"users",title:"Новые клиенты",desc:"Привлечение клиентов через партнёров с CAC ≈ 0 ₽ (vs 3 000–5 000 ₽ в прямых каналах)"},
+{icon:"card",title:"Выпуск карт",desc:"Моментальный выпуск карт в канале авиакомпании — конверсия до 50% от входа в воронку"},
+{icon:"chart",title:"Рост оборота",desc:"Объём транзакций по эквайрингу через партнёрскую сеть авиалиний"},
+{icon:"savings",title:"Привлечение остатков",desc:"Пополнение карт из других банков — рост балансов на счетах Альфа-Банка"},
+{icon:"data",title:"Данные и аналитика",desc:"Связка «клиент банка — покупатель партнёра» для таргетированных продуктов"},
+{icon:"link",title:"Кросс-продажи",desc:"Кредиты, страхование, инвестиции — на базе транзакционной истории у партнёра"},
+];
+
+/* ========== PHONE SCREENS ========== */
+
+const ScreenShell=({title,children})=>(
+  <div style={{height:"100%",display:"flex",flexDirection:"column",background:"#F5F6F8"}}>
+    <div style={{padding:"6px 16px 10px",display:"flex",justifyContent:"space-between",alignItems:"center",fontSize:10,fontWeight:600,color:D}}>
+      <span className="num">9:41</span>
+      <div style={{display:"flex",gap:4,alignItems:"center"}}>
+        <svg width="14" height="9" viewBox="0 0 14 9" fill="none"><rect x="0.5" y="0.5" width="10" height="8" rx="1.5" stroke={D}/><rect x="2" y="2" width="7" height="5" fill={D}/><rect x="11.5" y="3" width="1.5" height="3" rx="0.4" fill={D}/></svg>
+      </div>
+    </div>
+    <div style={{padding:"4px 16px 8px",display:"flex",alignItems:"center",gap:8,borderBottom:"1px solid "+G3}}>
+      <Mark size={20} radius={5}/>
+      <div style={{fontSize:11,fontWeight:600,color:D,letterSpacing:"-.01em"}}>{title}</div>
+    </div>
+    <div style={{flex:1,overflow:"hidden"}}>{children}</div>
+  </div>
+);
+
+const BTN=(label,primary=true)=>(
+  <div style={{background:primary?R:"#fff",color:primary?"#fff":D,border:primary?"none":"1px solid "+G3,borderRadius:10,padding:"11px 0",fontWeight:600,fontSize:13,textAlign:"center"}}>{label}</div>
+);
+
+const Row=({l,v,last})=>(
+  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:last?"none":"1px solid "+G3,fontSize:12}}>
+    <span style={{color:G1}}>{l}</span><span style={{fontWeight:600,color:D}} className="num">{v}</span>
+  </div>
+);
+
+const ArcBg=({o=0.12})=>(
+  <svg width="130" height="86" viewBox="0 0 130 86" style={{position:"absolute",right:-8,bottom:-12,opacity:o}} aria-hidden="true">
+    <path d="M4 76 Q66 8 126 42" stroke="#fff" strokeWidth="1.4" fill="none" strokeDasharray="2.5 5" strokeLinecap="round"/>
+    <circle cx="126" cy="42" r="3" fill="#fff"/>
+  </svg>
+);
+
+const S={
+offer:{title:"Оформление билета",content:()=>(
+  <div style={{padding:"14px 16px",display:"flex",flexDirection:"column",gap:12}}>
+    {/* boarding-pass style ticket */}
+    <div style={{border:"1px solid "+G3,borderRadius:14,background:"#fff",overflow:"hidden"}}>
+      <div style={{padding:"12px 14px 10px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+        <div>
+          <div style={{fontSize:21,fontWeight:700,color:D,letterSpacing:".02em"}} className="num">MOW</div>
+          <div style={{fontSize:9,color:G1,marginTop:1}}>Москва</div>
+        </div>
+        <div style={{flex:1,display:"flex",alignItems:"center",justifyContent:"center",gap:6,padding:"0 10px"}}>
+          <div style={{flex:1,height:1,borderTop:"1px dashed "+G3}}/>
+          <Plane size={13} color={R} deg={45}/>
+          <div style={{flex:1,height:1,borderTop:"1px dashed "+G3}}/>
+        </div>
+        <div style={{textAlign:"right"}}>
+          <div style={{fontSize:21,fontWeight:700,color:D,letterSpacing:".02em"}} className="num">AER</div>
+          <div style={{fontSize:9,color:G1,marginTop:1}}>Сочи</div>
+        </div>
+      </div>
+      <div style={{borderTop:"1px dashed "+G3}}/>
+      <div style={{padding:"9px 14px",display:"flex",justifyContent:"space-between",alignItems:"flex-end"}}>
+        <div>
+          <div style={{fontSize:8,color:G2,textTransform:"uppercase",letterSpacing:".06em"}}>Рейс · 12 июля</div>
+          <div style={{fontSize:11,fontWeight:600,color:D,marginTop:2}} className="num">DP 6421 · 09:40</div>
+        </div>
+        <div style={{textAlign:"right"}}>
+          <div style={{fontSize:8,color:G2,textTransform:"uppercase",letterSpacing:".06em"}}>Ваш билет</div>
+          <div style={{fontSize:17,fontWeight:700,color:D,letterSpacing:"-.01em",marginTop:1}} className="num">2 729 ₽</div>
+        </div>
+      </div>
+    </div>
+    {/* offer */}
+    <div style={{background:D,color:"#fff",borderRadius:14,padding:"14px",position:"relative",overflow:"hidden"}}>
+      <ArcBg/>
+      <div style={{position:"absolute",top:10,right:12}}><Mark size={24} radius={6}/></div>
+      <div style={{fontSize:10,opacity:.6,textTransform:"uppercase",letterSpacing:".08em"}}>Вам доступно</div>
+      <div style={{fontSize:36,fontWeight:800,letterSpacing:"-.03em",lineHeight:1,marginTop:4}} className="num">−35%</div>
+      <div style={{fontSize:11,opacity:.7,marginTop:4}}>на билеты · картой Авиа Pay</div>
+      <div style={{background:R,color:"#fff",borderRadius:10,padding:"10px 0",marginTop:14,fontWeight:600,fontSize:12,textAlign:"center",display:"flex",alignItems:"center",justifyContent:"center",gap:7}}>
+        <Plane size={14} color="#fff" deg={45}/> Оформить Авиа Pay
+      </div>
+    </div>
+  </div>)},
+consents:{title:"Оффер + согласия",content:()=>(
+  <div style={{padding:"16px 16px 12px"}}>
+    <Mark size={40} radius={11}/>
+    <div style={{fontSize:17,fontWeight:700,color:D,letterSpacing:"-.02em",lineHeight:1.2,marginTop:12}}>Платите картой Авиа Pay</div>
+    <div style={{fontSize:11,color:G1,marginTop:4,marginBottom:14}}>Оформите карту и купите билет со скидкой</div>
+    {["Скидка до 35% на билеты","Бесплатно навсегда","Мили за каждую покупку"].map((t,i)=>(
+      <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"9px 0",borderTop:i===0?"1px solid "+G3:"none",borderBottom:"1px solid "+G3,fontSize:12,color:D,fontWeight:500}}>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7l3 3 5-6" stroke={R} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>{t}
+      </div>))}
+    <div style={{marginTop:14}}>{BTN("Продолжить")}</div>
+    <div style={{fontSize:8,color:G2,marginTop:10,lineHeight:1.4}}>Нажимая «Продолжить», я соглашаюсь с Памяткой ЭДС, СОПД и условиями. Карту выпускает АО «Альфа-Банк».</div>
+  </div>)},
+phone:{title:"Ввод телефона",content:()=>(
+  <div style={{padding:"16px 16px"}}>
+    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Введите номер телефона</div>
+    <div style={{fontSize:11,color:G1,marginTop:3,marginBottom:14}}>Мы отправим код подтверждения</div>
+    <div style={{borderBottom:"1.5px solid "+D,padding:"6px 0 8px"}}>
+      <div style={{fontSize:9,color:G1,textTransform:"uppercase",letterSpacing:".06em"}}>Номер телефона</div>
+      <div style={{fontSize:18,fontWeight:600,color:D,letterSpacing:".02em",marginTop:2}} className="num">+7 (999) 123-45-67</div>
+    </div>
+    <div style={{marginTop:14}}>{BTN("Продолжить")}</div>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:4,marginTop:14}}>
+      {[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map((n,i)=>(
+        <div key={i} className="num" style={{background:n===""?"transparent":"#fff",border:n===""?"none":"1px solid "+G3,borderRadius:8,padding:"9px 0",fontSize:15,fontWeight:500,color:D,textAlign:"center"}}>{n}</div>))}
+    </div>
+  </div>)},
+otp:{title:"Код из СМС",content:()=>(
+  <div style={{padding:"16px 16px",textAlign:"center"}}>
+    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Введите код из СМС</div>
+    <div style={{fontSize:11,color:G1,marginTop:3,marginBottom:18}}>Код отправлен на +7 999 123-45-67</div>
+    <div style={{display:"flex",gap:8,justifyContent:"center",marginBottom:14}}>
+      {[4,8,2,""].map((d,i)=>(
+        <div key={i} className="num" style={{width:42,height:52,background:"#fff",borderRadius:10,display:"flex",alignItems:"center",justifyContent:"center",fontSize:22,fontWeight:700,color:D,border:i===3?"1.5px solid "+R:"1px solid "+G3}}>
+          {d}{i===3&&<span style={{opacity:.35,marginLeft:1}}>|</span>}</div>))}
+    </div>
+    <div style={{fontSize:11,color:R,fontWeight:600}} className="num">Повторно через 0:25</div>
+  </div>)},
+form:{title:"Заполнение анкеты",content:()=>(
+  <div style={{padding:"16px 16px"}}>
+    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Заполните заявку</div>
+    <div style={{fontSize:11,color:G1,marginTop:3,marginBottom:14,display:"flex",alignItems:"center",gap:8}}>
+      <span>Шаг 1 из 2</span>
+      <div style={{flex:1,height:2,background:G3,borderRadius:1,position:"relative"}}>
+        <div style={{position:"absolute",inset:0,width:"50%",background:R,borderRadius:1}}/></div>
+    </div>
+    {[{l:"Фамилия",v:"Иванов"},{l:"Имя",v:"Алексей"},{l:"Отчество",v:"Сергеевич"},{l:"Дата рождения",v:"15.03.1990"}].map((f,i)=>(
+      <div key={i} style={{padding:"7px 0",borderBottom:"1px solid "+G3}}>
+        <div style={{fontSize:9,color:G1,textTransform:"uppercase",letterSpacing:".06em"}}>{f.l}</div>
+        <div style={{fontSize:13,fontWeight:500,color:D,marginTop:1}} className="num">{f.v}</div>
+      </div>))}
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:"1px solid "+G3}}>
+      <span style={{fontSize:11,color:G1}}>Гражданин РФ?</span>
+      <span style={{fontSize:12,fontWeight:600,color:D,display:"flex",alignItems:"center",gap:4}}>Да
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6l2.5 2.5L9.5 3" stroke={R} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      </span>
+    </div>
+    <div style={{marginTop:14}}>{BTN("Продолжить")}</div>
+  </div>)},
+issued:{title:"Карта выпущена!",content:()=>(
+  <div style={{padding:"16px 16px",textAlign:"center"}}>
+    <div style={{width:44,height:44,border:"1.5px solid "+R,borderRadius:"50%",margin:"0 auto 10px",display:"flex",alignItems:"center",justifyContent:"center"}}>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9l3.5 3.5L14 6" stroke={R} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+    </div>
+    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Цифровая карта выпущена!</div>
+    <div style={{fontSize:11,color:G1,margin:"6px 0 14px",lineHeight:1.4}}>Пополните её и получайте скидку на билеты. Закажите пластиковую карту для максимальной выгоды</div>
+    <div style={{background:"linear-gradient(135deg,#0A1A2E 0%,#16305A 100%)",borderRadius:12,padding:"14px",color:"#fff",textAlign:"left",marginBottom:14,position:"relative",overflow:"hidden"}}>
+      <ArcBg o={0.16}/>
+      <div style={{position:"absolute",top:12,right:14}}><Mark size={22} radius={5}/></div>
+      <div style={{fontSize:9,opacity:.6,textTransform:"uppercase",letterSpacing:".08em"}}>Авиа Карта</div>
+      <div style={{display:"inline-flex",alignItems:"center",gap:4,marginTop:8,background:"rgba(224,164,59,.16)",border:"1px solid rgba(224,164,59,.42)",borderRadius:6,padding:"2px 7px"}}>
+        <span style={{width:5,height:5,borderRadius:"50%",background:GOLD}}/>
+        <span style={{fontSize:8,color:GOLD,fontWeight:700,letterSpacing:".06em"}}>МИЛИ ×2</span>
+      </div>
+      <div style={{fontSize:15,fontWeight:600,letterSpacing:"0.26em",marginTop:12}} className="num">•••• 4567</div>
+      <div style={{fontSize:10,marginTop:6,opacity:.6}} className="num">Баланс: 0 ₽</div>
+    </div>
+    {BTN("Пополнить")}
+  </div>)},
+topup:{title:"Пополнение (C2B)",content:()=>(
+  <div style={{padding:"16px 16px"}}>
+    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em",marginBottom:12}}>Подтвердите пополнение</div>
+    {[{l:"Сумма",v:"2 500 ₽"},{l:"Комиссия",v:"0 ₽"},{l:"Откуда",v:"Т-Банк ••••8901"},{l:"Куда",v:"Авиа Карта ••••4567",last:true}].map((r,i)=>(<Row key={i} l={r.l} v={r.v} last={r.last}/>))}
+    <div style={{marginTop:16}}>{BTN("Продолжить")}</div>
+  </div>)},
+topup_me2me:{title:"Пополнение (me2me)",content:()=>(
+  <div style={{padding:"16px 16px"}}>
+    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Запрос на пополнение</div>
+    <div style={{fontSize:11,color:G1,marginTop:3,marginBottom:12}}>Перевод между своими счетами</div>
+    {[{l:"Сумма",v:"2 729 ₽"},{l:"Откуда",v:"Карта ••••8901"},{l:"Куда",v:"Авиа Карта ••••4567",last:true}].map((r,i)=>(<Row key={i} l={r.l} v={r.v} last={r.last}/>))}
+    <div style={{marginTop:16}}>{BTN("Подтвердить")}</div>
+  </div>)},
+select:{title:"Выбор карты",content:()=>(
+  <div style={{padding:"16px 16px"}}>
+    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em",marginBottom:12}}>Выберите карту для оплаты</div>
+    {[{n:"Дебетовая карта",num:"••••4567",bal:"15 200 ₽",sel:true},{n:"Кредитная карта",num:"••••3456",bal:"1 100 ₽",sel:false}].map((c,i)=>(
+      <div key={i} style={{background:"#fff",border:c.sel?"1.5px solid "+R:"1px solid "+G3,borderRadius:12,padding:"10px 12px",marginBottom:8,display:"flex",alignItems:"center",gap:10}}>
+        <div style={{width:36,height:26,background:D,borderRadius:4,display:"flex",alignItems:"center",justifyContent:"center"}}>
+          <div style={{width:10,height:10,borderRadius:3,background:R}}/></div>
+        <div style={{flex:1}}>
+          <div style={{fontSize:12,fontWeight:600,color:D}}>{c.n}</div>
+          <div style={{fontSize:10,color:G1}} className="num">{c.num} · {c.bal}</div>
+        </div>
+        <div style={{width:16,height:16,borderRadius:"50%",border:"1.5px solid "+(c.sel?R:G3),display:"flex",alignItems:"center",justifyContent:"center"}}>
+          {c.sel&&<div style={{width:8,height:8,borderRadius:"50%",background:R}}/>}
+        </div>
+      </div>))}
+    <div style={{marginTop:10}}>{BTN("К оплате")}</div>
+  </div>)},
+pay:{title:"Оплата со скидкой",content:()=>(
+  <div style={{padding:"16px 16px",textAlign:"center"}}>
+    <div style={{width:44,height:44,border:"1.5px solid "+R,borderRadius:"50%",margin:"0 auto 10px",display:"flex",alignItems:"center",justifyContent:"center"}}>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9l3.5 3.5L14 6" stroke={R} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+    </div>
+    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Готово к оплате!</div>
+    <div style={{fontSize:11,color:G1,margin:"6px 0 14px"}}>Карта Авиа Pay привязана к оплате билета</div>
+    <div style={{textAlign:"left",borderTop:"1px solid "+G3,paddingTop:10}}>
+      <div style={{display:"flex",justifyContent:"space-between",fontSize:12,color:G1,padding:"6px 0"}}>
+        <span>Билет</span><span style={{textDecoration:"line-through"}} className="num">2 729 ₽</span></div>
+      <div style={{display:"flex",justifyContent:"space-between",fontSize:12,color:D,fontWeight:600,padding:"6px 0",borderBottom:"1px solid "+G3}}>
+        <span>Скидка −35%</span><span className="num">−955 ₽</span></div>
+      <div style={{display:"flex",justifyContent:"space-between",padding:"10px 0 0",alignItems:"baseline"}}>
+        <span style={{fontSize:12,fontWeight:600,color:D}}>Итого</span>
+        <span style={{fontSize:22,fontWeight:800,color:D,letterSpacing:"-.02em"}} className="num">1 774 ₽</span></div>
+    </div>
+    <div style={{marginTop:14}}>{BTN("Оплатить")}</div>
+  </div>)},
+upsell:{title:"Предложение выпуска",content:()=>(
+  <div style={{padding:"18px 16px",textAlign:"center"}}>
+    <div style={{margin:"0 auto 12px",display:"flex",justifyContent:"center"}}><Mark size={40} radius={11}/></div>
+    <div style={{fontSize:17,fontWeight:700,color:D,letterSpacing:"-.02em",lineHeight:1.2}}>Выпустите бесплатную карту Авиа Pay</div>
+    <div style={{fontSize:12,color:G1,margin:"8px 0 16px",lineHeight:1.4}}>и получите повышенную скидку на билеты. Карта привяжется автоматически.</div>
+    {BTN("Оформить карту")}
+  </div>)},
+delivery:{title:"Заказ пластика",content:()=>(
+  <div style={{padding:"16px 16px"}}>
+    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Пластиковая карта заказана</div>
+    <div style={{fontSize:11,color:G1,marginTop:3,marginBottom:12}}>Пришлём СМС, когда карта будет готова</div>
+    <div style={{borderTop:"1px solid "+G3,borderBottom:"1px solid "+G3,padding:"10px 0"}}>
+      <div style={{fontSize:9,color:G1,textTransform:"uppercase",letterSpacing:".06em"}}>Адрес доставки</div>
+      <div style={{fontSize:13,fontWeight:500,color:D,marginTop:2}}>г. Москва, Проспект Победы, д. 16</div>
+      <div style={{fontSize:10,color:G1,marginTop:8}}>Понадобится паспорт</div>
+    </div>
+    <div style={{marginTop:14}}>{BTN("Вернуться к оплате")}</div>
+  </div>)}
+};
+
+/* ========== PHONE FRAME ========== */
+
+function Phone({screenKey}){
+  const s=S[screenKey]||S.offer;
+  return(
+    <div style={{width:276,height:560,borderRadius:40,background:"#0F1620",padding:9,boxShadow:"0 40px 80px -20px rgba(10,26,46,.35), 0 0 0 1px rgba(10,26,46,.08)",flexShrink:0,position:"relative"}}>
+      <div style={{position:"absolute",left:-2,top:100,width:3,height:28,background:"#1A2330",borderRadius:2}}/>
+      <div style={{position:"absolute",left:-2,top:144,width:3,height:48,background:"#1A2330",borderRadius:2}}/>
+      <div style={{position:"absolute",left:-2,top:204,width:3,height:48,background:"#1A2330",borderRadius:2}}/>
+      <div style={{position:"absolute",right:-2,top:140,width:3,height:76,background:"#1A2330",borderRadius:2}}/>
+      <div style={{borderRadius:31,overflow:"hidden",background:"#F5F6F8",height:"100%",position:"relative"}}>
+        <div style={{position:"absolute",top:8,left:"50%",transform:"translateX(-50%)",width:88,height:26,background:"#000",borderRadius:14,zIndex:5}}/>
+        <div style={{paddingTop:40,height:"100%",display:"flex",flexDirection:"column"}}>
+          <ScreenShell title={s.title}>{s.content()}</ScreenShell>
+          <div style={{height:20,display:"flex",alignItems:"center",justifyContent:"center",background:"#F5F6F8"}}>
+            <div style={{width:100,height:4,background:"#000",borderRadius:2,opacity:.85}}/>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ========== APP ========== */
+
+const AIRLINES=["S7 Airlines","Уральские авиалинии","NordStar","Победа","Азимут","+ другие"];
+
+function App(){
+  const[as,setAs]=useState(0);
+  const[st,setSt]=useState(0);
+  const[sm,setSm]=useState(true);
+  const sc=scenarios[as],step=sc.steps[st];
+  useEffect(()=>{setSt(0)},[as]);
+
+  return(
+<div style={{minHeight:"100vh",background:BG,color:D}}>
+
+{/* ============ HERO ============ */}
+<header style={{background:D,color:"#fff",padding:"28px 40px 36px",position:"relative",overflow:"hidden"}}>
+  {/* decorative flight path */}
+  <svg className="hero-arc" width="460" height="300" viewBox="0 0 460 300" style={{position:"absolute",top:-16,right:-36,pointerEvents:"none"}} aria-hidden="true">
+    <path d="M24 262 Q240 44 436 128" stroke="rgba(255,255,255,.20)" strokeWidth="1.5" fill="none" strokeDasharray="2 6" strokeLinecap="round"/>
+    <circle cx="24" cy="262" r="4" fill="rgba(255,255,255,.5)"/>
+    <circle cx="436" cy="128" r="5" fill={R}/>
+    <circle cx="436" cy="128" r="11" fill="none" stroke={R} strokeOpacity=".45" strokeWidth="1.5"/>
+    <g transform="translate(336,78) rotate(30)"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff" fillOpacity=".82"/></g>
+  </svg>
+
+  <div style={{maxWidth:1280,margin:"0 auto",position:"relative"}}>
+    {/* top row */}
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:16,flexWrap:"wrap",marginBottom:40}}>
+      <div style={{display:"flex",alignItems:"center",gap:11}}>
+        <Mark size={32} radius={8}/>
+        <div style={{fontSize:13,fontWeight:600,letterSpacing:"-.01em"}}>Авиа&nbsp;Pay <span style={{color:"rgba(255,255,255,.4)",fontWeight:400}}>· Альфа-Банк / xPlatform</span></div>
+      </div>
+      <button onClick={()=>setSm(!sm)} style={{display:"flex",alignItems:"center",gap:8,background:"transparent",border:"1px solid rgba(255,255,255,.18)",padding:"8px 14px",borderRadius:999,fontSize:12,fontWeight:500,transition:"all .18s"}}
+        onMouseEnter={e=>e.currentTarget.style.background="rgba(255,255,255,.06)"}
+        onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+        <span style={{width:6,height:6,borderRadius:"50%",background:sm?R:"rgba(255,255,255,.3)"}}/>
+        {sm?"Скрыть":"Показать"} метрики
+      </button>
+    </div>
+
+    {/* title */}
+    <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) minmax(0,360px)",gap:48,alignItems:"end",marginBottom:32}}
+         className="hero-grid">
+      <div>
+        <div style={{fontSize:11,textTransform:"uppercase",letterSpacing:".18em",color:"rgba(255,255,255,.45)",marginBottom:14,fontWeight:500}}>Customer Journey Map</div>
+        <h1 style={{fontSize:"clamp(40px, 6vw, 76px)",fontWeight:700,letterSpacing:"-.035em",lineHeight:.98,margin:0}}>
+          Авиа <span style={{color:R}}>Pay</span>
+        </h1>
+      </div>
+      <div style={{paddingBottom:14}}>
+        <div style={{fontSize:15,color:"rgba(255,255,255,.72)",lineHeight:1.5,letterSpacing:"-.01em"}}>
+          Интерактивный клиентский путь продукта Авиа Pay — универсального платёжного кошелька для авиакомпаний-партнёров Альфа-Банка.
+        </div>
+      </div>
+    </div>
+
+    {/* airline chips */}
+    <div style={{marginBottom:30}}>
+      <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:"rgba(255,255,255,.4)",marginBottom:10,fontWeight:500}}>Авиакомпании</div>
+      <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
+        {AIRLINES.map((a,i)=>{const last=i===AIRLINES.length-1;return(
+          <span key={i} style={{fontSize:12,fontWeight:500,color:last?"rgba(255,255,255,.5)":"rgba(255,255,255,.85)",padding:"6px 12px",border:"1px solid rgba(255,255,255,.16)",borderRadius:999,letterSpacing:"-.005em",display:"inline-flex",alignItems:"center",gap:7,background:last?"transparent":"rgba(255,255,255,.03)"}}>
+            {!last&&<Plane size={11} color="rgba(255,255,255,.55)" deg={45}/>}{a}
+          </span>);})}
+      </div>
+    </div>
+
+    {/* segmented control */}
+    <div>
+      <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:"rgba(255,255,255,.4)",marginBottom:10,fontWeight:500}}>Сценарий</div>
+      <div style={{display:"inline-flex",background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.1)",borderRadius:14,padding:4,gap:2,flexWrap:"wrap",maxWidth:"100%"}}>
+        {scenarios.map((s,i)=>(
+          <button key={s.id} onClick={()=>setAs(i)}
+            style={{background:i===as?"#fff":"transparent",color:i===as?D:"rgba(255,255,255,.7)",padding:"10px 18px",borderRadius:10,fontSize:13,fontWeight:600,letterSpacing:"-.01em",transition:"all .18s",display:"flex",alignItems:"center",gap:8}}>
+            <span style={{display:"inline-flex",width:18,height:18,alignItems:"center",justifyContent:"center",borderRadius:"50%",background:i===as?D:"rgba(255,255,255,.12)",color:i===as?"#fff":"rgba(255,255,255,.8)",fontSize:10,fontWeight:700}} className="num">{i+1}</span>
+            {s.label}
+          </button>))}
+      </div>
+      <div style={{fontSize:12,color:"rgba(255,255,255,.55)",marginTop:10,letterSpacing:"-.005em"}}>{sc.desc}</div>
+    </div>
+  </div>
+</header>
+
+{/* ============ MAIN ============ */}
+<main style={{maxWidth:1280,margin:"0 auto",padding:"32px 40px 24px"}}>
+
+  {/* progress rail */}
+  <section style={{marginBottom:36}}>
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:14}}>
+      <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:G1,fontWeight:600}}>Шаги сценария</div>
+      <div style={{fontSize:11,color:G1,fontWeight:500}} className="num">{st+1} / {sc.steps.length}</div>
+    </div>
+    <div style={{position:"relative",height:2,background:G3,marginBottom:12}}>
+      <div style={{position:"absolute",inset:0,width:`${(st/(sc.steps.length-1))*100}%`,background:R,transition:"width .2s"}}/>
+    </div>
+    <div style={{display:"grid",gridTemplateColumns:`repeat(${sc.steps.length}, minmax(0, 1fr))`,gap:4}} className="steps-row">
+      {sc.steps.map((s,i)=>{
+        const active=i===st, past=i<st;
+        return(
+          <button key={i} onClick={()=>setSt(i)}
+            style={{textAlign:"left",padding:"10px 8px 0 0",borderTop:`2px solid ${active?R:past?D:G3}`,marginTop:-1,transition:"all .18s",background:"transparent"}}>
+            <div style={{fontSize:11,fontWeight:600,color:active?R:past?D:G2,letterSpacing:".02em",marginBottom:4}} className="num">
+              {String(i+1).padStart(2,"0")}
+            </div>
+            <div style={{fontSize:12,fontWeight:active?600:500,color:active?D:past?D:G1,lineHeight:1.25,letterSpacing:"-.01em"}}>
+              {s.title}
+            </div>
+          </button>);
+      })}
+    </div>
+  </section>
+
+  {/* work area */}
+  <section style={{display:"grid",gridTemplateColumns:"auto 1fr",gap:56,alignItems:"start"}} className="work-grid">
+    <div style={{display:"flex",justifyContent:"center"}}><Phone screenKey={step.screen}/></div>
+
+    <div style={{minWidth:0,paddingTop:8}}>
+      <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:18,flexWrap:"wrap"}}>
+        <span style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:G1,fontWeight:600}}>Шаг {st+1}</span>
+        <span style={{width:3,height:3,borderRadius:"50%",background:G2}}/>
+        <span style={{fontSize:11,color:D,fontWeight:500,padding:"3px 10px",border:"1px solid "+G3,borderRadius:999}}>{step.zone}</span>
+      </div>
+
+      <h2 style={{fontSize:"clamp(28px, 3.6vw, 44px)",fontWeight:700,letterSpacing:"-.03em",lineHeight:1.05,color:D,margin:"0 0 16px",textWrap:"balance"}}>
+        {step.title}
+      </h2>
+
+      <p style={{fontSize:16,color:G1,lineHeight:1.55,margin:"0 0 28px",letterSpacing:"-.005em",maxWidth:580,textWrap:"pretty"}}>
+        {step.desc}
+      </p>
+
+      {sm&&step.metricPartner&&(
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:0,borderTop:"1px solid "+G3,borderBottom:"1px solid "+G3}} className="metrics-grid">
+        <div style={{padding:"22px 24px 22px 0",borderRight:"1px solid "+G3}} className="metric-cell-l">
+          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:12}}>
+            <span style={{width:5,height:5,background:D,borderRadius:1}}/>
+            <span style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:G1,fontWeight:600}}>Ценность для партнёра</span>
+          </div>
+          <div style={{fontSize:16,color:D,lineHeight:1.4,letterSpacing:"-.01em",fontWeight:500,textWrap:"pretty"}}>
+            {step.metricPartner}
+          </div>
+        </div>
+        <div style={{padding:"22px 0 22px 24px",position:"relative"}} className="metric-cell-r">
+          <div style={{position:"absolute",left:24,top:22,bottom:22,width:2,background:R}}/>
+          <div style={{paddingLeft:14}}>
+            <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:12}}>
+              <span style={{width:5,height:5,background:R,borderRadius:1}}/>
+              <span style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:R,fontWeight:600}}>Ценность для Альфа-Банка</span>
+            </div>
+            <div style={{fontSize:16,color:D,lineHeight:1.4,letterSpacing:"-.01em",fontWeight:500,textWrap:"pretty"}}>
+              {step.metricBank}
+            </div>
+          </div>
+        </div>
+      </div>)}
+
+      {/* nav */}
+      <div style={{display:"flex",gap:8,marginTop:32}}>
+        <button disabled={st===0} onClick={()=>setSt(p=>p-1)}
+          style={{display:"flex",alignItems:"center",gap:8,padding:"12px 20px",border:"1px solid "+G3,borderRadius:10,fontSize:13,fontWeight:600,color:st===0?G2:D,background:"#fff",cursor:st===0?"default":"pointer",transition:"all .18s",opacity:st===0?.5:1}}>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8.5 3L4.5 7l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          Назад
+        </button>
+        <button disabled={st===sc.steps.length-1} onClick={()=>setSt(p=>p+1)}
+          style={{display:"flex",alignItems:"center",gap:8,padding:"12px 22px",border:"none",borderRadius:10,fontSize:13,fontWeight:600,color:"#fff",background:st===sc.steps.length-1?G2:R,cursor:st===sc.steps.length-1?"default":"pointer",transition:"all .18s"}}>
+          Далее
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.5 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ BENEFITS ============ */}
+  {sm&&(
+  <section style={{marginTop:96}}>
+    <div style={{marginBottom:28}}>
+      <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:G1,fontWeight:600,marginBottom:10}}>01 / Партнёр</div>
+      <h3 style={{fontSize:"clamp(26px, 3vw, 36px)",fontWeight:700,letterSpacing:"-.025em",lineHeight:1.1,color:D,margin:"0 0 8px"}}>Преимущества для авиакомпании</h3>
+      <div style={{fontSize:14,color:G1,letterSpacing:"-.005em"}}>Что получает бизнес от интеграции Авиа Pay</div>
+    </div>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(3, minmax(0, 1fr))",borderTop:"1px solid "+G3}} className="benefits-grid">
+      {benefitsPartner.map((b,i)=>(
+        <div key={i} style={{padding:"26px 24px 28px",borderBottom:"1px solid "+G3,borderRight:(i%3!==2)?"1px solid "+G3:"none"}} className="benefit-cell">
+          <div style={{color:D,marginBottom:16,opacity:.85}}><Ico d={ICONS[b.icon]} size={24}/></div>
+          <div style={{fontSize:16,fontWeight:600,color:D,marginBottom:6,letterSpacing:"-.015em",lineHeight:1.2}}>{b.title}</div>
+          <div style={{fontSize:13,color:G1,lineHeight:1.5,letterSpacing:"-.005em"}}>{b.desc}</div>
+        </div>))}
+    </div>
+
+    <div style={{marginTop:56,marginBottom:28}}>
+      <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:R,fontWeight:600,marginBottom:10}}>02 / Альфа-Банк</div>
+      <h3 style={{fontSize:"clamp(26px, 3vw, 36px)",fontWeight:700,letterSpacing:"-.025em",lineHeight:1.1,color:D,margin:"0 0 8px"}}>Ценность для Альфа-Банка</h3>
+      <div style={{fontSize:14,color:G1,letterSpacing:"-.005em"}}>Стратегические эффекты от партнёрского канала авиалиний</div>
+    </div>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(3, minmax(0, 1fr))",borderTop:"1px solid "+G3}} className="benefits-grid">
+      {benefitsBank.map((b,i)=>(
+        <div key={i} style={{padding:"26px 24px 28px",borderBottom:"1px solid "+G3,borderRight:(i%3!==2)?"1px solid "+G3:"none",position:"relative"}} className="benefit-cell">
+          <div style={{color:R,marginBottom:16}}><Ico d={ICONS[b.icon]} size={24}/></div>
+          <div style={{fontSize:16,fontWeight:600,color:D,marginBottom:6,letterSpacing:"-.015em",lineHeight:1.2}}>{b.title}</div>
+          <div style={{fontSize:13,color:G1,lineHeight:1.5,letterSpacing:"-.005em"}}>{b.desc}</div>
+        </div>))}
+    </div>
+  </section>)}
+
+  {/* footer */}
+  <footer style={{marginTop:80,paddingTop:24,borderTop:"1px solid "+G3,display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
+    <div style={{display:"flex",alignItems:"center",gap:10}}>
+      <Mark size={22} radius={5} tone="ink"/>
+      <span style={{fontSize:11,color:G1,fontWeight:500,letterSpacing:"-.005em"}}>АО «Альфа-Банк» · xPlatform · Авиа Pay · 2026</span>
+    </div>
+    <span style={{fontSize:11,color:G2,letterSpacing:".02em"}}>v1.0 · концепт</span>
+  </footer>
+
+</main>
+
+{/* ============ RESPONSIVE ============ */}
+<style>{`
+@media (max-width: 1200px){
+  .hero-arc{opacity:.55;}
+}
+@media (max-width: 1024px){
+  .hero-grid{grid-template-columns: 1fr !important; gap: 20px !important; align-items: start !important;}
+  .hero-grid > div:last-child{padding-bottom: 0 !important;}
+}
+@media (max-width: 900px){
+  .work-grid{grid-template-columns: 1fr !important; gap: 36px !important;}
+  .benefits-grid{grid-template-columns: repeat(2, minmax(0, 1fr)) !important;}
+  .benefit-cell:nth-child(3n){border-right: 1px solid ${G3} !important;}
+  .benefit-cell:nth-child(2n){border-right: none !important;}
+}
+@media (max-width: 640px){
+  .hero-arc{display:none;}
+}
+@media (max-width: 720px){
+  header{padding: 22px 20px 28px !important;}
+  main{padding: 24px 20px 20px !important;}
+  .steps-row{display: flex !important; overflow-x: auto; gap: 8px !important; padding-bottom: 6px;}
+  .steps-row > button{flex: 0 0 130px;}
+  .metrics-grid{grid-template-columns: 1fr !important;}
+  .metric-cell-l{border-right: none !important; border-bottom: 1px solid ${G3} !important; padding: 20px 0 !important;}
+  .metric-cell-r{padding: 20px 0 20px 14px !important;}
+  .metric-cell-r > div:first-child{left: 0 !important;}
+  .metric-cell-r > div:last-child{padding-left: 16px !important;}
+  .benefits-grid{grid-template-columns: 1fr !important;}
+  .benefit-cell{border-right: none !important;}
+}
+@media (max-width: 480px){
+  h1{font-size: 44px !important;}
+}
+`}</style>
+
+</div>);
+}
+
+ReactDOM.render(<App/>,document.getElementById('root'));
+</script>
+</body>
+</html>
