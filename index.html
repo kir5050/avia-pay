@@ -3,662 +3,1732 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Авиа Pay — Customer Journey Map</title>
-<meta name="description" content="Интерактивный клиентский путь продукта Авиа Pay для авиакомпаний-партнёров Альфа-Банка">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B6BFF'/><path transform='translate(4,4)' d='M21,16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10,2.67,10,3.5V9l-8,5v2l8-2.5V19l-2,1.5V22l3.5-1,3.5,1v-1.5L13,19v-5.5l8,2.5z' fill='white'/></svg>">
+<title>Авиа Кошелёк — Customer Journey Map</title>
+<meta name="description" content="Интерактивный клиентский путь Авиа Кошелька — white-label кошелька для авиакомпаний-партнёров Альфа-Банка">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230A2150'/><g transform='translate(6.5,6) scale(2.2)' fill='%23FFFFFF'><path d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{
+  --bg:#FFFFFF; --bg-warm:#F6FAFE; --surface-1:#F0F6FC; --surface-2:#E6F0F9; --surface-3:#D9E8F5;
+  --line-1:rgba(10,33,80,0.08); --line-2:rgba(10,33,80,0.13); --line-3:rgba(10,33,80,0.20);
+  --ink-1:#0A2150; --ink-2:rgba(10,33,80,0.64); --ink-3:rgba(10,33,80,0.42); --ink-4:rgba(10,33,80,0.26);
+  --lime:#2EAEEE; --lime-deep:#0C8FD6; --lime-soft:#BFE7FB; --lime-card:#54BEF2; --lime-glow:rgba(12,143,214,0.50); --red:#E1342B;
+  --phone-bg:#FFFFFF; --phone-surf:#F1F6FB; --phone-text-1:#0A2150; --phone-text-2:#7C8BA8; --phone-text-3:#A9B6CC; --phone-line-1:#E7EEF6;
+  --font-body:'Onest',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --radius-sm:8px; --radius:12px; --radius-lg:20px; --radius-xl:28px;
+  --ease-silky:cubic-bezier(0.16,1,0.3,1); --ease-swift:cubic-bezier(0.4,0,0.2,1);
+}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{background:#F6F8FC;color:#0A1A2E}
-body{font-family:'Onest','Inter','SF Pro Text','Segoe UI',-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer}
+html,body{background:var(--bg);color:var(--ink-1)}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-feature-settings:"ss01","cv01";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:hidden}
+button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer;letter-spacing:inherit}
 button:focus{outline:none}
-button:focus-visible{outline:2px solid #0B6BFF;outline-offset:2px}
-::selection{background:#0A1A2E;color:#fff}
-::-webkit-scrollbar{height:4px;width:4px}
+button:focus-visible{outline:2px solid var(--ink-1);outline-offset:3px;border-radius:4px}
+::selection{background:var(--lime);color:var(--ink-1)}
+::-webkit-scrollbar{width:7px;height:7px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:#CBD5E3;border-radius:2px}
-.num{font-family:'JetBrains Mono','SF Mono',ui-monospace,'Menlo',monospace;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-@keyframes scrInFwd{from{opacity:0;transform:translate3d(24px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes scrInBack{from{opacity:0;transform:translate3d(-24px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes infoIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-/* animations play unconditionally (Safari + macOS Reduce Motion would otherwise suppress them); motion is small + brief */
-.scr-fwd{animation:scrInFwd .34s cubic-bezier(.22,.61,.36,1) both;will-change:transform,opacity}
-.scr-back{animation:scrInBack .34s cubic-bezier(.22,.61,.36,1) both;will-change:transform,opacity}
-.info-in{animation:infoIn .4s cubic-bezier(.22,.61,.36,1) both}
-.dot{transition:width .24s ease,background .24s ease}
-.dot:hover{background:#9AA4B1}
-.swipe-hint{display:none}
+::-webkit-scrollbar-thumb{background:rgba(10,10,10,0.12);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(10,10,10,0.22)}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.mono{font-family:var(--font-mono);font-feature-settings:"tnum"}
+.mesh-base{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vw 60vw at 88% -8%, rgba(46,174,238,0.16), transparent 55%),radial-gradient(50vw 50vw at -8% 18%, rgba(46,174,238,0.10), transparent 60%),radial-gradient(70vw 45vw at 50% 112%, rgba(225,52,43,0.06), transparent 55%)}
+.mesh-orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:0.5}
+.mesh-orb.a{width:460px;height:460px;top:-140px;right:-80px;background:radial-gradient(circle, rgba(46,174,238,0.6) 0%, rgba(46,174,238,0) 70%);animation:orbA 20s ease-in-out infinite alternate}
+.mesh-orb.b{width:380px;height:380px;top:34vh;left:-150px;background:radial-gradient(circle, rgba(46,174,238,0.4) 0%, rgba(46,174,238,0) 70%);animation:orbB 24s ease-in-out infinite alternate}
+@keyframes orbA{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-70px,50px) scale(1.12)}}
+@keyframes orbB{0%{transform:translate(0,0) scale(1)}100%{transform:translate(100px,-30px) scale(0.92)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.035;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.spotlight{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(300px 300px at var(--mx,50%) var(--my,30%), rgba(46,174,238,0.10), transparent 70%);transition:background 80ms linear}
+#root{position:relative;z-index:2}
+.eyebrow{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;color:var(--ink-3);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:24px;height:3px;background:var(--lime);border-radius:1px}
+.eyebrow.no-mark::before{display:none}
+.dot{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--ink-4);vertical-align:middle}
+.mark-hl{position:relative;display:inline-block}
+.mark-hl>span{position:relative;z-index:1}
+.mark-hl::after{content:"";position:absolute;left:-0.04em;right:-0.04em;bottom:0.1em;height:0.36em;background:var(--lime);z-index:0;border-radius:2px}
+.phone-screen{background:var(--phone-bg);color:var(--phone-text-1);height:100%;display:flex;flex-direction:column}
+.phone-status{padding:6px 16px 8px;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:600;color:var(--phone-text-1)}
+.phone-titlebar{padding:4px 14px 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--phone-line-1)}
+.mobile-step-nav{display:none}
+@media (max-width:960px){
+  .mobile-step-nav{display:inline-flex;align-items:center;gap:14px;padding:6px 6px;background:var(--bg);border:1px solid var(--line-2);border-radius:99px;box-shadow:0 8px 30px rgba(0,0,0,0.10)}
+  .mobile-step-nav button{width:40px;height:40px;border-radius:50%;border:none;background:var(--surface-1);color:var(--ink-1);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s ease,color .2s ease,transform .15s ease;-webkit-tap-highlight-color:transparent}
+  .mobile-step-nav button:not(:disabled):active{transform:scale(0.94)}
+  .mobile-step-nav button:not(:disabled):hover{background:var(--ink-1);color:#fff}
+  .mobile-step-nav button:disabled{opacity:.3;cursor:default}
+  .mobile-step-nav .counter{font-size:14px;color:var(--ink-2);font-weight:600;letter-spacing:0.02em;min-width:60px;text-align:center}
+  .variant-grid{grid-template-columns:1fr !important}
+}
+@media (max-width:1100px){.hero-grid{grid-template-columns:1fr !important;gap:28px !important;align-items:start !important}}
+@media (max-width:960px){
+  .work-grid{grid-template-columns:1fr !important;gap:48px !important}
+  .work-grid>*:first-child{display:flex;justify-content:center}
+  .bento-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .bento-grid>.b-large{grid-column:span 2 !important;grid-row:span 1 !important}
+}
+@media (max-width:720px){
+  .hero{padding:72px 20px 40px !important}
+  .section{padding-left:20px !important;padding-right:20px !important}
+  .step-rail{display:flex !important;grid-template-columns:none !important;gap:10px !important;overflow-x:auto;padding-bottom:10px !important;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .step-rail-item{flex:0 0 140px !important;min-width:140px !important;scroll-snap-align:start}
+  .metrics-grid{grid-template-columns:1fr !important}
+  .metrics-grid>.m-r{padding-left:0 !important;padding-top:24px !important;border-left:none !important;border-top:1px solid var(--line-2) !important}
+  .bento-grid{grid-template-columns:1fr !important}
+  .bento-grid>.b-large{grid-column:span 1 !important}
+  h1.display{font-size:52px !important;letter-spacing:-0.04em !important}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.18.2/dist/framer-motion.js"></script>
 </head>
 <body>
-<template id="__bundler_thumbnail" data-bg-color="#0A1A2E">
+<template id="__bundler_thumbnail" data-bg-color="#FFFFFF">
   <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="800" fill="#0A1A2E"/>
-    <path d="M180 620 Q560 220 1020 380" stroke="#0B6BFF" stroke-width="3" fill="none" stroke-dasharray="6 14" opacity="0.5"/>
-    <circle cx="180" cy="620" r="9" fill="#ffffff" opacity="0.55"/>
-    <circle cx="1020" cy="380" r="11" fill="#0B6BFF"/>
-    <rect x="480" y="290" width="240" height="240" rx="52" fill="#0B6BFF"/>
-    <g transform="translate(516,326) scale(7.2)"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></g>
+    <rect width="1200" height="800" fill="#FFFFFF"/>
+    <g transform="translate(120,250)">
+      <rect width="150" height="150" rx="34" fill="#0A2150"/>
+      <g transform="scale(2.344)"><g transform="translate(6.5,6) scale(2.2)" fill="#FFFFFF"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></g></g>
+    </g>
+    <text x="120" y="520" fill="#0A2150" font-family="system-ui" font-weight="800" font-size="90" letter-spacing="-3">Авиа</text>
+    <text x="120" y="628" fill="#2EAEEE" font-family="system-ui" font-weight="800" font-size="90" letter-spacing="-3">Кошелёк</text>
+    <text x="124" y="690" fill="rgba(10,33,80,0.5)" font-family="system-ui" font-size="26">White-label кошелёк · Customer Journey Map</text>
   </svg>
 </template>
+<div class="mesh-base"></div>
+<div class="mesh-orb a"></div>
+<div class="mesh-orb b"></div>
+<div class="grain"></div>
+<div class="spotlight" id="spotlight"></div>
 <div id="root"></div>
-<script type="text/babel">
-const {useState,useEffect,useRef}=React;
-/* Aviation palette: azure accent + deep navy surfaces + cool greys + gold for miles */
-const R="#0B6BFF",D="#0A1A2E",BG="#F6F8FC",G1="#68727F",G2="#9AA4B1",G3="#E4E9F0",G4="#EEF2F8",GOLD="#E0A43B";
+<script type="text/babel" data-presets="env,react">
+const { useState, useEffect, useRef } = React;
+const { motion, AnimatePresence, useTransform, useSpring, useMotionValue, useInView, LayoutGroup } = window.Motion;
 
-/* ========== BRAND GLYPH (upward plane) ========== */
-const Plane=({size=18,color="#fff",deg=0})=>(
-  <svg width={size} height={size} viewBox="0 0 24 24" fill={color} style={deg?{transform:`rotate(${deg}deg)`}:undefined} aria-hidden="true">
-    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-  </svg>
-);
-const Mark=({size=32,radius=7,tone="acc"})=>(
-  <div style={{width:size,height:size,background:tone==="acc"?R:D,borderRadius:radius,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-    <Plane size={Math.round(size*0.56)} color="#fff"/>
-  </div>
-);
+const SPRING = { silky:{type:"spring",stiffness:120,damping:22,mass:0.8}, snappy:{type:"spring",stiffness:380,damping:32} };
+const EASE = [0.16, 1, 0.3, 1];
 
-/* ========== DATA ========== */
+/* ===== BRAND MARK ===== */
+function GAMark({size=22, bg="#0A2150", ink="#FFFFFF", flat=false, radius=14}){
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" style={{display:"block",flexShrink:0}}>
+      {!flat && <rect width="64" height="64" rx={radius} fill={bg}/>}
+      <g transform="translate(6.5,6) scale(2.2)" fill={ink} stroke="none">
+        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+      </g>
+    </svg>
+  );
+}
 
-const scenarios=[
-{id:"new",label:"Новый клиент",desc:"Выпуск карты + пополнение + оплата",steps:[
-{title:"Точка входа",zone:"Партнёр",screen:"offer",desc:"Клиент видит баннер «Скидка до 35% на билеты по карте Авиа Pay» при оформлении заказа в приложении авиакомпании",metricPartner:"Рост конверсии оформления на 12–15% за счёт скидочного оффера",metricBank:"Охват: доступ к аудитории партнёра — миллионы активных пользователей без затрат на привлечение"},
-{title:"Оффер + согласия",zone:"Партнёр → Банк",screen:"consents",desc:"Экран с преимуществами: скидка на билеты, бесплатное обслуживание, мили за покупки. Согласия партнёра и банка",metricPartner:"Скидка от банка за счёт экономии на эквайринге — не из маржи партнёра",metricBank:"Стоимость привлечения ≈ 0 ₽ — клиент приходит сам через канал партнёра"},
-{title:"Ввод телефона",zone:"Банк (WebView)",screen:"phone",desc:"Клиент вводит номер телефона. Банк отправляет СМС с ОТР-кодом для идентификации",metricPartner:"Бесшовный UX: клиент не покидает приложение авиакомпании",metricBank:"Идентификация клиента за 20 секунд — без визита в отделение"},
-{title:"Подтверждение OTP",zone:"Банк (WebView)",screen:"otp",desc:"Клиент вводит 4-значный код из СМС. При успешной валидации клиент идентифицирован",metricPartner:"Минимальный отток: 94% клиентов успешно проходят верификацию",metricBank:"Формирование базы новых клиентов с привязкой к партнёру"},
-{title:"Заполнение анкеты",zone:"Банк (WebView)",screen:"form",desc:"ФИО, дата рождения, гражданство. Предзаполнение из данных партнёра. 2 шага — минимум полей для MVP",metricPartner:"Предзаполнение из данных партнёра — клиент тратит <60 сек на заявку",metricBank:"Новый клиент банка: выпуск карты без отделения и курьера"},
-{title:"Цифровая карта выпущена",zone:"Банк (WebView)",screen:"issued",desc:"Моментальный выпуск предоплаченной карты. Экран успеха с предложением пополнить и заказать пластик",metricPartner:"Клиент готов к покупке через 2 минуты после нажатия на баннер",metricBank:"Моментальный выпуск цифровой карты — конверсия в пластик до 60% от входа в воронку"},
-{title:"Пополнение карты",zone:"Банк (WebView)",screen:"topup",desc:"Для нового клиента: C2B-схема — пополнение через платёжный шлюз с карты другого банка",metricPartner:"Среднее пополнение: 2 500 ₽ — сумма, достаточная для покупки билета",metricBank:"Привлечение остатков из других банков. Рост балансов на счетах"},
-{title:"Оплата при бронировании",zone:"Партнёр",screen:"pay",desc:"Реквизиты карты автоматически переданы партнёру. Карта привязана к эквайрингу. Клиент видит скидку и платит",metricPartner:"Рост среднего чека +18%, повышение LTV клиента через совместную лояльность",metricBank:"Комиссионный доход от эквайринга. Активация карты = начало транзакционной активности"},
+/* ===== JOURNEY DATA ===== */
+const journeys=[
+{id:"new",group:"journey",label:"Новый клиент",desc:"Выпуск Авиа Кошелька · онлайн-идентификация · пополнение · оплата",steps:[
+  {title:"Точка входа",zone:"Авиакомпания",screen:"ga_checkout_high",desc:"Клиент оформляет заказ в приложении авиакомпании. На чек-ауте — оффер «+1000 миль при оплате Авиа Кошельком», встроенный в оформление заказа.",metricPartner:"Рост конверсии чек-аута: бонусный оффер в момент оплаты",metricBank:"Присутствие Авиа Кошелька в покупательском пути авиакомпании"},
+  {title:"Оффер + согласия",zone:"Авиакомпания → Банк",screen:"offer_consents",desc:"Экран оффера: мили за каждую оплату кошельком. Согласие клиента на передачу реквизитов и банковской тайны, памятка ЭДС, СОПД.",metricPartner:"Бонусы для клиента — за счёт экономии на эквайринге, а не из маржи авиакомпании",metricBank:"Подключение к Авиа Кошельку прямо в канале партнёра"},
+  {title:"Идентификация клиента",zone:"Банк",screen:"identify",desc:"Ввод номера телефона и кода из СМС. Идентификация реализуется во встроенном WebView либо нативно — полностью в контуре приложения авиакомпании.",metricPartner:"Идентификация за секунды — клиент не покидает приложение",metricBank:"Идентификация без визита в отделение"},
+  {title:"Анкета на открытие",zone:"Банк",screen:"form",desc:"ФИО и дата рождения. Поля предзаполнены из данных партнёра — клиенту не нужно вводить вручную.",metricPartner:"Заявка занимает меньше минуты — поля предзаполнены",metricBank:"Выпуск кошелька без отделения и курьера"},
+  {title:"Кошелёк выпущен",zone:"Банк",screen:"issued_limit",desc:"Авиа Кошелёк выпущен моментально в цифровом тарифе. На старте для нового клиента действует лимит 15 000 ₽. Чтобы оплатить заказ выше этой суммы, клиенту предлагается пройти онлайн-идентификацию.",metricPartner:"Клиент уже получил кошелёк в канале авиакомпании — следующий шаг снимает лимит для оплаты среднего чека",metricBank:"Банк получает нового клиента и первый открытый продукт в партнёрском канале авиакомпании"},
+  {title:"Онлайн-идентификация",zone:"Банк · Госуслуги · WebView",screen:"online_id",desc:"После выпуска кошелька клиент проходит онлайн-идентификацию через сервисы банка: авторизуется в Госуслугах, даёт согласие на передачу данных, делает селфи, фотографирует страницу паспорта и указывает адрес проживания. После успешной проверки лимиты снимаются.",metricPartner:"Клиент может оплатить заказ выше 15 000 ₽ без ухода из приложения и без смены способа оплаты",metricBank:"Альфа-Банк предоставляет технологию доидентификации и переводит клиента в полноценный платёжный статус после успешной проверки"},
+  {title:"Пополнение кошелька",zone:"Банк",screen:"topup_c2b_high",desc:"После успешной онлайн-идентификации клиент пополняет кошелёк с карты другого банка через платёжный шлюз (C2B). Достаточно суммы заказа.",metricPartner:"Оплата проходит здесь же — клиент не уходит с чек-аута",metricBank:"Пополнение кошелька — старт транзакционной активности клиента"},
+  {title:"Привязка к Авиа Кошельку",zone:"Банк → Авиакомпания",screen:"bind",desc:"Реквизиты кошелька автоматически передаются в приложение авиакомпании. Авиа Кошелёк появляется как способ оплаты — без ручного ввода реквизитов.",metricPartner:"Привязка автоматическая — без ручного ввода реквизитов",metricBank:"Авиа Кошелёк закрепляется как способ оплаты у партнёра"},
+  {title:"Оплата на чек-ауте",zone:"Авиакомпания",screen:"pay_bonus_high",desc:"Клиент платит Авиа Кошельком после снятия лимитов. Вместо скидки — начисление миль: +1000 за оплату. Заказ оплачен.",metricPartner:"Начисление миль повышает ценность каждой покупки",metricBank:"Активный кошелёк — начало транзакционной активности"},
 ]},
-{id:"existing",label:"Действующий клиент",desc:"Привязка карты + пополнение + оплата",steps:[
-{title:"Точка входа",zone:"Партнёр",screen:"offer",desc:"Баннер «Добавить карту к оплате» при бронировании. У клиента уже есть карта Альфа-Банка — остаётся только привязать её",metricPartner:"Аудитория 20 млн клиентов Альфа-Банка — готовые покупатели с картами",metricBank:"Рост транзакционной активности по существующим картам"},
-{title:"Оффер + согласия",zone:"Партнёр → Банк",screen:"consents",desc:"Согласия на привязку карты и передачу банковской тайны. Памятка ЭДС, СОПД",metricPartner:"Экономия на эквайринге до 30% при оплате через Авиа Pay",metricBank:"Увеличение доли оплат через Авиа Pay в платёжном миксе партнёра"},
-{title:"Идентификация",zone:"Банк (WebView)",screen:"phone",desc:"Ввод номера телефона + ОТР. Банк идентифицирует клиента",metricPartner:"Быстрая привязка — клиент не уходит из приложения",metricBank:"Создание связки «клиент банка — клиент партнёра» для аналитики и кросс-продаж"},
-{title:"Выбор карты",zone:"Банк (WebView)",screen:"select",desc:"WebView отображает все активные карты в маскированном виде. Клиент выбирает карту для оплаты",metricPartner:"Автоматическая привязка — нет ручного ввода реквизитов (рост конверсии)",metricBank:"Данные о предпочтениях клиента: какую карту выбирает для покупок у партнёра"},
-{title:"Пополнение (me2me)",zone:"Банк (WebView)",screen:"topup_me2me",desc:"Если баланс недостаточен — запрос на пополнение через me2me (перевод между своими счетами)",metricPartner:"Клиент не уходит при нехватке средств — пополняет карту прямо в процессе",metricBank:"Консолидация остатков клиента на карте банка"},
-{title:"Оплата со скидкой",zone:"Партнёр",screen:"pay",desc:"Реквизиты переданы → карта привязана к эквайрингу → применяется скидка → клиент платит",metricPartner:"Рост частоты покупок на 25% благодаря совместной программе лояльности",metricBank:"Рост оборота по эквайрингу через партнёрский канал"},
+{id:"existing",group:"journey",label:"Действующий клиент",desc:"Подключение кошелька · выбор карты · оплата",steps:[
+  {title:"Точка входа",zone:"Авиакомпания",screen:"ga_checkout",desc:"На чек-ауте авиакомпании — оффер «+1000 миль при оплате Авиа Кошельком». Клиент уже клиент Альфа-Банка.",metricPartner:"Готовая база клиентов Альфа-Банка — простое подключение Авиа Кошелёк",metricBank:"Рост активности клиентов через новый канал"},
+  {title:"Оффер + согласия",zone:"Авиакомпания → Банк",screen:"offer_consents",desc:"Оффер милями + согласие клиента на передачу реквизитов и банковской тайны.",metricPartner:"Оплата Авиа Кошелёк выгоднее для авиакомпании, чем сторонние способы оплаты на чек-ауте",metricBank:"Рост доли Авиа Кошелька в платёжном миксе партнёра"},
+  {title:"Идентификация клиента",zone:"Банк",screen:"identify",desc:"Ввод номера телефона и кода из СМС. Реализация — во встроенном WebView либо нативно в приложении авиакомпании.",metricPartner:"Быстрая привязка — клиент остаётся в приложении авиакомпании",metricBank:"Связка «клиент банка — клиент партнёра» для аналитики"},
+  {title:"Выбор карты",zone:"Банк",screen:"select_card",desc:"Клиент выбирает любую активную карту Альфа-Банка или выпускает новую — если не хочет привязывать действующую. Реализация: WebView либо нативно в контуре авиакомпании.",metricPartner:"Автоматическая привязка карты — без ручного ввода реквизитов",metricBank:"Данные о предпочтительной карте клиента у партнёра"},
+  {title:"Кошелёк подключён",zone:"Банк",screen:"wallet_ready",desc:"Авиа Кошелёк подключён к выбранной карте клиента в один шаг.",metricPartner:"Кошелёк подключён к карте клиента в один шаг",metricBank:"Готовый к оплате Авиа Кошелёк"},
+  {title:"Пополнение кошелька",zone:"Банк",screen:"topup_me2me",desc:"Если на карте недостаточно средств — пополнение между своими счетами (me2me) прямо в процессе.",metricPartner:"Клиент пополняет кошелёк при нехватке средств — не уходит с чек-аута",metricBank:"Клиент пополняет и оплачивает из кошелька — рост оборота по каналу"},
+  {title:"Оплата на чек-ауте",zone:"Авиакомпания",screen:"pay_bonus",desc:"Клиент платит Авиа Кошелёк. Начисление миль за оплату — без явной скидки.",metricPartner:"Совместная лояльность повышает частоту повторных покупок",metricBank:"Рост оборота по эквайрингу через канал партнёра"},
 ]},
-{id:"no_card",label:"Клиент без активной карты",desc:"Выпуск карты + привязка + оплата",steps:[
-{title:"Точка входа",zone:"Партнёр",screen:"offer",desc:"Информер о повышенной скидке на билеты по карте Авиа Pay",metricPartner:"Реактивация спящих клиентов банка через канал партнёра",metricBank:"Возврат неактивных клиентов: выпуск новой дебетовой карты без затрат на ремаркетинг"},
-{title:"Согласия + идентификация",zone:"Банк (WebView)",screen:"consents",desc:"Согласия банка + ввод телефона + OTP. Банк определяет клиента как действующего без активной карты",metricPartner:"Партнёр получает лояльного клиента с банковской историей",metricBank:"Идентификация по существующему профилю — не нужна полная анкета"},
-{title:"Предложение выпуска",zone:"Банк (WebView)",screen:"upsell",desc:"Экран: «Выпустите бесплатную карту Авиа Pay и получите повышенную скидку»",metricPartner:"Дополнительная мотивация к покупке — скидка привязана к новой карте",metricBank:"Конверсия в выпуск карты: 55% — эффективнее прямых каналов в 3 раза"},
-{title:"Заявка на карту",zone:"Банк (WebView)",screen:"form",desc:"Заполнение анкеты для выпуска дебетовой карты. Предзаполнение ФИО из данных банка",metricPartner:"Предзаполнение из данных банка — максимально простая заявка для клиента",metricBank:"Выпуск полноценной дебетовой карты: долгосрочный продукт с потенциалом кросс-продаж"},
-{title:"Выбор доставки пластика",zone:"Банк (WebView)",screen:"delivery",desc:"Выбор отделения или курьерской доставки. После получения пластика — автоматическая привязка к партнёру",metricPartner:"После активации пластика — автоматическая привязка к оплате у партнёра",metricBank:"Заказ пластика: +64% клиентов → долгосрочная активация и NPS"},
-{title:"Привязка и оплата",zone:"Партнёр",screen:"pay",desc:"После активации карты — автоматическая передача реквизитов и привязка к оплате через API",metricPartner:"LTV клиента +40% за счёт регулярных покупок с кэшбэком",metricBank:"Полноценный активный клиент с картой, транзакционной историей и балансом"},
-]}
+{id:"no_card",group:"journey",label:"Без активной карты",desc:"Идентификация · выпуск кошелька · оплата",steps:[
+  {title:"Точка входа",zone:"Авиакомпания",screen:"ga_checkout",desc:"Информер о повышенных бонусах при оплате Авиа Кошельком на чек-ауте авиакомпании.",metricPartner:"Возврат «спящих» клиентов через канал авиакомпании",metricBank:"Повторная активация клиента без затрат на ремаркетинг"},
+  {title:"Оффер + согласия",zone:"Авиакомпания → Банк",screen:"offer_consents",desc:"Оффер + согласия. Банк определяет клиента по ID клиента в Банке — действующий клиент без активного кошелька.",metricPartner:"Лояльный клиент с банковской историей",metricBank:"Идентификация по ID клиента в Банке — без полной анкеты"},
+  {title:"Идентификация клиента",zone:"Банк",screen:"identify",desc:"Ввод номера телефона и кода из СМС. WebView либо нативная реализация в приложении авиакомпании.",metricPartner:"Идентификация за секунды в приложении авиакомпании",metricBank:"Быстрая идентификация действующего клиента"},
+  {title:"Предложение открыть кошелёк",zone:"Банк",screen:"upsell",desc:"«Откройте бесплатный Авиа Кошелёк и получайте мили». Выпуск Авиа Кошелька — без пластика на старте.",metricPartner:"Бонусы привязаны к новому кошельку — мотивация к покупке",metricBank:"Конверсия в выпуск кошелька выше прямых каналов"},
+  {title:"Анкета на открытие",zone:"Банк",screen:"form",desc:"Заполнение анкеты для выпуска кошелька. ФИО предзаполнены из данных банка.",metricPartner:"Простая заявка — поля предзаполнены из данных банка",metricBank:"Полноценный кошелёк с потенциалом кросс-продаж"},
+  {title:"Кошелёк выпущен",zone:"Банк",screen:"issued",desc:"Выпуск Авиа Кошелька. Клиент платит Авиа Кошельком — с тем же набором преимуществ.",metricPartner:"Клиент платит Авиа Кошельком сразу после выпуска",metricBank:"Активация кошелька в день выпуска"},
+  {title:"Пополнение кошелька",zone:"Банк",screen:"topup_c2b",desc:"Пополнение кошелька с карты другого банка (C2B). Сумма заказа доступна для оплаты здесь же.",metricPartner:"Сумма заказа доступна для оплаты здесь же",metricBank:"Пополнение кошелька — старт транзакционной активности клиента"},
+  {title:"Заказ пластика",zone:"Банк",screen:"delivery",desc:"Заказ пластиковой карты курьером или в отделении. После активации — автоматическая привязка к способу оплаты Авиа Кошелёк.",metricPartner:"Пластик с предустановленной привязкой к Авиа Кошелёк",metricBank:"Долгосрочная активация клиента"},
+  {title:"Привязка и оплата",zone:"Авиакомпания",screen:"pay_bonus",desc:"После активации кошелька — автоматическая передача реквизитов и привязка к способу оплаты Авиа Кошелёк. Оплата с начислением миль.",metricPartner:"Регулярные покупки с начислением миль",metricBank:"Активный клиент с кошельком и транзакционной историей"},
+]},
+{id:"future_pay",group:"capability",label:"Кошелёк будущего",desc:"Видение будущего: кошелёк как финансовое ядро и помощник путешествия",steps:[
+  {title:"Кошелёк-помощник в поездке",zone:"Авиа Кошелёк · Vision",screen:"future_position",desc:"Видение будущего Авиа Кошелька: кошелёк не просто хранит деньги, а понимает контекст поездки — где пассажир, что происходит с рейсом и какая помощь нужна прямо сейчас.",metricPartner:"Авиакомпания снижает тревожность пассажира и превращает сервисные ситуации в управляемый цифровой опыт",metricBank:"Альфа-Банк становится финансовым ядром тревел-сценария, а не отдельным банковским приложением"},
+  {title:"Rebooking Wallet",zone:"Рейс задержан / отменён",screen:"future_rebooking",desc:"При отмене рейса или длительной задержке кошелёк автоматически открывает временный лимит на еду, такси или отель до момента, пока авиакомпания оказывает услугу. Клиенту не нужно сначала тратить свои деньги и ждать возврат.",metricPartner:"Снижение стресса в критичный момент: пассажир сразу видит доступные средства и понятные категории трат",metricBank:"Контекстный лимит формирует доверие к кошельку как к инструменту управления риском поездки"},
+  {title:"Travel-кредит при багаже",zone:"Багаж не прилетел",screen:"future_baggage",desc:"Если багаж задержан, кошелёк моментально начисляет travel-кредит или временный лимит на предметы первой необходимости — без бумажной волокиты и ожидания ручного решения.",metricPartner:"Пассажир получает помощь сразу в точке проблемы, а не после обращения в поддержку",metricBank:"Банк предоставляет партнёру финансовый сервис мгновенной поддержки в нестандартных ситуациях"},
+  {title:"Мильный эквайринг",zone:"Мили ↔ деньги",screen:"future_miles_cash",desc:"Клиент может докупить недостающую часть билета деньгами из кошелька по спецкурсу или конвертировать часть миль в рубли на кошельке, чтобы потратить их в аэропорту.",metricPartner:"Мили становятся более ликвидными и чаще возвращают клиента в экосистему авиакомпании",metricBank:"Кошелёк становится единым расчётным слоем между лояльностью, деньгами и покупками"},
+  {title:"Smart Fast-Track и Lounge ID",zone:"Аэропорт",screen:"future_vip",desc:"Для клиентов со статусом или оборотом кошелёк предлагает Fast-Track за 1 милю и динамический QR-код Wallet ID для прохода в лаунж, привязанный к текущему рейсу.",metricPartner:"Премиальный опыт активируется в нужный момент — прямо перед поездкой и без отдельной карты",metricBank:"Оборот и статус кошелька превращаются в понятные тревел-привилегии"},
+  {title:"Копилка на отпуск и Upgrade-фонд",zone:"До поездки",screen:"future_savings_upgrade",desc:"Клиент копит на отпуск внутри кошелька: на остаток начисляются проценты и мили. Отдельно можно заморозить сумму как заявку на апгрейд до бизнес-класса — если место появится, списание пройдёт автоматически.",metricPartner:"Авиакомпания получает ранний спрос на будущие поездки и апгрейды",metricBank:"Кошелёк получает понятную тревел-цель, снижая отток средств на вывод"},
+  {title:"Сервисы в точке прибытия",zone:"После посадки",screen:"future_arrival",desc:"После посадки кошелёк предлагает трансфер с фиксированной ценой и для международных рейсов — валютный буфер с виртуальным мультивалютным счётом для первых расходов в стране прибытия.",metricPartner:"Авиакомпания сопровождает пассажира после перелёта и расширяет ценность путешествия",metricBank:"Кошелёк становится платёжным инструментом всей поездки — от билета до первого такси"},
+]},
+{id:"online_identity",group:"capability",label:"Онлайн-идентификация",desc:"Технология Альфа-Банка для снятия лимитов внутри партнёрского сценария",steps:[
+  {title:"Зачем нужна идентификация",zone:"Авиакомпания → Банк",screen:"id_value",desc:"Авиакомпании важно закрывать средний чек выше 15 000 ₽. Альфа-Банк предоставляет сервис онлайн-идентификации, который позволяет клиенту повысить статус кошелька без офиса и без выхода из приложения.",metricPartner:"Клиент остаётся в сценарии покупки и получает возможность оплатить билет выше базового лимита",metricBank:"Банк предоставляет партнёру технологический сервис, который конвертирует цифровой кошелёк в полноценный платёжный продукт"},
+  {title:"Вход через Госуслуги",zone:"Банк · Госуслуги",screen:"id_gosuslugi",desc:"Клиент авторизуется через Госуслуги и даёт согласие на передачу данных в банк для подтверждения личности.",metricPartner:"Процесс выглядит привычно и доверенно для клиента",metricBank:"Сервис банка получает подтверждённые данные для дальнейшей проверки"},
+  {title:"Селфи и паспорт",zone:"Банк",screen:"id_bio",desc:"Клиент делает селфи и фотографирует страницу паспорта. Проверка проходит в банковском контуре.",metricPartner:"Весь процесс проходит в мобильном сценарии, без визита в офис",metricBank:"Банк снижает риск и повышает качество клиентского профиля"},
+  {title:"Адрес проживания",zone:"Банк",screen:"id_address",desc:"Клиент указывает адрес проживания. После проверки статус кошелька обновляется, лимиты снимаются.",metricPartner:"Клиент сразу возвращается к оплате билета",metricBank:"После успешной проверки клиент становится полноценным идентифицированным клиентом"},
+  {title:"Лимиты сняты",zone:"Банк → Авиакомпания",screen:"id_done",desc:"Клиент видит подтверждение, что лимиты сняты, и может пополнить кошелёк на сумму заказа.",metricPartner:"Дорогой заказ не теряется из-за лимита базового кошелька",metricBank:"Повышение статуса клиента открывает больший транзакционный потенциал"},
+]},
+{id:"payment",group:"capability",label:"Оплата кошельком",desc:"Оплата онлайн, в полёте и в аэропорту",variantLabels:{online:"Онлайн-покупка билета",flight:"Оплата в полёте",airport:"Оплата в аэропорту"},variantDescs:{online:"Классический сценарий покупки билета в приложении авиакомпании",flight:"Покупка на борту через QR даже при ограниченном интернете",airport:"Покупки в аэропорту с дополнительной выгодой в милях"},variants:{
+  online:[
+    {title:"Онлайн-покупка билета",zone:"Авиакомпания · online",screen:"shop_product",desc:"Клиент выбирает рейс в приложении авиакомпании. Подсвечивается выгода оплаты через Авиа Кошелёк: +1000 миль.",metricPartner:"Выгода Авиа Кошелька видна уже в карточке рейса",metricBank:"Узнаваемость Авиа Кошелька в каталоге партнёра"},
+    {title:"Добавил в корзину",zone:"Авиакомпания · online",screen:"cart",desc:"Билет в корзине. Баннер «+1000 миль при оплате Авиа Кошельком» рядом с итоговой суммой.",metricPartner:"Бонусный баннер в корзине — стимул завершить заказ",metricBank:"Напоминание об Авиа Кошельке в корзине"},
+    {title:"Перешёл в оформление",zone:"Авиакомпания · online",screen:"checkout_methods",desc:"Оформление заказа, выбор способа оплаты среди СБП, SberPay и Авиа Кошелёк.",metricPartner:"Авиа Кошелёк — в списке способов оплаты",metricBank:"Присутствие среди привычных способов оплаты"},
+    {title:"Оплатил билет",zone:"Авиакомпания · online",screen:"paid",desc:"Оплата прошла в один тап. +1000 миль начислено на счёт лояльности.",metricPartner:"Оплата в один тап, бонусы начислены",metricBank:"Завершённая транзакция по Авиа Кошельку"},
+  ],
+  flight:[
+    {title:"Покупка во время полёта",zone:"Борт · offline QR",screen:"flight_catalog",desc:"В полёте клиент выбирает товар или питание. При ограниченном интернете бортовая система генерирует QR для списания с Авиа Кошелька.",metricPartner:"Авиакомпания получает дополнительный платёжный сценарий там, где обычный онлайн-эквайринг недоступен",metricBank:"Кошелёк становится инструментом платежей за пределами классического онлайн-чек-аута"},
+    {title:"QR работает без интернета",zone:"Борт · offline QR",screen:"flight_qr",desc:"QR содержит параметры покупки: рейс, сумма, merchant ID, срок действия и одноразовый токен. Клиент подтверждает оплату в приложении, а операция резервируется до синхронизации.",metricPartner:"Покупка возможна даже при ограниченной связи на борту",metricBank:"После появления связи операция синхронизируется и списывается с кошелька"},
+    {title:"Списание и синхронизация",zone:"Банк · Авиакомпания",screen:"flight_sync",desc:"После восстановления связи бортовая система и банк сверяют токен, сумму и рейс. Средства списываются с кошелька, клиент получает чек и мили.",metricPartner:"Контроль списания привязан к конкретному рейсу и покупке",metricBank:"Снижение риска повторного списания за счёт одноразового токена и сверки операции"},
+  ],
+  airport:[
+    {title:"Покупки в аэропорту",zone:"Аэропорт · retail",screen:"airport_offer",desc:"В магазинах, кафе и сервисах аэропорта клиент видит дополнительную выгоду при оплате Авиа Кошельком — например, повышенный кэшбэк в милях.",metricPartner:"Кошелёк расширяет присутствие авиакомпании в аэропортовой инфраструктуре",metricBank:"Рост частоты транзакций по кошельку вне покупки билета"},
+    {title:"Оплата в аэропорту",zone:"Аэропорт · retail",screen:"airport_paid",desc:"Клиент оплачивает покупку кошельком и получает повышенные мили. Остаток на кошельке сохраняется для будущих поездок и покупок.",metricPartner:"Клиент возвращает остатки в будущие покупки внутри экосистемы авиакомпании",metricBank:"Транзакционный сценарий продлевается за пределы билета"},
+  ],
+}},
+{id:"refunds",group:"capability",label:"Возвраты",desc:"Мгновенные возвраты билетов и компенсации при задержках",variantLabels:{ticket:"Возврат билета",delay:"Компенсация при задержке"},variantDescs:{ticket:"Мгновенный возврат средств на кошелёк при отмене рейса",delay:"Целевые начисления на воду, питание и поддержку при задержке"},variants:{
+  ticket:[
+    {title:"Возврат билета",zone:"Авиакомпания",screen:"refund_ticket",desc:"При отмене рейса и официальном решении о возврате клиенту предлагается мгновенный возврат средств на Авиа Кошелёк.",metricPartner:"У клиента появляется быстрый и понятный способ получить деньги без ожидания стандартного возврата на карту",metricBank:"Средства возвращаются на кошелёк и могут быть использованы для будущих покупок"},
+    {title:"Мгновенное зачисление",zone:"Кошелёк",screen:"refund_instant",desc:"Деньги поступают на кошелёк сразу после подтверждения возврата со стороны авиакомпании. Клиент видит зачисление в истории операций.",metricPartner:"Снижается негатив от отмены рейса: клиент быстро видит деньги и может купить новый билет",metricBank:"Кошелёк становится основным счётом для сервисных выплат партнёра"},
+    {title:"Процесс для партнёра",zone:"Авиакомпания → Банк",screen:"refund_partner",desc:"Для авиакомпании процесс строится по конкретному рейсу и номеру кошелька: партнёр подтверждает возврат, банк зачисляет средства на нужный кошелёк.",metricPartner:"Возврат можно делать точечно: по рейсу, заказу и кошельку клиента",metricBank:"Интеграция делает кошелёк сервисным инструментом партнёрских выплат"},
+  ],
+  delay:[
+    {title:"Задержка рейса",zone:"Авиакомпания",screen:"delay_notice",desc:"При задержке рейса клиент получает уведомление: на кошелёк начислены средства для воды, питания или другой поддержки в рамках правил обслуживания пассажиров.",metricPartner:"Авиакомпания может быстро оказать поддержку клиенту без ручной выдачи ваучеров",metricBank:"Кошелёк используется как быстрый канал целевых начислений"},
+    {title:"Компенсация в кошельке",zone:"Кошелёк",screen:"delay_credit",desc:"Клиент видит зачисление, назначение выплаты и где её можно использовать. Уведомление сохраняется в истории кошелька.",metricPartner:"Клиент понимает, что происходит, и получает помощь в одном привычном интерфейсе",metricBank:"Рост доверия к кошельку как к помощнику в нестандартных ситуациях"},
+  ],
+}},
+{id:"manage",group:"capability",label:"Управление",desc:"Кошелёк как личный кабинет и помощник пассажира",steps:[
+  {title:"Доступ в профиле",zone:"Авиакомпания",screen:"profile_access",desc:"Авиа Кошелёк доступен в профиле клиента в приложении авиакомпании — рядом с бонусами и картой лояльности.",metricPartner:"Кошелёк всегда под рукой в приложении авиакомпании",metricBank:"Регулярные заходы в Авиа Кошелёк"},
+  {title:"Главная кошелька",zone:"Кошелёк",screen:"wallet_home",desc:"Баланс, мили, история операций и быстрые действия с картой на главном экране кошелька.",metricPartner:"Прозрачный баланс и история операций",metricBank:"Вовлечённость в кошелёк"},
+  {title:"Уведомления по рейсу",zone:"Кошелёк · помощник",screen:"wallet_notifications",desc:"Кошелёк информирует клиента о важных событиях: перенос рейса, возврат, компенсация, изменение расписания.",metricPartner:"Кошелёк становится каналом заботы и информирования пассажира",metricBank:"Рост регулярного использования кошелька как сервисного раздела"},
+  {title:"Возвраты и компенсации",zone:"Кошелёк",screen:"wallet_refunds",desc:"В личном кабинете видны начисления по отмене или задержке рейса: сумма, назначение, рейс и статус.",metricPartner:"Клиент понимает, за что начислены средства и куда обращаться",metricBank:"Сервисные выплаты закрепляют кошелёк как основной клиентский счёт"},
+  {title:"Пополнение / перевод",zone:"Кошелёк",screen:"wallet_topup",desc:"Пополнить со счёта в другом банке, со счёта в Альфа-Банке или настроить автопополнение.",metricPartner:"Пополнение в пару тапов — деньги готовы к покупке",metricBank:"Регулярные пополнения — рост оборота по кошельку"},
+  {title:"Безопасность",zone:"Кошелёк",screen:"wallet_security",desc:"В личном кабинете есть информер о безопасности: кошелёк — часть цифровой инфраструктуры авиакомпании и банковского контура Альфа-Банка.",metricPartner:"Повышается доверие к кошельку как к продукту авиакомпании",metricBank:"Снижается барьер использования банковского продукта в партнёрском интерфейсе"},
+  {title:"Действия с картой",zone:"Кошелёк",screen:"wallet_actions",desc:"Изменить пин-код, заморозить или закрыть карту, посмотреть тарифы и условия, настроить автопополнение.",metricPartner:"Полное самообслуживание по карте",metricBank:"Снижение нагрузки на поддержку"},
+  {title:"Реквизиты",zone:"Кошелёк",screen:"wallet_requisites",desc:"Просмотр и копирование реквизитов карты — номер, срок, CVC под защитой.",metricPartner:"Реквизиты под рукой для любых платежей",metricBank:"Удобство использования кошелька"},
+]},
+{id:"security",group:"capability",label:"Безопасность",desc:"Доверие к кошельку как к продукту авиакомпании и банковскому сервису",steps:[
+  {title:"Кошелёк в инфраструктуре авиакомпании",zone:"Авиакомпания",screen:"security_main",desc:"Клиент видит, что кошелёк встроен в приложение авиакомпании, связан с программой лояльности и обслуживается в банковском контуре Альфа-Банка.",metricPartner:"Доверие к продукту выше, потому что он воспринимается как часть экосистемы авиакомпании",metricBank:"Банковский сервис получает доверие через партнёрский интерфейс"},
+  {title:"Защита операций",zone:"Банк",screen:"security_ops",desc:"Операции подтверждаются кодом, биометрией или одноразовым токеном. Реквизиты и CVC скрыты, критичные действия требуют подтверждения.",metricPartner:"Клиенту проще использовать кошелёк для покупок и возвратов",metricBank:"Снижение рисков по операциям и повышение доверия к продукту"},
+  {title:"Контроль в личном кабинете",zone:"Кошелёк",screen:"wallet_security",desc:"В кошельке собраны уведомления, история операций, заморозка, реквизиты и статус безопасности.",metricPartner:"Клиент понимает, где контролировать все действия по кошельку",metricBank:"Самообслуживание снижает нагрузку на поддержку"},
+]},
+{id:"installment",group:"capability",label:"Рассрочка",desc:"Оплата частями с Авиа Кошельком — 4 платежа без переплаты",steps:[
+  {title:"Оффер рассрочки",zone:"Авиакомпания",screen:"inst_offer",desc:"На чек-ауте — «Оплата частями с Авиа Кошельком»: разбейте заказ на 4 платежа без переплаты.",metricPartner:"Рассрочка повышает доступность дорогих покупок",metricBank:"Новый платёжный инструмент в канале партнёра"},
+  {title:"Выбор графика",zone:"Банк",screen:"inst_plan",desc:"Клиент выбирает план: 4 платежа раз в две недели. Видна сумма каждого платежа.",metricPartner:"Прозрачный график — 4 платежа без переплаты",metricBank:"Понятные условия повышают конверсию"},
+  {title:"Согласие",zone:"Банк",screen:"inst_consent",desc:"Согласие на условия оплаты частями и график платежей.",metricPartner:"Согласие в один экран",metricBank:"Оформление без лишних шагов"},
+  {title:"Подтверждение",zone:"Банк",screen:"inst_confirm",desc:"Первый платёж — сейчас, остальные — по графику. Без процентов и переплаты.",metricPartner:"Первый платёж сейчас, остальное — позже",metricBank:"Рост среднего чека за счёт рассрочки"},
+  {title:"Оформлено",zone:"Авиакомпания",screen:"inst_done",desc:"Рассрочка оформлена. +1000 миль начислено. График платежей доступен в кошельке.",metricPartner:"Бонусы начисляются и за рассрочку",metricBank:"Лояльность поверх рассрочки"},
+]},
+];
+const benefitsClient=[
+  {icon:"gift",title:"Мили за каждую оплату",desc:"+1000 миль при оплате Авиа Кошельком и бонусы за каждую покупку — копятся в программе лояльности",accent:"+1000"},
+  {icon:"wallet",title:"Кошелёк без пластика",desc:"Авиа Кошелёк выпускается моментально — платить можно сразу, без ожидания карты"},
+  {icon:"refresh",title:"Улучшенные сценарии оплаты",desc:"Онлайн-оплата, рассрочка и оплата в один тап"},
+  {icon:"sparkle",title:"Моментальное пополнение",desc:"С карты другого банка или со счёта в Альфа-Банке — в пару тапов"},
+];
+const benefitsPartner=[
+  {icon:"trend",title:"Экономия на эквайринге",desc:"Оплата через Авиа Кошелёк выгоднее для авиакомпании, чем сторонние способы на чек-ауте",accent:"эквайринг"},
+  {icon:"wallet",title:"Остатки для будущих покупок",desc:"Клиенты используют остатки на кошельке не для вывода, а для следующих покупок билетов, услуг и товаров в экосистеме авиакомпании"},
+  {icon:"id",title:"Онлайн-идентификация",desc:"Технология Альфа-Банка позволяет доидентифицировать клиента внутри сценария авиакомпании и снять лимит для оплаты среднего чека"},
+  {icon:"shield",title:"Снижение тревожности пассажира",desc:"Кошелёк закрывает риск-сценарии поездки: задержка, отмена, багаж, возвраты и компенсации — в одном окне авиакомпании"},
+  {icon:"users",title:"Новые клиенты",desc:"Готовая аудитория Альфа-Банка подключается прямо в канале авиакомпании"},
+  {icon:"chart",title:"Частота покупок и средний чек",desc:"Совместная лояльность мотивирует возвращаться и покупать больше"},
+  {icon:"sparkle",title:"Совместные предложения",desc:"Бонусы клиенту финансируются за счёт экономии на эквайринге — не из маржи партнёра"},
+];
+const benefitsBank=[
+  {icon:"refresh",title:"Рост транзакционного оборота",desc:"Розничный оборот по эквайрингу через канал авиакомпании",accent:"РТО"},
+  {icon:"users",title:"Новые клиенты",desc:"Подключение клиентов к Авиа Кошелька в покупательском пути партнёра"},
+  {icon:"data",title:"Данные и кросс-продажи",desc:"Связка «клиент банка — покупатель партнёра» для новых продуктов"},
 ];
 
-/* ========== LINE ICONS (monochrome) ========== */
-const Ico=({d,size=22})=>(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{d}</svg>);
+const futureVisionCards=[
+  {icon:"shield",title:"Финансовый страховой щит",desc:"Временный лимит на еду, такси, отель или предметы первой необходимости при задержке, отмене или проблемах с багажом."},
+  {icon:"refresh",title:"Мили как деньги",desc:"Докупить билет деньгами из кошелька, конвертировать часть миль в рубли или потратить их в аэропорту."},
+  {icon:"airport",title:"Аэропорт без лишних шагов",desc:"Fast-Track, лаунж, покупки в терминале и повышенные мили активируются в момент, когда пассажиру это нужно."},
+  {icon:"savings",title:"Копилка на отпуск",desc:"Остатки в кошельке получают тревел-цель: проценты, мили и возможность заранее забронировать upgrade-фонд."},
+  {icon:"plane",title:"Контекст рейса",desc:"Кошелёк знает рейс, терминал, статус задержки и предлагает конкретное действие вместо общей банковской витрины."},
+  {icon:"wallet",title:"Единое окно поездки",desc:"Билет, возврат, компенсация, трансфер, валюта и покупки собираются в одном финансовом сценарии авиакомпании."},
+];
+
+/* ===== ICONS ===== */
+const Ico=({d,size=22,stroke=1.6})=>(
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round">{d}</svg>
+);
 const ICONS={
   savings:<><path d="M12 3v4M5 11h14M5 11v8a2 2 0 002 2h10a2 2 0 002-2v-8M5 11a4 4 0 014-4h6a4 4 0 014 4"/><circle cx="16" cy="15" r="1"/></>,
   users:<><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 11a3 3 0 100-6M21.5 19a4.5 4.5 0 00-6-4.3"/></>,
   chart:<><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></>,
   refresh:<><path d="M3 12a9 9 0 0115.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 01-15.5 6.3L3 16M3 21v-5h5"/></>,
   gift:<><path d="M20 12v8H4v-8M2 8h20v4H2zM12 8v13M12 8s-4-5-7-3c-2 1.5-1 5 3 5h4zM12 8s4-5 7-3c2 1.5 1 5-3 5h-4z"/></>,
-  shield:<><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6l8-3z"/><path d="M9 12l2 2 4-4"/></>,
-  ticket:<><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4V8z"/><path d="M14 6v12" strokeDasharray="1.5 2"/></>,
+  sparkle:<><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></>,
   card:<><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></>,
+  wallet:<><path d="M3 7a2 2 0 012-2h12a2 2 0 012 2M3 7v10a2 2 0 002 2h14a2 2 0 002-2v-6a2 2 0 00-2-2H5a2 2 0 01-2-2zM17 13h.01"/></>,
   trend:<><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></>,
-  bank:<><path d="M3 10h18L12 3 3 10zM5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></>,
   data:<><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></>,
-  link:<><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></>,
-  plane:<><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor" stroke="none"/></>,
+  id:<><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="10" r="2.2"/><path d="M8 16c.8-2 7.2-2 8 0"/></>,
+  qr:<><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h2v2h-2zM19 15h2M15 19h6v2"/></>,
+  plane:<><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></>,
+  bell:<><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></>,
+  shield:<><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5L16 9"/></>,
+  refund:<><path d="M4 7h12a4 4 0 010 8H8"/><path d="M8 11l-4-4 4-4"/><path d="M12 19h8"/></>,
+  food:<><path d="M6 3v8M9 3v8M6 7h3M14 3v18M18 3v7a4 4 0 01-4 4"/></>,
+  airport:<><path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></>,
+  arrow_r:<><path d="M5 12h14M13 5l7 7-7 7"/></>,
+  arrow_l:<><path d="M19 12H5M11 5l-7 7 7 7"/></>,
+  restart:<><path d="M3 12a9 9 0 109-9 9 9 0 00-7 3.5M3 3v4h4"/></>,
 };
 
-const benefitsPartner=[
-{icon:"ticket",title:"Экономия на эквайринге",desc:"Сниженная ставка за транзакции по карте Авиа Pay — экономия до 30% vs обычный interchange"},
-{icon:"users",title:"20 млн готовых клиентов",desc:"Альфа-Банк приводит платёжеспособную аудиторию в канал авиакомпании"},
-{icon:"trend",title:"Рост среднего чека +18%",desc:"Клиенты с Авиа Pay тратят больше за счёт кэшбэка, миль и скидок"},
-{icon:"refresh",title:"Частота покупок +25%",desc:"Совместная лояльность мотивирует возвращаться к авиакомпании"},
-{icon:"plane",title:"Совместные офферы",desc:"Скидки финансируются банком из экономии на эквайринге, не из маржи партнёра"},
-{icon:"shield",title:"BNPL / рассрочка",desc:"Дополнительный инструмент увеличения конверсии и чека на билеты"},
-];
-const benefitsBank=[
-{icon:"users",title:"Новые клиенты",desc:"Привлечение клиентов через партнёров с CAC ≈ 0 ₽ (vs 3 000–5 000 ₽ в прямых каналах)"},
-{icon:"card",title:"Выпуск карт",desc:"Моментальный выпуск карт в канале авиакомпании — конверсия до 50% от входа в воронку"},
-{icon:"chart",title:"Рост оборота",desc:"Объём транзакций по эквайрингу через партнёрскую сеть авиалиний"},
-{icon:"savings",title:"Привлечение остатков",desc:"Пополнение карт из других банков — рост балансов на счетах Альфа-Банка"},
-{icon:"data",title:"Данные и аналитика",desc:"Связка «клиент банка — покупатель партнёра» для таргетированных продуктов"},
-{icon:"link",title:"Кросс-продажи",desc:"Кредиты, страхование, инвестиции — на базе транзакционной истории у партнёра"},
-];
+/* ===== HOOKS ===== */
+function useReveal(once=true, amount=0.2){
+  const ref = useRef(null);
+  const inView = useInView(ref, { once, amount });
+  return [ref, inView];
+}
+function useGlobalSpotlight(){
+  useEffect(()=>{
+    const el = document.getElementById('spotlight');
+    if(!el) return;
+    const onMove=(e)=>{ el.style.setProperty('--mx', e.clientX+'px'); el.style.setProperty('--my', e.clientY+'px'); };
+    window.addEventListener('mousemove', onMove);
+    return ()=>window.removeEventListener('mousemove', onMove);
+  },[]);
+}
 
-/* ========== PHONE SCREENS ========== */
-
-const ScreenShell=({title,children})=>(
-  <div style={{height:"100%",display:"flex",flexDirection:"column",background:"#F5F6F8"}}>
-    <div style={{padding:"6px 16px 10px",display:"flex",justifyContent:"space-between",alignItems:"center",fontSize:10,fontWeight:600,color:D}}>
-      <span className="num">9:41</span>
-      <div style={{display:"flex",gap:4,alignItems:"center"}}>
-        <svg width="14" height="9" viewBox="0 0 14 9" fill="none"><rect x="0.5" y="0.5" width="10" height="8" rx="1.5" stroke={D}/><rect x="2" y="2" width="7" height="5" fill={D}/><rect x="11.5" y="3" width="1.5" height="3" rx="0.4" fill={D}/></svg>
-      </div>
-    </div>
-    <div style={{padding:"4px 16px 8px",display:"flex",alignItems:"center",gap:8,borderBottom:"1px solid "+G3}}>
-      <Mark size={20} radius={5}/>
-      <div style={{fontSize:11,fontWeight:600,color:D,letterSpacing:"-.01em"}}>{title}</div>
-    </div>
-    <div style={{flex:1,overflow:"hidden"}}>{children}</div>
+/* ===== PHONE PRIMITIVES ===== */
+const PRow = ({l,v,last,strong})=>(
+  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:last?"none":"1px solid var(--phone-line-1)",fontSize:12}}>
+    <span style={{color:"var(--phone-text-2)"}}>{l}</span>
+    <span className="num" style={{fontWeight:strong?700:600,color:"var(--phone-text-1)"}}>{v}</span>
   </div>
 );
-
-const BTN=(label,primary=true)=>(
-  <div style={{background:primary?R:"#fff",color:primary?"#fff":D,border:primary?"none":"1px solid "+G3,borderRadius:10,padding:"11px 0",fontWeight:600,fontSize:13,textAlign:"center"}}>{label}</div>
+const PBtn = (label,kind="dark")=>(
+  <div style={{
+    background: kind==="dark"?"var(--ink-1)":kind==="lime"?"var(--lime)":"#fff",
+    color: kind==="dark"?"#fff":"var(--ink-1)",
+    border: kind==="ghost"?"1px solid var(--phone-line-1)":"none",
+    borderRadius:11,padding:"12px 0",fontWeight:600,fontSize:13,textAlign:"center"
+  }}>{label}</div>
 );
-
-const Row=({l,v,last})=>(
-  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:last?"none":"1px solid "+G3,fontSize:12}}>
-    <span style={{color:G1}}>{l}</span><span style={{fontWeight:600,color:D}} className="num">{v}</span>
+const Bonus = ({txt="+1000 миль при оплате Авиа Кошельком"})=>(
+  <div style={{background:"var(--lime)",borderRadius:11,padding:"11px 12px",display:"flex",alignItems:"center",gap:9}}>
+    <GAMark size={22} radius={6}/>
+    <div style={{fontSize:11.5,fontWeight:700,color:"var(--ink-1)",lineHeight:1.25,letterSpacing:"-.01em"}}>{txt}</div>
   </div>
 );
-
-const ArcBg=({o=0.12})=>(
-  <svg width="130" height="86" viewBox="0 0 130 86" style={{position:"absolute",right:-8,bottom:-12,opacity:o}} aria-hidden="true">
-    <path d="M4 76 Q66 8 126 42" stroke="#fff" strokeWidth="1.4" fill="none" strokeDasharray="2.5 5" strokeLinecap="round"/>
-    <circle cx="126" cy="42" r="3" fill="#fff"/>
-  </svg>
+const WalletCard = ({balance="0 ₽",num="•••• 4567",soft=false})=>(
+  <div style={{background:soft?"var(--lime-card)":"var(--lime)",borderRadius:14,padding:"13px 14px",position:"relative",overflow:"hidden"}}>
+    <div style={{position:"absolute",top:12,right:13}}><GAMark size={20} bg="transparent" flat={true} ink="#0A2150"/></div>
+    <div style={{fontSize:9,opacity:.7,textTransform:"uppercase",letterSpacing:".1em",color:"var(--ink-1)",fontWeight:700}}>Авиа Кошелёк</div>
+    <div className="num" style={{fontSize:15,fontWeight:700,letterSpacing:"0.22em",marginTop:14,color:"var(--ink-1)"}}>{num}</div>
+    <div className="num" style={{fontSize:11,marginTop:6,color:"var(--ink-1)",opacity:.7,fontWeight:600}}>Баланс · {balance}</div>
+  </div>
+);
+const TickCircle = ()=>(
+  <div style={{width:46,height:46,background:"var(--lime)",borderRadius:"50%",margin:"0 auto 12px",display:"flex",alignItems:"center",justifyContent:"center"}}>
+    <svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M4 9l3.5 3.5L14 6" stroke="#0A0A0A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+  </div>
+);
+const PTitle = ({t,s})=>(
+  <React.Fragment>
+    <div style={{fontSize:16,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:"-.02em",lineHeight:1.2}}>{t}</div>
+    {s&&<div style={{fontSize:11,color:"var(--phone-text-2)",marginTop:4}}>{s}</div>}
+  </React.Fragment>
 );
 
-const S={
-offer:{title:"Оформление билета",content:()=>(
-  <div style={{padding:"14px 16px",display:"flex",flexDirection:"column",gap:12}}>
-    {/* boarding-pass style ticket */}
-    <div style={{border:"1px solid "+G3,borderRadius:14,background:"#fff",overflow:"hidden"}}>
-      <div style={{padding:"12px 14px 10px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+/* ===== SCREENS ===== */
+const SCREENS = {
+  future_position:{title:"Кошелёк будущего", render:()=>(
+    <div style={{padding:16}}>
+      <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:12}}>
+        <GAMark size={34} radius={10}/>
         <div>
-          <div style={{fontSize:21,fontWeight:700,color:D,letterSpacing:".02em"}} className="num">MOW</div>
-          <div style={{fontSize:9,color:G1,marginTop:1}}>Москва</div>
-        </div>
-        <div style={{flex:1,display:"flex",alignItems:"center",justifyContent:"center",gap:6,padding:"0 10px"}}>
-          <div style={{flex:1,height:1,borderTop:"1px dashed "+G3}}/>
-          <Plane size={13} color={R} deg={45}/>
-          <div style={{flex:1,height:1,borderTop:"1px dashed "+G3}}/>
-        </div>
-        <div style={{textAlign:"right"}}>
-          <div style={{fontSize:21,fontWeight:700,color:D,letterSpacing:".02em"}} className="num">AER</div>
-          <div style={{fontSize:9,color:G1,marginTop:1}}>Сочи</div>
+          <div style={{fontSize:16,fontWeight:800,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>Авиа Кошелёк</div>
+          <div style={{fontSize:10,color:"var(--phone-text-2)"}}>умный помощник в поездке</div>
         </div>
       </div>
-      <div style={{borderTop:"1px dashed "+G3}}/>
-      <div style={{padding:"9px 14px",display:"flex",justifyContent:"space-between",alignItems:"flex-end"}}>
-        <div>
-          <div style={{fontSize:8,color:G2,textTransform:"uppercase",letterSpacing:".06em"}}>Рейс · 12 июля</div>
-          <div style={{fontSize:11,fontWeight:600,color:D,marginTop:2}} className="num">DP 6421 · 09:40</div>
+      <div style={{background:"var(--lime)",borderRadius:14,padding:"14px 13px",marginBottom:11}}>
+        <div style={{fontSize:10,fontWeight:800,color:"var(--ink-1)",textTransform:"uppercase",letterSpacing:".08em",opacity:.7}}>Предсказуемость</div>
+        <div style={{fontSize:18,fontWeight:800,color:"var(--ink-1)",letterSpacing:"-.03em",lineHeight:1.15,marginTop:4}}>Кошелёк знает, что нужно пассажиру сейчас</div>
+      </div>
+      {[{l:"Где пассажир",v:"Терминал B · посадка через 40 мин"},{l:"Статус рейса",v:"AV 1134 · задержка 3 ч 10 мин"},{l:"Что предложить",v:"Еда · такси · rebooking-лимит"}].map((r,i)=>(<PRow key={i} l={r.l} v={r.v} last={i===2}/>))}
+      <div style={{marginTop:12}}>{PBtn("Открыть помощника поездки","dark")}</div>
+    </div>
+  )},
+  future_rebooking:{title:"Rebooking Wallet", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Рейс задержан" s="AV 1134 · задержка более 3 часов"/>
+      <div style={{margin:"12px 0",background:"var(--phone-surf)",borderRadius:14,padding:"13px"}}>
+        <div style={{fontSize:10,color:"var(--phone-text-2)",fontWeight:700,textTransform:"uppercase",letterSpacing:".06em"}}>Доступный лимит</div>
+        <div className="num" style={{fontSize:30,fontWeight:800,color:"var(--phone-text-1)",letterSpacing:"-.04em",marginTop:2}}>25 000 ₽</div>
+        <div style={{fontSize:10.5,color:"var(--phone-text-2)",marginTop:2}}>на еду, такси или отель до решения по рейсу</div>
+      </div>
+      {[{n:"Питание в аэропорту",i:"food"},{n:"Такси до отеля",i:"airport"},{n:"Отель на ночь",i:"wallet"}].map((a,i)=>(
+        <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",borderBottom:i<2?"1px solid var(--phone-line-1)":"none"}}>
+          <div style={{width:30,height:30,borderRadius:9,background:"var(--lime)",display:"flex",alignItems:"center",justifyContent:"center",color:"var(--ink-1)"}}><Ico d={ICONS[a.i]} size={16}/></div>
+          <div style={{flex:1,fontSize:12,fontWeight:650,color:"var(--phone-text-1)"}}>{a.n}</div>
+          <span style={{fontSize:10,color:"var(--phone-text-2)"}}>доступно</span>
+        </div>))}
+      <div style={{marginTop:12}}>{PBtn("Использовать лимит","dark")}</div>
+    </div>
+  )},
+  future_baggage:{title:"Travel-кредит", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Багаж задержан" s="Мы уже знаем статус по рейсу"/>
+      <div style={{margin:"12px 0",border:"1px solid var(--phone-line-1)",borderRadius:14,padding:"13px"}}>
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <div style={{width:38,height:38,borderRadius:12,background:"var(--lime)",display:"flex",alignItems:"center",justifyContent:"center"}}><Ico d={ICONS.shield} size={20}/></div>
+          <div>
+            <div style={{fontSize:13,fontWeight:800,color:"var(--phone-text-1)"}}>Начислен travel-кредит</div>
+            <div style={{fontSize:10,color:"var(--phone-text-2)"}}>на предметы первой необходимости</div>
+          </div>
         </div>
-        <div style={{textAlign:"right"}}>
-          <div style={{fontSize:8,color:G2,textTransform:"uppercase",letterSpacing:".06em"}}>Ваш билет</div>
-          <div style={{fontSize:17,fontWeight:700,color:D,letterSpacing:"-.01em",marginTop:1}} className="num">2 729 ₽</div>
+        <div className="num" style={{fontSize:28,fontWeight:800,color:"var(--phone-text-1)",letterSpacing:"-.03em",marginTop:12}}>15 000 ₽</div>
+      </div>
+      {["Одежда и гигиена","Аптека","Доставка в отель"].map((t,i)=>(
+        <div key={i} style={{display:"inline-flex",margin:"0 6px 7px 0",padding:"7px 9px",borderRadius:99,background:"var(--phone-surf)",fontSize:10.5,fontWeight:650,color:"var(--phone-text-1)"}}>{t}</div>
+      ))}
+      <div style={{fontSize:10,color:"var(--phone-text-3)",lineHeight:1.35,margin:"6px 0 12px"}}>Без бумажной анкеты: начисление связано с рейсом и статусом багажа.</div>
+      {PBtn("Оплатить покупку","dark")}
+    </div>
+  )},
+  future_miles_cash:{title:"Мильный эквайринг", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Мили + кошелёк" s="Оплатите билет гибко"/>
+      <div style={{marginTop:12,background:"var(--phone-surf)",borderRadius:14,padding:"13px"}}>
+        <PRow l="Стоимость билета" v="32 400 миль"/>
+        <PRow l="На счёте" v="24 900 миль"/>
+        <PRow l="Не хватает" v="7 500 миль" last={true} strong={true}/>
+      </div>
+      <div style={{margin:"11px 0",padding:"12px",borderRadius:13,border:"1.5px solid var(--ink-1)",background:"#fff"}}>
+        <div style={{fontSize:13,fontWeight:800,color:"var(--phone-text-1)"}}>Докупить из кошелька</div>
+        <div style={{fontSize:10.5,color:"var(--phone-text-2)",marginTop:3}}>Спецкурс для участников программы лояльности</div>
+        <div className="num" style={{fontSize:22,fontWeight:800,letterSpacing:"-.02em",marginTop:7}}>3 750 ₽</div>
+      </div>
+      <div style={{display:"flex",gap:8}}><div style={{flex:1}}>{PBtn("Докупить","dark")}</div><div style={{flex:1}}>{PBtn("Мили в ₽","ghost")}</div></div>
+    </div>
+  )},
+  future_vip:{title:"Smart Fast-Track", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Привилегии по рейсу" s="Доступны перед вылетом"/>
+      <div style={{margin:"12px 0",display:"flex",gap:8}}>
+        <div style={{flex:1,background:"var(--lime)",borderRadius:14,padding:"12px"}}>
+          <div style={{fontSize:11,fontWeight:800,color:"var(--ink-1)"}}>Fast-Track</div>
+          <div className="num" style={{fontSize:24,fontWeight:900,color:"var(--ink-1)",letterSpacing:"-.03em",marginTop:6}}>1 миля</div>
+          <div style={{fontSize:9.5,color:"var(--ink-1)",opacity:.7}}>для Premium</div>
+        </div>
+        <div style={{flex:1,background:"var(--phone-surf)",borderRadius:14,padding:"12px",display:"flex",alignItems:"center",justifyContent:"center"}}>
+          <div style={{width:62,height:62,border:"6px solid var(--ink-1)",borderRadius:8,position:"relative"}}>
+            <div style={{position:"absolute",inset:18,border:"5px solid var(--ink-1)",borderRadius:4}}/>
+          </div>
+        </div>
+      </div>
+      <PRow l="Wallet ID" v="привязан к AV 1134"/>
+      <PRow l="Лаунж" v="QR действует до посадки" last={true}/>
+      <div style={{marginTop:12}}>{PBtn("Активировать проход","dark")}</div>
+    </div>
+  )},
+  future_savings_upgrade:{title:"Копилка и Upgrade", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Копилка на отпуск" s="Деньги работают на будущую поездку"/>
+      <div style={{margin:"12px 0"}}><WalletCard balance="86 400 ₽" soft={true}/></div>
+      <PRow l="Начисление" v="проценты + мили"/>
+      <PRow l="Цель" v="Стамбул · сентябрь"/>
+      <PRow l="Накоплено" v="72%" last={true} strong={true}/>
+      <div style={{margin:"12px 0",padding:"11px 12px",background:"var(--phone-surf)",borderRadius:12}}>
+        <div style={{fontSize:12,fontWeight:800,color:"var(--phone-text-1)"}}>Upgrade-фонд</div>
+        <div style={{fontSize:10.5,color:"var(--phone-text-2)",marginTop:2}}>Заморозить 18 000 ₽ до −24 ч. Если место появится — апгрейд подтвердится автоматически.</div>
+      </div>
+      {PBtn("Заморозить на апгрейд","dark")}
+    </div>
+  )},
+  future_arrival:{title:"После посадки", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Добро пожаловать" s="Самолёт приземлился · AYT"/>
+      <div style={{marginTop:12,padding:"13px",borderRadius:14,background:"var(--phone-surf)"}}>
+        <div style={{fontSize:13,fontWeight:800,color:"var(--phone-text-1)"}}>Трансфер готов</div>
+        <div style={{fontSize:10.5,color:"var(--phone-text-2)",marginTop:3}}>Выход 4 · цена зафиксирована</div>
+        <div className="num" style={{fontSize:24,fontWeight:850,color:"var(--phone-text-1)",marginTop:8}}>2 900 ₽</div>
+      </div>
+      <div style={{margin:"11px 0",padding:"12px",border:"1px solid var(--phone-line-1)",borderRadius:13}}>
+        <div style={{fontSize:12,fontWeight:800,color:"var(--phone-text-1)"}}>Валютный буфер</div>
+        <div style={{fontSize:10.5,color:"var(--phone-text-2)",marginTop:3}}>Открыть виртуальный счёт для первых расходов в Турции</div>
+        <div className="num" style={{fontSize:17,fontWeight:800,marginTop:8}}>₺ 3 000</div>
+      </div>
+      <div style={{display:"flex",gap:8}}><div style={{flex:1}}>{PBtn("Списать","dark")}</div><div style={{flex:1}}>{PBtn("Открыть ₺","ghost")}</div></div>
+    </div>
+  )},
+  ga_checkout_high:{title:"Чек-аут · Авиакомпания", render:()=>(
+    <div style={{padding:"14px 16px",display:"flex",flexDirection:"column",gap:11}}>
+      <div style={{display:"flex",alignItems:"center",gap:8}}>
+        <GAMark size={22} radius={6}/>
+        <span style={{fontSize:11,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:".02em"}}>Авиакомпания</span>
+      </div>
+      <div style={{border:"1px solid var(--phone-line-1)",borderRadius:12,padding:"11px 13px"}}>
+        <div style={{fontSize:10,color:"var(--phone-text-2)",textTransform:"uppercase",letterSpacing:".06em"}}>Ваш заказ</div>
+        <div style={{fontSize:12,color:"var(--phone-text-1)",marginTop:5,fontWeight:600}}>Авиабилет · Москва — Сочи</div>
+        <div style={{fontSize:10,color:"var(--phone-text-2)",marginTop:2}}>в одну сторону · эконом</div>
+        <div className="num" style={{fontSize:22,fontWeight:800,color:"var(--phone-text-1)",letterSpacing:"-.02em",marginTop:6}}>24 990 ₽</div>
+      </div>
+      <Bonus/>
+      <div style={{fontSize:10.5,color:"var(--phone-text-2)",lineHeight:1.35,marginTop:-2}}>Для оплаты Авиа Кошельком после выпуска потребуется онлайн-идентификация</div>
+      <div style={{marginTop:2}}>{PBtn("Оформить заказ","dark")}</div>
+    </div>
+  )},
+  ga_checkout:{title:"Чек-аут · Авиакомпания", render:()=>(
+    <div style={{padding:"14px 16px",display:"flex",flexDirection:"column",gap:11}}>
+      <div style={{display:"flex",alignItems:"center",gap:8}}>
+        <GAMark size={22} radius={6}/>
+        <span style={{fontSize:11,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:".02em"}}>Авиакомпания</span>
+      </div>
+      <div style={{border:"1px solid var(--phone-line-1)",borderRadius:12,padding:"11px 13px"}}>
+        <div style={{fontSize:10,color:"var(--phone-text-2)",textTransform:"uppercase",letterSpacing:".06em"}}>Ваш заказ</div>
+        <div style={{fontSize:12,color:"var(--phone-text-1)",marginTop:5,fontWeight:600}}>Авиабилет · Москва — Сочи</div>
+        <div style={{fontSize:10,color:"var(--phone-text-2)",marginTop:2}}>в одну сторону · эконом</div>
+        <div className="num" style={{fontSize:22,fontWeight:800,color:"var(--phone-text-1)",letterSpacing:"-.02em",marginTop:6}}>8 990 ₽</div>
+      </div>
+      <Bonus/>
+      <div style={{marginTop:2}}>{PBtn("Оформить заказ","dark")}</div>
+    </div>
+  )},
+  offer_consents:{title:"Оффер + согласия", render:()=>(
+    <div style={{padding:"15px 16px"}}>
+      <GAMark size={38} radius={11}/>
+      <div style={{fontSize:17,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:"-.02em",lineHeight:1.2,marginTop:11}}>Платите через Авиа Кошелёк</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",marginTop:4,marginBottom:12}}>Подключите кошелёк и получайте мили за каждую оплату</div>
+      {["+1000 миль за оплату","Бесплатно навсегда","Бонусы за каждую покупку"].map((t,i)=>(
+        <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"8px 0",borderTop:i===0?"1px solid var(--phone-line-1)":"none",borderBottom:"1px solid var(--phone-line-1)",fontSize:12,color:"var(--phone-text-1)",fontWeight:500}}>
+          <span style={{width:16,height:16,borderRadius:"50%",background:"var(--lime)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+            <svg width="10" height="10" viewBox="0 0 14 14" fill="none"><path d="M3 7l3 3 5-6" stroke="#0A0A0A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </span>{t}
+        </div>))}
+      <div style={{marginTop:13}}>{PBtn("Продолжить","dark")}</div>
+      <div style={{fontSize:8,color:"var(--phone-text-3)",marginTop:9,lineHeight:1.4}}>Нажимая «Продолжить», я даю согласие на передачу реквизитов и банковской тайны, подтверждаю Памятку ЭДС и СОПД</div>
+    </div>
+  )},
+  identify:{title:"Идентификация клиента", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Идентификация клиента" s="Введите номер — пришлём код из СМС"/>
+      <div style={{borderBottom:"1.5px solid var(--phone-text-1)",padding:"10px 0 8px",marginTop:14}}>
+        <div style={{fontSize:9,color:"var(--phone-text-2)",textTransform:"uppercase",letterSpacing:".06em"}}>Номер телефона</div>
+        <div className="num" style={{fontSize:18,fontWeight:600,color:"var(--phone-text-1)",letterSpacing:".02em",marginTop:2}}>+7 (999) 123-45-67</div>
+      </div>
+      <div style={{display:"flex",gap:7,justifyContent:"center",margin:"16px 0 6px"}}>
+        {[4,8,2,""].map((d,i)=>(
+          <div key={i} className="num" style={{width:40,height:48,background:"var(--phone-surf)",borderRadius:10,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,fontWeight:700,color:"var(--phone-text-1)",border:i===3?"1.5px solid var(--ink-1)":"1px solid var(--phone-line-1)"}}>
+            {d}{i===3&&<span style={{opacity:.35,marginLeft:1}}>|</span>}</div>))}
+      </div>
+      <div className="num" style={{fontSize:11,color:"var(--phone-text-2)",fontWeight:600,textAlign:"center",marginBottom:12}}>Код из СМС · повторно через 0:25</div>
+      {PBtn("Подтвердить","dark")}
+    </div>
+  )},
+  form:{title:"Анкета на открытие", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Заполните заявку"/>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",marginTop:6,marginBottom:12,display:"flex",alignItems:"center",gap:8}}>
+        <span>Шаг 1 из 2</span>
+        <div style={{flex:1,height:3,background:"var(--phone-line-1)",borderRadius:2,position:"relative"}}>
+          <div style={{position:"absolute",inset:0,width:"50%",background:"var(--lime)",borderRadius:2}}/></div>
+      </div>
+      {[{l:"Фамилия",v:"Купреев"},{l:"Имя",v:"Роман"},{l:"Отчество",v:"Александрович"},{l:"Дата рождения",v:"15.03.1990"}].map((f,i)=>(
+        <div key={i} style={{padding:"7px 0",borderBottom:"1px solid var(--phone-line-1)"}}>
+          <div style={{fontSize:9,color:"var(--phone-text-2)",textTransform:"uppercase",letterSpacing:".06em"}}>{f.l}</div>
+          <div className="num" style={{fontSize:13,fontWeight:500,color:"var(--phone-text-1)",marginTop:1}}>{f.v}</div>
+        </div>))}
+      <div style={{fontSize:9,color:"var(--phone-text-3)",margin:"8px 0 12px"}}>Поля предзаполнены из данных партнёра</div>
+      {PBtn("Открыть кошелёк","dark")}
+    </div>
+  )},
+  issued:{title:"Кошелёк выпущен", render:()=>(
+    <div style={{padding:16,textAlign:"center"}}>
+      <TickCircle/>
+      <div style={{fontSize:16,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>Авиа Кошелёк выпущен</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",margin:"6px 0 13px",lineHeight:1.4}}>Пополните кошелёк и оплачивайте покупки с милями</div>
+      <div style={{marginBottom:13,textAlign:"left"}}><WalletCard balance="0 ₽"/></div>
+      <div style={{display:"flex",gap:8}}>
+        <div style={{flex:1}}>{PBtn("Пополнить","dark")}</div>
+        <div style={{flex:1}}>{PBtn("Оплатить","lime")}</div>
+      </div>
+    </div>
+  )},
+  issued_limit:{title:"Кошелёк выпущен", render:()=>(
+    <div style={{padding:16,textAlign:"center"}}>
+      <TickCircle/>
+      <div style={{fontSize:16,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>Авиа Кошелёк выпущен</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",margin:"6px 0 11px",lineHeight:1.4}}>Сейчас действует лимит 15 000 ₽. Для оплаты этого заказа нужно пройти онлайн-идентификацию.</div>
+      <div style={{marginBottom:11,textAlign:"left"}}><WalletCard balance="0 ₽"/></div>
+      <div style={{background:"var(--phone-surf)",borderRadius:12,padding:"10px 11px",textAlign:"left",marginBottom:12}}>
+        <PRow l="Лимит сейчас" v="15 000 ₽"/>
+        <PRow l="Сумма заказа" v="24 990 ₽" last={true} strong={true}/>
+      </div>
+      {PBtn("Снять лимиты","dark")}
+    </div>
+  )},
+  online_id:{title:"Онлайн-идентификация", render:()=>{
+    const items=[
+      {n:"Вход в Госуслуги",d:"авторизация через приложение партнёра"},
+      {n:"Согласие",d:"передача данных в банк"},
+      {n:"Селфи",d:"проверка живого присутствия"},
+      {n:"Фото паспорта",d:"страница с основными данными"},
+      {n:"Адрес проживания",d:"для завершения анкеты"},
+    ];
+    return (
+    <div style={{padding:16}}>
+      <PTitle t="Онлайн-идентификация" s="Снимем лимиты для оплаты заказа"/>
+      <div style={{margin:"11px 0 12px",padding:"10px 12px",background:"var(--lime)",borderRadius:12,color:"var(--ink-1)",textAlign:"left"}}>
+        <div style={{fontSize:10,fontWeight:800,textTransform:"uppercase",letterSpacing:".07em",opacity:.7}}>Заказ выше лимита</div>
+        <div style={{fontSize:12.5,fontWeight:700,lineHeight:1.3,marginTop:3}}>Пройдите проверку через сервисы банка — после неё можно пополнить кошелёк и оплатить билет.</div>
+      </div>
+      <div style={{display:"flex",flexDirection:"column",gap:7}}>
+        {items.map((it,i)=>(
+          <div key={i} style={{display:"flex",gap:9,alignItems:"flex-start",padding:"8px 0",borderBottom:i<items.length-1?"1px solid var(--phone-line-1)":"none"}}>
+            <span className="num" style={{width:20,height:20,borderRadius:"50%",background:i<2?"var(--lime)":"var(--phone-surf)",border:"1px solid var(--phone-line-1)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:800,color:"var(--ink-1)",flexShrink:0}}>{i+1}</span>
+            <span style={{flex:1}}>
+              <div style={{fontSize:12,fontWeight:700,color:"var(--phone-text-1)",lineHeight:1.2}}>{it.n}</div>
+              <div style={{fontSize:9.5,color:"var(--phone-text-2)",marginTop:1,lineHeight:1.25}}>{it.d}</div>
+            </span>
+          </div>
+        ))}
+      </div>
+      <div style={{fontSize:9,color:"var(--phone-text-3)",margin:"9px 0 12px",lineHeight:1.35}}>После проверки клиент становится полноценно идентифицированным, а лимиты кошелька снимаются.</div>
+      {PBtn("Пройти идентификацию","dark")}
+    </div>
+    );
+  }},
+  topup_c2b_high:{title:"Пополнение кошелька", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Пополнение кошелька" s="С карты другого банка"/>
+      <div style={{marginTop:12,marginBottom:12}}><WalletCard balance="0 ₽" soft={true}/></div>
+      {[{l:"Сумма",v:"24 990 ₽"},{l:"Комиссия",v:"0 ₽"},{l:"Откуда",v:"Т-Банк ····8901"},{l:"Куда",v:"Авиа Кошелёк ····4567",last:true}].map((r,i)=>(<PRow key={i} {...r}/>))}
+      <div style={{marginTop:14}}>{PBtn("Пополнить и оплатить","dark")}</div>
+    </div>
+  )},
+  pay_bonus_high:{title:"Оплата на чек-ауте", render:()=>(
+    <div style={{padding:16,textAlign:"center"}}>
+      <TickCircle/>
+      <div style={{fontSize:16,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>Заказ оплачен</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",margin:"6px 0 13px"}}>Оплата прошла через Авиа Кошелёк</div>
+      <div style={{textAlign:"left",borderTop:"1px solid var(--phone-line-1)",paddingTop:8}}>
+        <PRow l="Сумма заказа" v="24 990 ₽"/>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:"1px solid var(--phone-line-1)"}}>
+          <span style={{fontSize:12,color:"var(--phone-text-1)",fontWeight:600}}>Начислено миль</span>
+          <span className="num" style={{background:"var(--lime)",borderRadius:8,padding:"3px 9px",fontSize:12,fontWeight:800,color:"var(--ink-1)"}}>+1000</span>
+        </div>
+        <div style={{display:"flex",justifyContent:"space-between",padding:"11px 0 0",alignItems:"baseline"}}>
+          <span style={{fontSize:12,fontWeight:600,color:"var(--phone-text-1)"}}>Оплачено</span>
+          <span className="num" style={{fontSize:22,fontWeight:800,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>24 990 ₽</span>
         </div>
       </div>
     </div>
-    {/* offer */}
-    <div style={{background:D,color:"#fff",borderRadius:14,padding:"14px",position:"relative",overflow:"hidden"}}>
-      <ArcBg/>
-      <div style={{position:"absolute",top:10,right:12}}><Mark size={24} radius={6}/></div>
-      <div style={{fontSize:10,opacity:.6,textTransform:"uppercase",letterSpacing:".08em"}}>Вам доступно</div>
-      <div style={{fontSize:36,fontWeight:800,letterSpacing:"-.03em",lineHeight:1,marginTop:4}} className="num">−35%</div>
-      <div style={{fontSize:11,opacity:.7,marginTop:4}}>на билеты · картой Авиа Pay</div>
-      <div style={{background:R,color:"#fff",borderRadius:10,padding:"10px 0",marginTop:14,fontWeight:600,fontSize:12,textAlign:"center",display:"flex",alignItems:"center",justifyContent:"center",gap:7}}>
-        <Plane size={14} color="#fff" deg={45}/> Оформить Авиа Pay
+  )},
+  topup_c2b:{title:"Пополнение кошелька", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Пополнение кошелька" s="С карты другого банка"/>
+      <div style={{marginTop:12,marginBottom:12}}><WalletCard balance="0 ₽" soft={true}/></div>
+      {[{l:"Сумма",v:"8 990 ₽"},{l:"Комиссия",v:"0 ₽"},{l:"Откуда",v:"Т-Банк ····8901"},{l:"Куда",v:"Авиа Кошелёк ····4567",last:true}].map((r,i)=>(<PRow key={i} {...r}/>))}
+      <div style={{marginTop:14}}>{PBtn("Пополнить и оплатить","dark")}</div>
+    </div>
+  )},
+  bind:{title:"Привязка к Авиа Кошельку", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Способ оплаты" s="Авиа Кошелёк привязан автоматически"/>
+      <div style={{marginTop:12}}>
+        {[{n:"Авиа Кошелёк",sel:true,tag:"ga"},{n:"СБП",sel:false},{n:"SberPay",sel:false}].map((m,i)=>(
+          <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"11px 12px",borderRadius:11,marginBottom:7,border:m.sel?"1.5px solid var(--ink-1)":"1px solid var(--phone-line-1)",background:m.sel?"var(--phone-surf)":"#fff"}}>
+            {m.tag==="ga"?<GAMark size={22} radius={6}/>:<div style={{width:22,height:22,borderRadius:6,background:"var(--phone-surf)",border:"1px solid var(--phone-line-1)"}}/>}
+            <span style={{flex:1,fontSize:13,fontWeight:m.sel?700:500,color:"var(--phone-text-1)"}}>{m.n}</span>
+            <span style={{width:16,height:16,borderRadius:"50%",border:"1.5px solid "+(m.sel?"var(--ink-1)":"var(--phone-line-1)"),display:"flex",alignItems:"center",justifyContent:"center"}}>
+              {m.sel&&<span style={{width:8,height:8,borderRadius:"50%",background:"var(--ink-1)"}}/>}</span>
+          </div>))}
+      </div>
+      <div style={{marginTop:6}}>{PBtn("Продолжить","dark")}</div>
+    </div>
+  )},
+  pay_bonus:{title:"Оплата на чек-ауте", render:()=>(
+    <div style={{padding:16,textAlign:"center"}}>
+      <TickCircle/>
+      <div style={{fontSize:16,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>Заказ оплачен</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",margin:"6px 0 13px"}}>Оплата прошла через Авиа Кошелёк</div>
+      <div style={{textAlign:"left",borderTop:"1px solid var(--phone-line-1)",paddingTop:8}}>
+        <PRow l="Сумма заказа" v="8 990 ₽"/>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:"1px solid var(--phone-line-1)"}}>
+          <span style={{fontSize:12,color:"var(--phone-text-1)",fontWeight:600}}>Начислено миль</span>
+          <span className="num" style={{background:"var(--lime)",borderRadius:8,padding:"3px 9px",fontSize:12,fontWeight:800,color:"var(--ink-1)"}}>+1000</span>
+        </div>
+        <div style={{display:"flex",justifyContent:"space-between",padding:"11px 0 0",alignItems:"baseline"}}>
+          <span style={{fontSize:12,fontWeight:600,color:"var(--phone-text-1)"}}>Оплачено</span>
+          <span className="num" style={{fontSize:22,fontWeight:800,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>8 990 ₽</span>
+        </div>
       </div>
     </div>
-  </div>)},
-consents:{title:"Оффер + согласия",content:()=>(
-  <div style={{padding:"16px 16px 12px"}}>
-    <Mark size={40} radius={11}/>
-    <div style={{fontSize:17,fontWeight:700,color:D,letterSpacing:"-.02em",lineHeight:1.2,marginTop:12}}>Платите картой Авиа Pay</div>
-    <div style={{fontSize:11,color:G1,marginTop:4,marginBottom:14}}>Оформите карту и купите билет со скидкой</div>
-    {["Скидка до 35% на билеты","Бесплатно навсегда","Мили за каждую покупку"].map((t,i)=>(
-      <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"9px 0",borderTop:i===0?"1px solid "+G3:"none",borderBottom:"1px solid "+G3,fontSize:12,color:D,fontWeight:500}}>
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7l3 3 5-6" stroke={R} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>{t}
-      </div>))}
-    <div style={{marginTop:14}}>{BTN("Продолжить")}</div>
-    <div style={{fontSize:8,color:G2,marginTop:10,lineHeight:1.4}}>Нажимая «Продолжить», я соглашаюсь с Памяткой ЭДС, СОПД и условиями. Карту выпускает АО «Альфа-Банк».</div>
-  </div>)},
-phone:{title:"Ввод телефона",content:()=>(
-  <div style={{padding:"16px 16px"}}>
-    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Введите номер телефона</div>
-    <div style={{fontSize:11,color:G1,marginTop:3,marginBottom:14}}>Мы отправим код подтверждения</div>
-    <div style={{borderBottom:"1.5px solid "+D,padding:"6px 0 8px"}}>
-      <div style={{fontSize:9,color:G1,textTransform:"uppercase",letterSpacing:".06em"}}>Номер телефона</div>
-      <div style={{fontSize:18,fontWeight:600,color:D,letterSpacing:".02em",marginTop:2}} className="num">+7 (999) 123-45-67</div>
-    </div>
-    <div style={{marginTop:14}}>{BTN("Продолжить")}</div>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:4,marginTop:14}}>
-      {[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map((n,i)=>(
-        <div key={i} className="num" style={{background:n===""?"transparent":"#fff",border:n===""?"none":"1px solid "+G3,borderRadius:8,padding:"9px 0",fontSize:15,fontWeight:500,color:D,textAlign:"center"}}>{n}</div>))}
-    </div>
-  </div>)},
-otp:{title:"Код из СМС",content:()=>(
-  <div style={{padding:"16px 16px",textAlign:"center"}}>
-    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Введите код из СМС</div>
-    <div style={{fontSize:11,color:G1,marginTop:3,marginBottom:18}}>Код отправлен на +7 999 123-45-67</div>
-    <div style={{display:"flex",gap:8,justifyContent:"center",marginBottom:14}}>
-      {[4,8,2,""].map((d,i)=>(
-        <div key={i} className="num" style={{width:42,height:52,background:"#fff",borderRadius:10,display:"flex",alignItems:"center",justifyContent:"center",fontSize:22,fontWeight:700,color:D,border:i===3?"1.5px solid "+R:"1px solid "+G3}}>
-          {d}{i===3&&<span style={{opacity:.35,marginLeft:1}}>|</span>}</div>))}
-    </div>
-    <div style={{fontSize:11,color:R,fontWeight:600}} className="num">Повторно через 0:25</div>
-  </div>)},
-form:{title:"Заполнение анкеты",content:()=>(
-  <div style={{padding:"16px 16px"}}>
-    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Заполните заявку</div>
-    <div style={{fontSize:11,color:G1,marginTop:3,marginBottom:14,display:"flex",alignItems:"center",gap:8}}>
-      <span>Шаг 1 из 2</span>
-      <div style={{flex:1,height:2,background:G3,borderRadius:1,position:"relative"}}>
-        <div style={{position:"absolute",inset:0,width:"50%",background:R,borderRadius:1}}/></div>
-    </div>
-    {[{l:"Фамилия",v:"Иванов"},{l:"Имя",v:"Алексей"},{l:"Отчество",v:"Сергеевич"},{l:"Дата рождения",v:"15.03.1990"}].map((f,i)=>(
-      <div key={i} style={{padding:"7px 0",borderBottom:"1px solid "+G3}}>
-        <div style={{fontSize:9,color:G1,textTransform:"uppercase",letterSpacing:".06em"}}>{f.l}</div>
-        <div style={{fontSize:13,fontWeight:500,color:D,marginTop:1}} className="num">{f.v}</div>
-      </div>))}
-    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:"1px solid "+G3}}>
-      <span style={{fontSize:11,color:G1}}>Гражданин РФ?</span>
-      <span style={{fontSize:12,fontWeight:600,color:D,display:"flex",alignItems:"center",gap:4}}>Да
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6l2.5 2.5L9.5 3" stroke={R} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
-      </span>
-    </div>
-    <div style={{marginTop:14}}>{BTN("Продолжить")}</div>
-  </div>)},
-issued:{title:"Карта выпущена!",content:()=>(
-  <div style={{padding:"16px 16px",textAlign:"center"}}>
-    <div style={{width:44,height:44,border:"1.5px solid "+R,borderRadius:"50%",margin:"0 auto 10px",display:"flex",alignItems:"center",justifyContent:"center"}}>
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9l3.5 3.5L14 6" stroke={R} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-    </div>
-    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Цифровая карта выпущена!</div>
-    <div style={{fontSize:11,color:G1,margin:"6px 0 14px",lineHeight:1.4}}>Пополните её и получайте скидку на билеты. Закажите пластиковую карту для максимальной выгоды</div>
-    <div style={{background:"linear-gradient(135deg,#0A1A2E 0%,#16305A 100%)",borderRadius:12,padding:"14px",color:"#fff",textAlign:"left",marginBottom:14,position:"relative",overflow:"hidden"}}>
-      <ArcBg o={0.16}/>
-      <div style={{position:"absolute",top:12,right:14}}><Mark size={22} radius={5}/></div>
-      <div style={{fontSize:9,opacity:.6,textTransform:"uppercase",letterSpacing:".08em"}}>Авиа Карта</div>
-      <div style={{display:"inline-flex",alignItems:"center",gap:4,marginTop:8,background:"rgba(224,164,59,.16)",border:"1px solid rgba(224,164,59,.42)",borderRadius:6,padding:"2px 7px"}}>
-        <span style={{width:5,height:5,borderRadius:"50%",background:GOLD}}/>
-        <span style={{fontSize:8,color:GOLD,fontWeight:700,letterSpacing:".06em"}}>МИЛИ ×2</span>
+  )},
+  select_card:{title:"Выбор карты", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Выберите карту в кошельке" s="Или выпустите новую"/>
+      <div style={{marginTop:12}}>
+        {[{n:"Карта Альфа-Банка",num:"····4567",bal:"15 200 ₽",sel:true},{n:"Карта Альфа-Банка",num:"····3456",bal:"1 100 ₽",sel:false}].map((c,i)=>(
+          <div key={i} style={{background:c.sel?"var(--phone-surf)":"#fff",border:c.sel?"1.5px solid var(--ink-1)":"1px solid var(--phone-line-1)",borderRadius:11,padding:"10px 12px",marginBottom:8,display:"flex",alignItems:"center",gap:10}}>
+            <div style={{width:34,height:24,background:"var(--ink-1)",borderRadius:4,display:"flex",alignItems:"center",justifyContent:"center"}}>
+              <div style={{width:9,height:9,borderRadius:2,background:"var(--lime)"}}/></div>
+            <div style={{flex:1}}>
+              <div style={{fontSize:12,fontWeight:600,color:"var(--phone-text-1)"}}>{c.n}</div>
+              <div className="num" style={{fontSize:10,color:"var(--phone-text-2)"}}>{c.num} · {c.bal}</div>
+            </div>
+            <span style={{width:16,height:16,borderRadius:"50%",border:"1.5px solid "+(c.sel?"var(--ink-1)":"var(--phone-line-1)"),display:"flex",alignItems:"center",justifyContent:"center"}}>
+              {c.sel&&<span style={{width:8,height:8,borderRadius:"50%",background:"var(--ink-1)"}}/>}</span>
+          </div>))}
+        <div style={{display:"flex",alignItems:"center",gap:10,padding:"10px 12px",borderRadius:11,border:"1px dashed var(--line-3)"}}>
+          <div style={{width:34,height:24,borderRadius:4,border:"1px dashed var(--line-3)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,color:"var(--phone-text-2)",fontWeight:300}}>+</div>
+          <span style={{flex:1,fontSize:12,fontWeight:600,color:"var(--phone-text-1)"}}>Выпустить новую карту</span>
+        </div>
       </div>
-      <div style={{fontSize:15,fontWeight:600,letterSpacing:"0.26em",marginTop:12}} className="num">•••• 4567</div>
-      <div style={{fontSize:10,marginTop:6,opacity:.6}} className="num">Баланс: 0 ₽</div>
+      <div style={{marginTop:12}}>{PBtn("К оплате","dark")}</div>
     </div>
-    {BTN("Пополнить")}
-  </div>)},
-topup:{title:"Пополнение (C2B)",content:()=>(
-  <div style={{padding:"16px 16px"}}>
-    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em",marginBottom:12}}>Подтвердите пополнение</div>
-    {[{l:"Сумма",v:"2 500 ₽"},{l:"Комиссия",v:"0 ₽"},{l:"Откуда",v:"Т-Банк ••••8901"},{l:"Куда",v:"Авиа Карта ••••4567",last:true}].map((r,i)=>(<Row key={i} l={r.l} v={r.v} last={r.last}/>))}
-    <div style={{marginTop:16}}>{BTN("Продолжить")}</div>
-  </div>)},
-topup_me2me:{title:"Пополнение (me2me)",content:()=>(
-  <div style={{padding:"16px 16px"}}>
-    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Запрос на пополнение</div>
-    <div style={{fontSize:11,color:G1,marginTop:3,marginBottom:12}}>Перевод между своими счетами</div>
-    {[{l:"Сумма",v:"2 729 ₽"},{l:"Откуда",v:"Карта ••••8901"},{l:"Куда",v:"Авиа Карта ••••4567",last:true}].map((r,i)=>(<Row key={i} l={r.l} v={r.v} last={r.last}/>))}
-    <div style={{marginTop:16}}>{BTN("Подтвердить")}</div>
-  </div>)},
-select:{title:"Выбор карты",content:()=>(
-  <div style={{padding:"16px 16px"}}>
-    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em",marginBottom:12}}>Выберите карту для оплаты</div>
-    {[{n:"Дебетовая карта",num:"••••4567",bal:"15 200 ₽",sel:true},{n:"Кредитная карта",num:"••••3456",bal:"1 100 ₽",sel:false}].map((c,i)=>(
-      <div key={i} style={{background:"#fff",border:c.sel?"1.5px solid "+R:"1px solid "+G3,borderRadius:12,padding:"10px 12px",marginBottom:8,display:"flex",alignItems:"center",gap:10}}>
-        <div style={{width:36,height:26,background:D,borderRadius:4,display:"flex",alignItems:"center",justifyContent:"center"}}>
-          <div style={{width:10,height:10,borderRadius:3,background:R}}/></div>
+  )},
+  wallet_ready:{title:"Кошелёк подключён", render:()=>(
+    <div style={{padding:16,textAlign:"center"}}>
+      <TickCircle/>
+      <div style={{fontSize:16,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>Авиа Кошелёк подключён</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",margin:"6px 0 13px",lineHeight:1.4}}>Кошелёк привязан к выбранной карте Альфа-Банка</div>
+      <div style={{textAlign:"left"}}><WalletCard balance="15 200 ₽"/></div>
+      <div style={{marginTop:13}}>{PBtn("Перейти к оплате","dark")}</div>
+    </div>
+  )},
+  topup_me2me:{title:"Пополнение кошелька", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Пополнение кошелька" s="Между своими счетами · me2me"/>
+      <div style={{marginTop:12,marginBottom:12}}><WalletCard balance="1 100 ₽" soft={true}/></div>
+      {[{l:"Сумма",v:"7 890 ₽"},{l:"Банк списания",v:"Альфа-Банк"},{l:"Куда",v:"Авиа Кошелёк ····4567",last:true}].map((r,i)=>(<PRow key={i} {...r}/>))}
+      <div style={{marginTop:14}}>{PBtn("Подтвердить пополнение","dark")}</div>
+    </div>
+  )},
+  upsell:{title:"Предложение открыть кошелёк", render:()=>(
+    <div style={{padding:"18px 16px",textAlign:"center"}}>
+      <div style={{display:"flex",justifyContent:"center",marginBottom:12}}><GAMark size={42} radius={12}/></div>
+      <div style={{fontSize:16,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:"-.02em",lineHeight:1.25}}>Откройте Авиа Кошелёк</div>
+      <div style={{fontSize:12,color:"var(--phone-text-2)",margin:"8px 0 14px",lineHeight:1.45}}>Бесплатно, без пластика на старте. Получайте мили за каждую оплату.</div>
+      <Bonus txt="+1000 миль за первую оплату"/>
+      <div style={{marginTop:13}}>{PBtn("Открыть кошелёк","dark")}</div>
+    </div>
+  )},
+  delivery:{title:"Заказ пластика", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Пластиковая карта" s="Курьером или в отделении"/>
+      <div style={{marginTop:12}}>
+        {[{n:"Курьером",d:"завтра, бесплатно",sel:true},{n:"В отделении",d:"сегодня, рядом с вами",sel:false}].map((o,i)=>(
+          <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"11px 12px",borderRadius:11,marginBottom:8,border:o.sel?"1.5px solid var(--ink-1)":"1px solid var(--phone-line-1)",background:o.sel?"var(--phone-surf)":"#fff"}}>
+            <div style={{flex:1}}>
+              <div style={{fontSize:13,fontWeight:o.sel?700:500,color:"var(--phone-text-1)"}}>{o.n}</div>
+              <div style={{fontSize:10,color:"var(--phone-text-2)"}}>{o.d}</div>
+            </div>
+            <span style={{width:16,height:16,borderRadius:"50%",border:"1.5px solid "+(o.sel?"var(--ink-1)":"var(--phone-line-1)"),display:"flex",alignItems:"center",justifyContent:"center"}}>
+              {o.sel&&<span style={{width:8,height:8,borderRadius:"50%",background:"var(--ink-1)"}}/>}</span>
+          </div>))}
+      </div>
+      <div style={{fontSize:9,color:"var(--phone-text-3)",margin:"4px 0 12px"}}>Цифровой кошелёк уже активен — оплата доступна сейчас</div>
+      {PBtn("Заказать карту","dark")}
+    </div>
+  )},
+  shop_product:{title:"Билеты · Авиакомпания", render:()=>(
+    <div style={{padding:"14px 16px"}}>
+      <div style={{height:150,borderRadius:14,background:"linear-gradient(135deg,var(--surface-2),var(--surface-1))",display:"flex",alignItems:"center",justifyContent:"center",marginBottom:12,position:"relative",overflow:"hidden"}}>
+        <div style={{position:"absolute",top:10,left:10,background:"var(--lime)",borderRadius:7,padding:"3px 9px",fontSize:9,fontWeight:800,color:"var(--ink-1)",letterSpacing:".02em"}}>ПРЯМОЙ</div>
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--ink-3)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+      </div>
+      <div style={{fontSize:10,color:"var(--phone-text-2)",fontWeight:600,textTransform:"uppercase",letterSpacing:".06em"}}>Перелёт · Эконом</div>
+      <div style={{fontSize:15,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:"-.02em",margin:"3px 0 8px",lineHeight:1.25}}>Москва (SVO) — Сочи (AER), в одну сторону</div>
+      <div style={{display:"flex",alignItems:"baseline",gap:8,marginBottom:10}}>
+        <span className="num" style={{fontSize:22,fontWeight:800,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>8 990 ₽</span>
+        <span style={{fontSize:11,color:"var(--phone-text-3)"}}>есть места</span>
+      </div>
+      <div style={{marginBottom:12}}><Bonus txt="+1000 миль на счёт программы лояльности при оплате Авиа Кошельком"/></div>
+      {PBtn("Выбрать рейс","dark")}
+    </div>
+  )},
+  cart:{title:"Заказ", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Ваш заказ" s="1 билет · Авиакомпания"/>
+      <div style={{display:"flex",gap:11,padding:"12px 0",borderBottom:"1px solid var(--phone-line-1)",marginTop:8}}>
+        <div style={{width:46,height:46,borderRadius:10,background:"var(--surface-2)",flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--phone-text-2)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
         <div style={{flex:1}}>
-          <div style={{fontSize:12,fontWeight:600,color:D}}>{c.n}</div>
-          <div style={{fontSize:10,color:G1}} className="num">{c.num} · {c.bal}</div>
+          <div style={{fontSize:12,fontWeight:600,color:"var(--phone-text-1)",lineHeight:1.3}}>Москва — Сочи, в одну сторону</div>
+          <div style={{fontSize:10,color:"var(--phone-text-2)",marginTop:2}}>1 пассажир · эконом</div>
         </div>
-        <div style={{width:16,height:16,borderRadius:"50%",border:"1.5px solid "+(c.sel?R:G3),display:"flex",alignItems:"center",justifyContent:"center"}}>
-          {c.sel&&<div style={{width:8,height:8,borderRadius:"50%",background:R}}/>}
+        <div className="num" style={{fontSize:13,fontWeight:700,color:"var(--phone-text-1)"}}>8 990 ₽</div>
+      </div>
+      <div style={{marginTop:6}}>
+        <PRow l="Заказ" v="8 990 ₽"/>
+        <PRow l="Сервисный сбор" v="включён"/>
+        <PRow l="К оплате" v="8 990 ₽" last={true} strong={true}/>
+      </div>
+      <div style={{margin:"12px 0"}}><Bonus/></div>
+      {PBtn("Перейти к оплате","dark")}
+    </div>
+  )},
+  checkout_methods:{title:"Способ оплаты", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Способ оплаты" s="К оплате 8 990 ₽"/>
+      <div style={{marginTop:12}}>
+        {[{n:"Авиа Кошелёк",d:"+1000 миль · кошелёк",sel:true,mark:true},{n:"Картой онлайн",d:"Visa · Mastercard · Мир",sel:false},{n:"СБП",d:"по QR-коду",sel:false}].map((o,i)=>(
+          <div key={i} style={{display:"flex",alignItems:"center",gap:11,padding:"12px",borderRadius:12,marginBottom:8,border:o.sel?"1.5px solid var(--ink-1)":"1px solid var(--phone-line-1)",background:o.sel?"var(--phone-surf)":"#fff"}}>
+            {o.mark?<GAMark size={26} radius={7}/>:<div style={{width:26,height:26,borderRadius:7,background:"var(--surface-2)"}}/>}
+            <div style={{flex:1}}>
+              <div style={{fontSize:13,fontWeight:o.sel?700:600,color:"var(--phone-text-1)"}}>{o.n}</div>
+              <div style={{fontSize:10,color:o.mark?"var(--ink-1)":"var(--phone-text-2)",fontWeight:o.mark?600:400}}>{o.d}</div>
+            </div>
+            <span style={{width:18,height:18,borderRadius:"50%",border:"1.5px solid "+(o.sel?"var(--ink-1)":"var(--phone-line-1)"),display:"flex",alignItems:"center",justifyContent:"center"}}>
+              {o.sel&&<span style={{width:9,height:9,borderRadius:"50%",background:"var(--ink-1)"}}/>}</span>
+          </div>))}
+      </div>
+      <div style={{marginTop:6}}>{PBtn("Оплатить Кошельком","dark")}</div>
+    </div>
+  )},
+  method_selected:{title:"Подтверждение оплаты", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Оплата кошельком" s="Авиа Кошелёк ····4567"/>
+      <div style={{margin:"12px 0"}}><WalletCard balance="12 400 ₽"/></div>
+      <PRow l="К оплате" v="8 990 ₽"/>
+      <PRow l="Спишется с кошелька" v="8 990 ₽"/>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:"none"}}>
+        <span style={{fontSize:12,color:"var(--phone-text-1)",fontWeight:600}}>Начислим миль</span>
+        <span className="num" style={{background:"var(--lime)",borderRadius:8,padding:"3px 9px",fontSize:12,fontWeight:800,color:"var(--ink-1)"}}>+1000</span>
+      </div>
+      <div style={{marginTop:12}}>{PBtn("Подтвердить оплату","dark")}</div>
+    </div>
+  )},
+  paid:{title:"Оплачено", render:()=>(
+    <div style={{padding:16,textAlign:"center"}}>
+      <TickCircle/>
+      <div style={{fontSize:16,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>Оплачено</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",margin:"6px 0 13px"}}>Оплата прошла через Авиа Кошелёк</div>
+      <div style={{textAlign:"left",borderTop:"1px solid var(--phone-line-1)",paddingTop:8}}>
+        <PRow l="Сумма заказа" v="8 990 ₽"/>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:"1px solid var(--phone-line-1)"}}>
+          <span style={{fontSize:12,color:"var(--phone-text-1)",fontWeight:600}}>Начислено миль</span>
+          <span className="num" style={{background:"var(--lime)",borderRadius:8,padding:"3px 9px",fontSize:12,fontWeight:800,color:"var(--ink-1)"}}>+1000</span>
         </div>
-      </div>))}
-    <div style={{marginTop:10}}>{BTN("К оплате")}</div>
-  </div>)},
-pay:{title:"Оплата со скидкой",content:()=>(
-  <div style={{padding:"16px 16px",textAlign:"center"}}>
-    <div style={{width:44,height:44,border:"1.5px solid "+R,borderRadius:"50%",margin:"0 auto 10px",display:"flex",alignItems:"center",justifyContent:"center"}}>
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9l3.5 3.5L14 6" stroke={R} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        <div style={{display:"flex",justifyContent:"space-between",padding:"11px 0 0",alignItems:"baseline"}}>
+          <span style={{fontSize:12,fontWeight:600,color:"var(--phone-text-1)"}}>Остаток в кошельке</span>
+          <span className="num" style={{fontSize:18,fontWeight:800,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>3 410 ₽</span>
+        </div>
+      </div>
     </div>
-    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Готово к оплате!</div>
-    <div style={{fontSize:11,color:G1,margin:"6px 0 14px"}}>Карта Авиа Pay привязана к оплате билета</div>
-    <div style={{textAlign:"left",borderTop:"1px solid "+G3,paddingTop:10}}>
-      <div style={{display:"flex",justifyContent:"space-between",fontSize:12,color:G1,padding:"6px 0"}}>
-        <span>Билет</span><span style={{textDecoration:"line-through"}} className="num">2 729 ₽</span></div>
-      <div style={{display:"flex",justifyContent:"space-between",fontSize:12,color:D,fontWeight:600,padding:"6px 0",borderBottom:"1px solid "+G3}}>
-        <span>Скидка −35%</span><span className="num">−955 ₽</span></div>
-      <div style={{display:"flex",justifyContent:"space-between",padding:"10px 0 0",alignItems:"baseline"}}>
-        <span style={{fontSize:12,fontWeight:600,color:D}}>Итого</span>
-        <span style={{fontSize:22,fontWeight:800,color:D,letterSpacing:"-.02em"}} className="num">1 774 ₽</span></div>
+  )},
+  id_value:{title:"Онлайн-идентификация", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Технология Альфа-Банка" s="Снятие лимитов внутри сценария авиакомпании"/>
+      <div style={{margin:"12px 0",padding:14,background:"var(--lime)",borderRadius:14,color:"var(--ink-1)"}}>
+        <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:8}}><Ico d={ICONS.id} size={20}/><b style={{fontSize:13}}>Онлайн-идентификация</b></div>
+        <div style={{fontSize:11.5,lineHeight:1.45,fontWeight:600}}>Сервис банка помогает повысить статус кошелька без офиса, чтобы клиент мог оплатить заказ выше 15 000 ₽.</div>
+      </div>
+      {[{l:"Базовый лимит",v:"15 000 ₽"},{l:"Сценарий",v:"без выхода из приложения"},{l:"Результат",v:"лимиты сняты"}].map((r,i)=><PRow key={i} {...r} last={i===2}/>) }
+      <div style={{marginTop:14}}>{PBtn("Начать идентификацию","dark")}</div>
     </div>
-    <div style={{marginTop:14}}>{BTN("Оплатить")}</div>
-  </div>)},
-upsell:{title:"Предложение выпуска",content:()=>(
-  <div style={{padding:"18px 16px",textAlign:"center"}}>
-    <div style={{margin:"0 auto 12px",display:"flex",justifyContent:"center"}}><Mark size={40} radius={11}/></div>
-    <div style={{fontSize:17,fontWeight:700,color:D,letterSpacing:"-.02em",lineHeight:1.2}}>Выпустите бесплатную карту Авиа Pay</div>
-    <div style={{fontSize:12,color:G1,margin:"8px 0 16px",lineHeight:1.4}}>и получите повышенную скидку на билеты. Карта привяжется автоматически.</div>
-    {BTN("Оформить карту")}
-  </div>)},
-delivery:{title:"Заказ пластика",content:()=>(
-  <div style={{padding:"16px 16px"}}>
-    <div style={{fontSize:16,fontWeight:700,color:D,letterSpacing:"-.02em"}}>Пластиковая карта заказана</div>
-    <div style={{fontSize:11,color:G1,marginTop:3,marginBottom:12}}>Пришлём СМС, когда карта будет готова</div>
-    <div style={{borderTop:"1px solid "+G3,borderBottom:"1px solid "+G3,padding:"10px 0"}}>
-      <div style={{fontSize:9,color:G1,textTransform:"uppercase",letterSpacing:".06em"}}>Адрес доставки</div>
-      <div style={{fontSize:13,fontWeight:500,color:D,marginTop:2}}>г. Москва, Проспект Победы, д. 16</div>
-      <div style={{fontSize:10,color:G1,marginTop:8}}>Понадобится паспорт</div>
+  )},
+  id_gosuslugi:{title:"Госуслуги", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Вход через Госуслуги" s="Подтверждение данных клиента"/>
+      <div style={{height:84,borderRadius:14,background:"var(--phone-surf)",display:"flex",alignItems:"center",justifyContent:"center",margin:"14px 0"}}>
+        <div style={{width:52,height:52,borderRadius:14,background:"#fff",display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"0 8px 24px rgba(0,0,0,.06)"}}><Ico d={ICONS.id} size={26}/></div>
+      </div>
+      {[
+        {n:"Авторизоваться",d:"клиент входит в подтверждённый профиль"},
+        {n:"Дать согласие",d:"передача данных в сервис банка"},
+        {n:"Вернуться в кошелёк",d:"переход обратно в сценарий оплаты"}
+      ].map((it,i)=>(<div key={i} style={{display:"flex",gap:10,padding:"10px 0",borderBottom:i<2?"1px solid var(--phone-line-1)":"none"}}><span className="num" style={{width:22,height:22,borderRadius:"50%",background:"var(--lime)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:800}}>{i+1}</span><span><div style={{fontSize:12,fontWeight:700}}>{it.n}</div><div style={{fontSize:10,color:"var(--phone-text-2)",marginTop:1}}>{it.d}</div></span></div>))}
     </div>
-    <div style={{marginTop:14}}>{BTN("Вернуться к оплате")}</div>
-  </div>)}
+  )},
+  id_bio:{title:"Селфи и паспорт", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Селфи и паспорт" s="Проверка в банковском контуре"/>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:9,margin:"14px 0"}}>
+        {[{t:"Селфи",i:"users"},{t:"Паспорт",i:"id"}].map((x,i)=><div key={i} style={{height:118,borderRadius:14,background:"var(--phone-surf)",border:"1px dashed var(--line-3)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:8}}><Ico d={ICONS[x.i]} size={28}/><div style={{fontSize:12,fontWeight:700}}>{x.t}</div></div>)}
+      </div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",lineHeight:1.45,marginBottom:14}}>Клиент делает селфи и фотографирует страницу паспорта. Проверка нужна для снятия лимитов кошелька.</div>
+      {PBtn("Продолжить","dark")}
+    </div>
+  )},
+  id_address:{title:"Адрес проживания", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Адрес проживания" s="Финальный шаг идентификации"/>
+      {[{l:"Город",v:"Москва"},{l:"Улица",v:"Ленинградский проспект"},{l:"Дом",v:"37"},{l:"Квартира",v:"120"}].map((f,i)=>(<div key={i} style={{padding:"8px 0",borderBottom:"1px solid var(--phone-line-1)"}}><div style={{fontSize:9,color:"var(--phone-text-2)",textTransform:"uppercase",letterSpacing:".06em"}}>{f.l}</div><div className="num" style={{fontSize:13,fontWeight:600,marginTop:1}}>{f.v}</div></div>))}
+      <div style={{fontSize:9,color:"var(--phone-text-3)",margin:"10px 0 12px"}}>Данные используются для завершения идентификации в сервисе банка</div>
+      {PBtn("Завершить проверку","dark")}
+    </div>
+  )},
+  id_done:{title:"Лимиты сняты", render:()=> (
+    <div style={{padding:16,textAlign:"center"}}>
+      <TickCircle/>
+      <div style={{fontSize:16,fontWeight:700}}>Идентификация пройдена</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",margin:"6px 0 13px",lineHeight:1.4}}>Лимиты сняты. Теперь можно пополнить кошелёк и оплатить билет.</div>
+      <div style={{textAlign:"left",background:"var(--phone-surf)",borderRadius:13,padding:"4px 12px",marginBottom:13}}>
+        <PRow l="Статус" v="Идентифицирован"/>
+        <PRow l="Доступно к оплате" v="24 990 ₽" last={true} strong={true}/>
+      </div>
+      {PBtn("Пополнить кошелёк","dark")}
+    </div>
+  )},
+  flight_catalog:{title:"Покупка в полёте", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Бортовое меню" s="Оплата Авиа Кошельком"/>
+      {[{n:"Кофе и сэндвич",v:"890 ₽"},{n:"Плед",v:"1 290 ₽"},{n:"Wi‑Fi пакет",v:"590 ₽"}].map((x,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",borderBottom:"1px solid var(--phone-line-1)"}}><div style={{width:34,height:34,borderRadius:10,background:"var(--phone-surf)",display:"flex",alignItems:"center",justifyContent:"center"}}><Ico d={ICONS.food} size={18}/></div><div style={{flex:1}}><div style={{fontSize:12,fontWeight:700}}>{x.n}</div><div style={{fontSize:10,color:"var(--phone-text-2)"}}>рейс AV 1124</div></div><div className="num" style={{fontSize:13,fontWeight:800}}>{x.v}</div></div>))}
+      <div style={{marginTop:13}}>{PBtn("Сгенерировать QR","dark")}</div>
+    </div>
+  )},
+  flight_qr:{title:"Offline QR", render:()=> (
+    <div style={{padding:16,textAlign:"center"}}>
+      <PTitle t="QR для оплаты" s="Работает при ограниченном интернете"/>
+      <div style={{width:148,height:148,background:"#fff",border:"8px solid var(--phone-surf)",borderRadius:18,margin:"14px auto 12px",display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:4,padding:10}}>
+        {Array.from({length:25}).map((_,i)=><div key={i} style={{background:[0,1,2,5,10,12,14,16,18,20,21,22,24].includes(i)?"var(--ink-1)":"transparent",borderRadius:2}}/>)}
+      </div>
+      <div style={{textAlign:"left",background:"var(--phone-surf)",borderRadius:12,padding:"4px 12px",marginBottom:12}}>
+        <PRow l="Сумма" v="890 ₽"/>
+        <PRow l="Токен" v="одноразовый"/>
+        <PRow l="Срок" v="3 минуты" last={true}/>
+      </div>
+      {PBtn("Подтвердить в кошельке","dark")}
+    </div>
+  )},
+  flight_sync:{title:"Синхронизация", render:()=> (
+    <div style={{padding:16,textAlign:"center"}}>
+      <TickCircle/>
+      <div style={{fontSize:16,fontWeight:700}}>Оплата зарезервирована</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",margin:"6px 0 12px",lineHeight:1.4}}>После появления связи операция синхронизируется с банком, средства спишутся с кошелька.</div>
+      <div style={{textAlign:"left",borderTop:"1px solid var(--phone-line-1)",paddingTop:6}}>
+        <PRow l="Рейс" v="AV 1124"/>
+        <PRow l="Покупка" v="Кофе и сэндвич"/>
+        <PRow l="Статус" v="ожидает связи" last={true} strong={true}/>
+      </div>
+    </div>
+  )},
+  airport_offer:{title:"Аэропорт", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Покупки в аэропорту" s="Повышенные мили за оплату кошельком"/>
+      <div style={{margin:"12px 0"}}><Bonus txt="x3 мили в кафе и магазинах аэропорта"/></div>
+      {["Кафе","Duty Free","Такси","Бизнес-зал"].map((n,i)=><div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",borderBottom:i<3?"1px solid var(--phone-line-1)":"none"}}><div style={{width:30,height:30,borderRadius:9,background:"var(--phone-surf)",display:"flex",alignItems:"center",justifyContent:"center"}}><Ico d={ICONS.airport} size={17}/></div><span style={{flex:1,fontSize:12,fontWeight:700}}>{n}</span><span style={{fontSize:10,color:"var(--phone-text-2)"}}>повышенные мили</span></div>)}
+    </div>
+  )},
+  airport_paid:{title:"Оплата в аэропорту", render:()=> (
+    <div style={{padding:16,textAlign:"center"}}>
+      <TickCircle/>
+      <div style={{fontSize:16,fontWeight:700}}>Покупка оплачена</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",margin:"6px 0 12px"}}>Кафе · аэропорт</div>
+      <div style={{textAlign:"left",borderTop:"1px solid var(--phone-line-1)",paddingTop:6}}>
+        <PRow l="Сумма" v="1 240 ₽"/>
+        <PRow l="Начислено" v="+186 миль"/>
+        <PRow l="Остаток" v="11 160 ₽" last={true} strong={true}/>
+      </div>
+    </div>
+  )},
+  refund_ticket:{title:"Возврат билета", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Рейс отменён" s="Доступен мгновенный возврат"/>
+      <div style={{margin:"12px 0",padding:13,background:"var(--phone-surf)",borderRadius:13}}>
+        <div style={{fontSize:12,fontWeight:800}}>Москва — Сочи</div><div style={{fontSize:10,color:"var(--phone-text-2)",marginTop:3}}>AV 1124 · решение о возврате принято</div>
+      </div>
+      <PRow l="Сумма возврата" v="24 990 ₽"/>
+      <PRow l="Куда" v="Авиа Кошелёк" last={true}/>
+      <div style={{marginTop:14}}>{PBtn("Вернуть на кошелёк","dark")}</div>
+    </div>
+  )},
+  refund_instant:{title:"Мгновенный возврат", render:()=> (
+    <div style={{padding:16,textAlign:"center"}}>
+      <TickCircle/>
+      <div style={{fontSize:16,fontWeight:700}}>Деньги зачислены</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",margin:"6px 0 12px",lineHeight:1.4}}>Возврат поступил на Авиа Кошелёк сразу после подтверждения авиакомпании.</div>
+      <div style={{textAlign:"left",background:"var(--lime)",borderRadius:13,padding:"12px",color:"var(--ink-1)"}}><div style={{fontSize:10,fontWeight:700,opacity:.7}}>Зачислено</div><div className="num" style={{fontSize:26,fontWeight:800}}>+24 990 ₽</div></div>
+    </div>
+  )},
+  refund_partner:{title:"Процесс возврата", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Возврат по рейсу" s="Для партнёра — по рейсу и кошельку"/>
+      {[{l:"Рейс",v:"AV 1124"},{l:"Заказ",v:"AV-4582"},{l:"Кошелёк",v:"····4567"},{l:"Статус",v:"зачислено"}].map((r,i)=><PRow key={i} {...r} last={i===3} strong={i===3}/>) }
+      <div style={{fontSize:10,color:"var(--phone-text-2)",lineHeight:1.4,marginTop:12}}>Авиакомпания подтверждает возврат, банк зачисляет средства на конкретный кошелёк клиента.</div>
+    </div>
+  )},
+  delay_notice:{title:"Задержка рейса", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Рейс задержан" s="Поддержка пассажира через кошелёк"/>
+      <div style={{margin:"12px 0",padding:13,borderRadius:13,background:"var(--phone-surf)"}}>
+        <div style={{display:"flex",alignItems:"center",gap:9}}><Ico d={ICONS.bell} size={18}/><b style={{fontSize:12}}>Начислены средства на питание</b></div>
+        <div style={{fontSize:10,color:"var(--phone-text-2)",marginTop:6,lineHeight:1.35}}>В связи с переносом рейса AV 1124 на кошелёк зачислена сумма для поддержки пассажира.</div>
+      </div>
+      <PRow l="Назначение" v="питание"/>
+      <PRow l="Сумма" v="1 500 ₽" last={true} strong={true}/>
+      <div style={{marginTop:14}}>{PBtn("Открыть кошелёк","dark")}</div>
+    </div>
+  )},
+  delay_credit:{title:"Компенсация", render:()=> (
+    <div style={{padding:16,textAlign:"center"}}>
+      <TickCircle/>
+      <div style={{fontSize:16,fontWeight:700}}>Компенсация зачислена</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",margin:"6px 0 12px",lineHeight:1.4}}>Средства доступны на кошельке. История и уведомление сохранены в личном кабинете.</div>
+      <div style={{textAlign:"left",borderTop:"1px solid var(--phone-line-1)",paddingTop:6}}>
+        <PRow l="Рейс" v="AV 1124"/>
+        <PRow l="Назначение" v="питание"/>
+        <PRow l="Зачислено" v="+1 500 ₽" last={true} strong={true}/>
+      </div>
+    </div>
+  )},
+  wallet_notifications:{title:"Уведомления", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Центр уведомлений" s="Кошелёк как помощник пассажира"/>
+      {[
+        {n:"Перенос рейса AV 1124",d:"обновлено расписание",i:"bell"},
+        {n:"Начислены средства",d:"1 500 ₽ на питание",i:"food"},
+        {n:"Возврат билета",d:"24 990 ₽ зачислены",i:"refund"}
+      ].map((x,i)=><div key={i} style={{display:"flex",gap:10,padding:"11px 0",borderBottom:i<2?"1px solid var(--phone-line-1)":"none"}}><div style={{width:32,height:32,borderRadius:10,background:i===1?"var(--lime)":"var(--phone-surf)",display:"flex",alignItems:"center",justifyContent:"center"}}><Ico d={ICONS[x.i]} size={17}/></div><div style={{flex:1}}><div style={{fontSize:12,fontWeight:700}}>{x.n}</div><div style={{fontSize:10,color:"var(--phone-text-2)"}}>{x.d}</div></div></div>)}
+    </div>
+  )},
+  wallet_refunds:{title:"Возвраты", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Возвраты и компенсации" s="Все начисления по рейсам"/>
+      {[{n:"Возврат билета",d:"AV 1124 · отмена рейса",v:"+24 990 ₽",i:"refund"},{n:"Питание",d:"AV 1124 · задержка",v:"+1 500 ₽",i:"food"},{n:"Вода",d:"AV 1124 · задержка",v:"+350 ₽",i:"savings"}].map((x,i)=><div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"11px 0",borderBottom:i<2?"1px solid var(--phone-line-1)":"none"}}><div style={{width:32,height:32,borderRadius:10,background:"var(--phone-surf)",display:"flex",alignItems:"center",justifyContent:"center"}}><Ico d={ICONS[x.i]} size={17}/></div><div style={{flex:1}}><div style={{fontSize:12,fontWeight:700}}>{x.n}</div><div style={{fontSize:10,color:"var(--phone-text-2)"}}>{x.d}</div></div><div className="num" style={{fontSize:12,fontWeight:800}}>{x.v}</div></div>)}
+    </div>
+  )},
+  wallet_security:{title:"Безопасность", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Кошелёк защищён" s="Авиакомпания × Альфа-Банк"/>
+      <div style={{margin:"12px 0",padding:13,borderRadius:14,background:"var(--lime)",color:"var(--ink-1)"}}><div style={{display:"flex",alignItems:"center",gap:9,marginBottom:6}}><Ico d={ICONS.shield} size={20}/><b style={{fontSize:13}}>Часть инфраструктуры авиакомпании</b></div><div style={{fontSize:11,lineHeight:1.4,fontWeight:600}}>Кошелёк встроен в приложение, программу лояльности и обслуживается в банковском контуре Альфа-Банка.</div></div>
+      {["Подтверждение операций", "Скрытые реквизиты и CVC", "Заморозка кошелька", "Уведомления по операциям"].map((n,i)=><div key={i} style={{display:"flex",gap:10,alignItems:"center",padding:"8px 0",borderBottom:i<3?"1px solid var(--phone-line-1)":"none"}}><span style={{width:18,height:18,borderRadius:"50%",background:"var(--phone-surf)",display:"flex",alignItems:"center",justifyContent:"center"}}>✓</span><span style={{fontSize:12,fontWeight:600}}>{n}</span></div>)}
+    </div>
+  )},
+  security_main:{title:"Безопасность", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Безопасность кошелька" s="Не просто платёжный инструмент"/>
+      <div style={{height:112,borderRadius:18,background:"var(--ink-1)",color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:8,margin:"14px 0"}}><Ico d={ICONS.shield} size={34}/><div style={{fontSize:13,fontWeight:800}}>Авиа Кошелёк</div></div>
+      <div style={{fontSize:11.5,color:"var(--phone-text-2)",lineHeight:1.45}}>Кошелёк воспринимается как продукт авиакомпании: он встроен в профиль, бонусы, поездку, возвраты и уведомления.</div>
+    </div>
+  )},
+  security_ops:{title:"Защита операций", render:()=> (
+    <div style={{padding:16}}>
+      <PTitle t="Контроль операций" s="Подтверждения и токены"/>
+      {[{n:"Оплата",d:"код / биометрия"},{n:"QR в полёте",d:"одноразовый токен"},{n:"Реквизиты",d:"скрыты до подтверждения"},{n:"Карта",d:"можно заморозить"}].map((x,i)=><div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"11px 0",borderBottom:i<3?"1px solid var(--phone-line-1)":"none"}}><div style={{width:30,height:30,borderRadius:9,background:"var(--phone-surf)",display:"flex",alignItems:"center",justifyContent:"center"}}><Ico d={ICONS.shield} size={16}/></div><div style={{flex:1}}><div style={{fontSize:12,fontWeight:700}}>{x.n}</div><div style={{fontSize:10,color:"var(--phone-text-2)"}}>{x.d}</div></div></div>)}
+    </div>
+  )},
+  profile_access:{title:"Профиль · Авиакомпания", render:()=>(
+    <div style={{padding:16}}>
+      <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}>
+        <div style={{width:48,height:48,borderRadius:"50%",background:"var(--ink-1)",color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:16}}>РК</div>
+        <div>
+          <div style={{fontSize:15,fontWeight:700,color:"var(--phone-text-1)"}}>Роман Купреев</div>
+          <div style={{fontSize:11,color:"var(--phone-text-2)"}}>+7 ••• ••• 45 67</div>
+        </div>
+      </div>
+      <div style={{display:"flex",gap:9,marginBottom:14}}>
+        <div style={{flex:1,background:"var(--lime)",borderRadius:13,padding:"12px"}}>
+          <div className="num" style={{fontSize:20,fontWeight:800,color:"var(--ink-1)",letterSpacing:"-.02em"}}>12 480</div>
+          <div style={{fontSize:10,fontWeight:600,color:"var(--ink-1)",opacity:.7}}>миль</div>
+        </div>
+        <div style={{flex:1,background:"var(--phone-surf)",borderRadius:13,padding:"12px"}}>
+          <div className="num" style={{fontSize:20,fontWeight:800,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>4</div>
+          <div style={{fontSize:10,fontWeight:600,color:"var(--phone-text-2)"}}>заказа в месяц</div>
+        </div>
+      </div>
+      <div style={{display:"flex",alignItems:"center",gap:11,padding:"13px 13px",borderRadius:13,border:"1px solid var(--phone-line-1)"}}>
+        <div style={{width:30,height:30,borderRadius:8,background:"var(--lime)",display:"flex",alignItems:"center",justifyContent:"center"}}>
+          <GAMark size={20} bg="transparent" flat={true} ink="#0A2150"/>
+        </div>
+        <div style={{flex:1}}>
+          <div style={{fontSize:13,fontWeight:700,color:"var(--phone-text-1)"}}>Авиа Кошелёк</div>
+          <div style={{fontSize:10,color:"var(--phone-text-2)"}}>Открыть и управлять</div>
+        </div>
+        <span style={{color:"var(--phone-text-3)"}}><Ico d={ICONS.arrow_r} size={18}/></span>
+      </div>
+    </div>
+  )},
+  wallet_home:{title:"Авиа Кошелёк", render:()=>(
+    <div style={{padding:16}}>
+      <WalletCard balance="12 400 ₽"/>
+      <div style={{display:"flex",gap:8,margin:"13px 0"}}>
+        {[{l:"Пополнить",i:"savings"},{l:"Перевести",i:"refresh"},{l:"Действия",i:"wallet"}].map((a,i)=>(
+          <div key={i} style={{flex:1,background:"var(--phone-surf)",borderRadius:12,padding:"11px 6px",textAlign:"center"}}>
+            <div style={{display:"flex",justifyContent:"center",color:"var(--ink-1)",marginBottom:5}}><Ico d={ICONS[a.i]} size={19}/></div>
+            <div style={{fontSize:10.5,fontWeight:600,color:"var(--phone-text-1)"}}>{a.l}</div>
+          </div>))}
+      </div>
+      <div style={{fontSize:11,fontWeight:700,color:"var(--phone-text-2)",textTransform:"uppercase",letterSpacing:".05em",margin:"4px 0 4px"}}>История</div>
+      {[{n:"Авиакомпания",d:"Оплата покупки",v:"−8 990 ₽",b:false},{n:"Пополнение",d:"со счёта в Альфа-Банке",v:"+7 890 ₽",b:true},{n:"Мили",d:"начислено за оплату",v:"+1000",b:false,bon:true}].map((t,i)=>(
+        <div key={i} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",borderBottom:i<2?"1px solid var(--phone-line-1)":"none"}}>
+          <div style={{width:30,height:30,borderRadius:9,background:t.bon?"var(--lime)":"var(--surface-2)",flexShrink:0}}/>
+          <div style={{flex:1}}>
+            <div style={{fontSize:12,fontWeight:600,color:"var(--phone-text-1)"}}>{t.n}</div>
+            <div style={{fontSize:10,color:"var(--phone-text-2)"}}>{t.d}</div>
+          </div>
+          <div className="num" style={{fontSize:12,fontWeight:700,color:t.b?"var(--ink-1)":t.bon?"var(--ink-1)":"var(--phone-text-1)"}}>{t.v}</div>
+        </div>))}
+    </div>
+  )},
+  wallet_topup:{title:"Пополнение кошелька", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Пополнить кошелёк" s="Авиа Кошелёк ····4567"/>
+      <div style={{marginTop:12}}>
+        {[{n:"Со счёта в другом банке",d:"по СБП · мгновенно",mark:false},{n:"Со счёта в Альфа-Банке",d:"между своими · me2me",mark:true},{n:"Автопополнение",d:"при балансе ниже порога",mark:false}].map((o,i)=>(
+          <div key={i} style={{display:"flex",alignItems:"center",gap:11,padding:"12px",borderRadius:12,marginBottom:8,border:o.mark?"1.5px solid var(--ink-1)":"1px solid var(--phone-line-1)",background:o.mark?"var(--phone-surf)":"#fff"}}>
+            <div style={{width:30,height:30,borderRadius:8,background:o.mark?"var(--lime)":"var(--surface-2)",display:"flex",alignItems:"center",justifyContent:"center",color:"var(--ink-1)"}}>
+              <Ico d={ICONS[o.mark?"refresh":"savings"]} size={17}/>
+            </div>
+            <div style={{flex:1}}>
+              <div style={{fontSize:13,fontWeight:o.mark?700:600,color:"var(--phone-text-1)"}}>{o.n}</div>
+              <div style={{fontSize:10,color:"var(--phone-text-2)"}}>{o.d}</div>
+            </div>
+            <span style={{color:"var(--phone-text-3)"}}><Ico d={ICONS.arrow_r} size={16}/></span>
+          </div>))}
+      </div>
+      <div style={{fontSize:9,color:"var(--phone-text-3)",marginTop:4}}>Лимит пополнения по СБП — 15 000 ₽ за операцию</div>
+    </div>
+  )},
+  wallet_actions:{title:"Действия с кошельком", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Действия" s="Управление Авиа Кошельком"/>
+      <div style={{marginTop:10}}>
+        {[{n:"Реквизиты кошелька",i:"card"},{n:"Изменить ПИН-код",i:"refresh"},{n:"Автопополнение",i:"savings"},{n:"Заморозить кошелёк",i:"wallet"},{n:"Тарифы и условия",i:"data"},{n:"Закрыть кошелёк",i:"arrow_r",danger:true}].map((a,i)=>(
+          <div key={i} style={{display:"flex",alignItems:"center",gap:11,padding:"13px 2px",borderBottom:i<5?"1px solid var(--phone-line-1)":"none"}}>
+            <div style={{width:30,height:30,borderRadius:8,background:"var(--phone-surf)",display:"flex",alignItems:"center",justifyContent:"center",color:a.danger?"#C0392B":"var(--ink-1)"}}>
+              <Ico d={ICONS[a.i]} size={17}/>
+            </div>
+            <div style={{flex:1,fontSize:13,fontWeight:600,color:a.danger?"#C0392B":"var(--phone-text-1)"}}>{a.n}</div>
+            {!a.danger&&<span style={{color:"var(--phone-text-3)"}}><Ico d={ICONS.arrow_r} size={16}/></span>}
+          </div>))}
+      </div>
+    </div>
+  )},
+  wallet_requisites:{title:"Реквизиты кошелька", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Реквизиты" s="Виртуальная карта Авиа Кошелька"/>
+      <div style={{margin:"12px 0"}}><WalletCard balance="12 400 ₽" num="4790 •••• •••• 4567"/></div>
+      {[{l:"Номер карты",v:"4790 12•• •••• 4567",copy:true},{l:"Срок действия",v:"08 / 29"},{l:"CVC",v:"•••",eye:true}].map((r,i)=>(
+        <div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"11px 0",borderBottom:i<2?"1px solid var(--phone-line-1)":"none"}}>
+          <span style={{fontSize:12,color:"var(--phone-text-2)"}}>{r.l}</span>
+          <span style={{display:"flex",alignItems:"center",gap:8}}>
+            <span className="num" style={{fontSize:12.5,fontWeight:600,color:"var(--phone-text-1)"}}>{r.v}</span>
+            {r.copy&&<span style={{color:"var(--phone-text-3)"}}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg></span>}
+            {r.eye&&<span style={{color:"var(--phone-text-3)"}}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.5"/></svg></span>}
+          </span>
+        </div>))}
+      <div style={{marginTop:14}}>{PBtn("Скопировать реквизиты","ghost")}</div>
+    </div>
+  )},
+  inst_offer:{title:"Оплата частями", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Способ оплаты" s="К оплате 8 990 ₽"/>
+      <div style={{marginTop:12}}>
+        {[{n:"Оплата частями",d:"Авиа Кошелёк · 4 платежа без переплаты",sel:true,mark:true},{n:"Полная оплата кошельком",d:"8 990 ₽ сразу",sel:false}].map((o,i)=>(
+          <div key={i} style={{display:"flex",alignItems:"center",gap:11,padding:"12px",borderRadius:12,marginBottom:8,border:o.sel?"1.5px solid var(--ink-1)":"1px solid var(--phone-line-1)",background:o.sel?"var(--phone-surf)":"#fff"}}>
+            {o.mark?<GAMark size={26} radius={7}/>:<div style={{width:26,height:26,borderRadius:7,background:"var(--surface-2)"}}/>}
+            <div style={{flex:1}}>
+              <div style={{fontSize:13,fontWeight:o.sel?700:600,color:"var(--phone-text-1)"}}>{o.n}</div>
+              <div style={{fontSize:10,color:o.mark?"var(--ink-1)":"var(--phone-text-2)",fontWeight:o.mark?600:400}}>{o.d}</div>
+            </div>
+            <span style={{width:18,height:18,borderRadius:"50%",border:"1.5px solid "+(o.sel?"var(--ink-1)":"var(--phone-line-1)"),display:"flex",alignItems:"center",justifyContent:"center"}}>
+              {o.sel&&<span style={{width:9,height:9,borderRadius:"50%",background:"var(--ink-1)"}}/>}</span>
+          </div>))}
+      </div>
+      <div style={{marginTop:6}}>{PBtn("Оформить оплату частями","dark")}</div>
+    </div>
+  )},
+  inst_plan:{title:"График платежей", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Оплата частями" s="8 990 ₽ · 4 платежа раз в 2 недели"/>
+      <div style={{display:"flex",gap:6,margin:"13px 0"}}>
+        {[1,2,3,4].map((n,i)=>(
+          <div key={i} style={{flex:1,height:5,borderRadius:3,background:i===0?"var(--lime)":"var(--surface-2)"}}/>
+        ))}
+      </div>
+      {[{d:"Сегодня",v:"2 248 ₽",now:true},{d:"Через 2 недели",v:"2 248 ₽"},{d:"Через 4 недели",v:"2 248 ₽"},{d:"Через 6 недель",v:"2 246 ₽"}].map((p,i)=>(
+        <div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"11px 0",borderBottom:i<3?"1px solid var(--phone-line-1)":"none"}}>
+          <span style={{display:"flex",alignItems:"center",gap:9}}>
+            <span style={{width:8,height:8,borderRadius:"50%",background:p.now?"var(--lime-deep)":"var(--phone-line-1)"}}/>
+            <span style={{fontSize:12,fontWeight:p.now?700:500,color:"var(--phone-text-1)"}}>{p.d}</span>
+          </span>
+          <span className="num" style={{fontSize:13,fontWeight:p.now?800:600,color:"var(--phone-text-1)"}}>{p.v}</span>
+        </div>))}
+      <div style={{fontSize:10,color:"var(--phone-text-3)",margin:"10px 0 12px"}}>Без процентов и переплаты · комиссия 0 ₽</div>
+      {PBtn("Продолжить","dark")}
+    </div>
+  )},
+  inst_consent:{title:"Согласия", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Подтверждение условий" s="Оплата частями · Авиа Кошелёк"/>
+      <div style={{marginTop:12,display:"flex",flexDirection:"column",gap:10}}>
+        {["Согласие на оплату частями и график платежей","Согласие на обработку персональных данных (СОПД)","Подписание простой электронной подписью (ЭДС)"].map((t,i)=>(
+          <div key={i} style={{display:"flex",gap:10,alignItems:"flex-start"}}>
+            <span style={{width:18,height:18,borderRadius:5,background:"var(--lime)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}>
+              <svg width="11" height="11" viewBox="0 0 18 18" fill="none"><path d="M4 9l3.5 3.5L14 6" stroke="#0A0A0A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </span>
+            <span style={{fontSize:11.5,color:"var(--phone-text-1)",lineHeight:1.4}}>{t}</span>
+          </div>))}
+      </div>
+      <div style={{margin:"14px 0 12px",padding:"10px 12px",background:"var(--phone-surf)",borderRadius:11,fontSize:10.5,color:"var(--phone-text-2)",lineHeight:1.45}}>Оплату частями предоставляет Альфа-Банк. Условия — в графике платежей.</div>
+      {PBtn("Подтвердить кодом из СМС","dark")}
+    </div>
+  )},
+  inst_confirm:{title:"Первый платёж", render:()=>(
+    <div style={{padding:16}}>
+      <PTitle t="Первый платёж" s="Оплата частями · 4 платежа"/>
+      <div style={{margin:"13px 0",textAlign:"center",padding:"16px 12px",background:"var(--phone-surf)",borderRadius:14}}>
+        <div style={{fontSize:11,color:"var(--phone-text-2)"}}>Сейчас спишется</div>
+        <div className="num" style={{fontSize:30,fontWeight:800,color:"var(--phone-text-1)",letterSpacing:"-.03em",margin:"4px 0"}}>2 248 ₽</div>
+        <div style={{display:"inline-flex",alignItems:"center",gap:6,background:"var(--lime)",borderRadius:9,padding:"4px 10px"}}>
+          <span style={{fontSize:10,fontWeight:700,color:"var(--ink-1)"}}>без процентов</span>
+        </div>
+      </div>
+      <PRow l="Всего к оплате" v="8 990 ₽"/>
+      <PRow l="Платежей осталось" v="3 × 2 248 ₽"/>
+      <PRow l="Спишется с кошелька" v="Авиа Кошелёк ····4567" last={true}/>
+      <div style={{marginTop:14}}>{PBtn("Оплатить 2 248 ₽","dark")}</div>
+    </div>
+  )},
+  inst_done:{title:"Оплата частями оформлена", render:()=>(
+    <div style={{padding:16,textAlign:"center"}}>
+      <TickCircle/>
+      <div style={{fontSize:16,fontWeight:700,color:"var(--phone-text-1)",letterSpacing:"-.02em"}}>Покупка оформлена</div>
+      <div style={{fontSize:11,color:"var(--phone-text-2)",margin:"6px 0 13px"}}>Первый платёж прошёл · 3 платежа впереди</div>
+      <div style={{marginBottom:12}}><Bonus txt="+1000 миль начислено в программе лояльности"/></div>
+      <div style={{textAlign:"left",borderTop:"1px solid var(--phone-line-1)",paddingTop:6}}>
+        <PRow l="Оплачено сейчас" v="2 248 ₽"/>
+        <PRow l="Следующий платёж" v="через 2 недели"/>
+        <PRow l="График платежей" v="в кошельке" last={true} strong={true}/>
+      </div>
+    </div>
+  )},
 };
 
-/* ========== PHONE FRAME ========== */
+/* ============================================================
+   PHONE — device frame (light theme, lime glow, GAMark titlebar)
+   ============================================================ */
+function Phone({screenKey}){
+  const screen = SCREENS[screenKey] || SCREENS.ga_checkout;
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotY = useTransform(mx, [-1, 1], [8, -8]);
+  const rotX = useTransform(my, [-1, 1], [-6, 6]);
+  const sRotY = useSpring(rotY, { stiffness:120, damping:16, mass:0.6 });
+  const sRotX = useSpring(rotX, { stiffness:120, damping:16, mass:0.6 });
+  const ref = useRef(null);
+  const onMove = (e)=>{
+    const r = ref.current.getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    mx.set((e.clientX - cx) / (r.width/2));
+    my.set((e.clientY - cy) / (r.height/2));
+  };
+  const onLeave = ()=>{ mx.set(0); my.set(0); };
 
-function Phone({screenKey,animKey,dir}){
-  const s=S[screenKey]||S.offer;
-  return(
-    <div style={{width:276,height:560,borderRadius:40,background:"#0F1620",padding:9,boxShadow:"0 40px 80px -20px rgba(10,26,46,.35), 0 0 0 1px rgba(10,26,46,.08)",flexShrink:0,position:"relative"}}>
-      <div style={{position:"absolute",left:-2,top:100,width:3,height:28,background:"#1A2330",borderRadius:2}}/>
-      <div style={{position:"absolute",left:-2,top:144,width:3,height:48,background:"#1A2330",borderRadius:2}}/>
-      <div style={{position:"absolute",left:-2,top:204,width:3,height:48,background:"#1A2330",borderRadius:2}}/>
-      <div style={{position:"absolute",right:-2,top:140,width:3,height:76,background:"#1A2330",borderRadius:2}}/>
-      <div style={{borderRadius:31,overflow:"hidden",background:"#F5F6F8",height:"100%",position:"relative"}}>
-        <div style={{position:"absolute",top:8,left:"50%",transform:"translateX(-50%)",width:88,height:26,background:"#000",borderRadius:14,zIndex:5}}/>
-        <div style={{paddingTop:40,height:"100%",display:"flex",flexDirection:"column"}}>
-          <div key={animKey} className={dir<0?"scr-back":"scr-fwd"} style={{flex:1,minHeight:0,display:"flex",flexDirection:"column"}}>
-            <ScreenShell title={s.title}>{s.content()}</ScreenShell>
-          </div>
-          <div style={{height:20,display:"flex",alignItems:"center",justifyContent:"center",background:"#F5F6F8"}}>
-            <div style={{width:100,height:4,background:"#000",borderRadius:2,opacity:.85}}/>
+  return (
+    <div style={{perspective:1200, position:"relative", padding:"40px 20px", width:"100%", display:"flex", justifyContent:"center"}}>
+      <div style={{position:"absolute", width:380, height:580, borderRadius:"50%", background:"radial-gradient(circle, rgba(12,143,214,0.42) 0%, rgba(12,143,214,0) 65%)", filter:"blur(46px)", zIndex:0, top:"50%", left:"50%", transform:"translate(-50%,-50%)", pointerEvents:"none"}}/>
+      <motion.div
+        ref={ref}
+        onMouseMove={onMove}
+        onMouseLeave={onLeave}
+        style={{
+          rotateY:sRotY, rotateX:sRotX, transformStyle:"preserve-3d",
+          width:296, height:600, borderRadius:48,
+          background:"linear-gradient(180deg, #1b2746 0%, #0a1228 100%)",
+          padding:11, position:"relative", flexShrink:0,
+          boxShadow:`0 1px 0 rgba(255,255,255,0.10) inset, 0 0 0 1px rgba(10,10,10,0.06), 0 30px 60px -20px rgba(10,10,10,0.35), 0 60px 120px -30px rgba(12,143,214,0.28), 0 100px 180px -50px rgba(12,143,214,0.16)`
+        }}
+        initial={{opacity:0, y:40, scale:0.96}}
+        animate={{opacity:1, y:0, scale:1}}
+        transition={{...SPRING.silky, delay:0.3}}>
+        <div style={{position:"absolute",left:-2,top:108,width:3,height:30,background:"#161616",borderRadius:2}}/>
+        <div style={{position:"absolute",left:-2,top:154,width:3,height:52,background:"#161616",borderRadius:2}}/>
+        <div style={{position:"absolute",left:-2,top:218,width:3,height:52,background:"#161616",borderRadius:2}}/>
+        <div style={{position:"absolute",right:-2,top:150,width:3,height:80,background:"#161616",borderRadius:2}}/>
+        <div style={{borderRadius:37, overflow:"hidden", background:"var(--phone-bg)", height:"100%", position:"relative"}}>
+          <div style={{position:"absolute",top:9,left:"50%",transform:"translateX(-50%)",width:96,height:28,background:"#000",borderRadius:14,zIndex:5}}/>
+          <div style={{paddingTop:42,height:"100%",display:"flex",flexDirection:"column"}}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={screenKey}
+                initial={{opacity:0, y:14, filter:"blur(6px)"}}
+                animate={{opacity:1, y:0, filter:"blur(0px)"}}
+                exit={{opacity:0, y:-10, filter:"blur(6px)"}}
+                transition={{duration:0.42, ease:EASE}}
+                style={{flex:"1 1 0",display:"flex",flexDirection:"column",minHeight:0}}>
+                <div className="phone-screen">
+                  <div className="phone-status">
+                    <span className="num">9:41</span>
+                    <div style={{display:"flex",gap:4,alignItems:"center"}}>
+                      <svg width="14" height="9" viewBox="0 0 14 9" fill="none">
+                        <rect x="0.5" y="0.5" width="10" height="8" rx="1.5" stroke="var(--phone-text-1)"/>
+                        <rect x="2" y="2" width="7" height="5" fill="var(--phone-text-1)"/>
+                        <rect x="11.5" y="3" width="1.5" height="3" rx="0.4" fill="var(--phone-text-1)"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div className="phone-titlebar">
+                    <GAMark size={20} radius={5}/>
+                    <div style={{fontSize:11,fontWeight:600,color:"var(--phone-text-1)",letterSpacing:"-.01em"}}>{screen.title}</div>
+                  </div>
+                  <div style={{flex:"1 1 0",overflow:"hidden",minHeight:0}}>{screen.render()}</div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+            <div style={{height:22,display:"flex",alignItems:"center",justifyContent:"center",background:"var(--phone-bg)"}}>
+              <div style={{width:108,height:4,background:"#000",borderRadius:2,opacity:.85}}/>
+            </div>
           </div>
         </div>
+      </motion.div>
+    </div>
+  );
+}
+
+/* ============================================================
+   NAVBAR — non-sticky, scrolls with page, light, co-brand
+   ============================================================ */
+function Navbar({showMetrics, setShowMetrics, scrolled}){
+  return (
+    <motion.div
+      initial={{opacity:0, y:-12}}
+      animate={{opacity:1, y:0}}
+      transition={{duration:0.6, ease:EASE, delay:0.1}}
+      style={{
+        position:"relative", zIndex:50,
+        backdropFilter:scrolled?"blur(20px) saturate(140%)":"blur(0px)",
+        WebkitBackdropFilter:scrolled?"blur(20px) saturate(140%)":"blur(0px)",
+        background:scrolled?"rgba(255,255,255,0.78)":"transparent",
+        borderBottom:scrolled?"1px solid var(--line-1)":"1px solid transparent",
+        transition:"background 300ms, border 300ms, backdrop-filter 300ms"
+      }}>
+      <div style={{maxWidth:1320, margin:"0 auto", padding:"16px 40px", display:"flex", justifyContent:"space-between", alignItems:"center", gap:16, flexWrap:"wrap"}} className="navbar-inner">
+        <div style={{display:"flex",alignItems:"center",gap:13}}>
+          <GAMark size={32} radius={8}/>
+          <div style={{fontSize:13,fontWeight:600,letterSpacing:"-.005em",color:"var(--ink-1)"}}>
+            Альфа-Банк <span style={{color:"var(--ink-3)",fontWeight:500}}>×</span> Авиакомпания
+            <span style={{color:"var(--ink-3)",fontWeight:400,marginLeft:8}}>/ Авиа Кошелёк</span>
+          </div>
+        </div>
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <div className="eyebrow no-mark" style={{fontSize:10,letterSpacing:"0.16em",color:"var(--ink-4)"}}>CJM · 2026</div>
+          <button onClick={()=>setShowMetrics(!showMetrics)}
+            style={{display:"flex",alignItems:"center",gap:8, padding:"9px 14px", borderRadius:999, border:"1px solid var(--line-2)", background:"rgba(10,10,10,0.02)", fontSize:12, fontWeight:500, color:"var(--ink-1)", cursor:"pointer", transition:"background 200ms"}}
+            onMouseEnter={e=>e.currentTarget.style.background="rgba(10,10,10,0.05)"}
+            onMouseLeave={e=>e.currentTarget.style.background="rgba(10,10,10,0.02)"}>
+            <motion.span
+              animate={{background:showMetrics ? "var(--lime-deep)" : "rgba(10,10,10,0.18)", boxShadow:showMetrics ? "0 0 0 4px var(--lime-glow)" : "0 0 0 0 rgba(0,0,0,0)"}}
+              transition={{duration:0.3}}
+              style={{width:6,height:6,borderRadius:"50%"}}/>
+            {showMetrics?"Метрики ВКЛ":"Метрики ВЫКЛ"}
+          </button>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+function Hero({activeJourney, setActiveJourney}){
+  return (
+    <section className="hero" style={{padding:"72px 40px 70px", maxWidth:1320, margin:"0 auto", position:"relative", display:"flex", flexDirection:"column", justifyContent:"flex-end"}}>
+      <motion.div initial={{opacity:0, y:8}} animate={{opacity:1, y:0}} transition={{duration:0.8, ease:EASE, delay:0.2}} className="eyebrow" style={{marginBottom:26}}>
+        Customer Journey Map · Авиакомпания
+      </motion.div>
+      <div className="hero-grid" style={{display:"grid", gridTemplateColumns:"minmax(0, 1.5fr) minmax(0, 1fr)", gap:72, alignItems:"end", marginBottom:44}}>
+        <div>
+          <h1 className="display" style={{fontSize:"clamp(54px, 8.5vw, 132px)", fontWeight:800, letterSpacing:"-0.05em", lineHeight:0.94, margin:0, color:"var(--ink-1)"}}>
+            <motion.span initial={{opacity:0, y:60, filter:"blur(12px)"}} animate={{opacity:1, y:0, filter:"blur(0px)"}} transition={{duration:0.9, ease:EASE, delay:0.35}} style={{display:"inline-block"}}>Авиа</motion.span>{" "}
+            <motion.span initial={{opacity:0, y:60, filter:"blur(12px)"}} animate={{opacity:1, y:0, filter:"blur(0px)"}} transition={{duration:0.9, ease:EASE, delay:0.53}} className="mark-hl" style={{display:"inline-block"}}><span>Кошелёк</span></motion.span>
+          </h1>
+        </div>
+        <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} transition={{duration:0.8, ease:EASE, delay:0.7}} style={{paddingBottom:18, maxWidth:380}}>
+          <div style={{fontSize:16, color:"var(--ink-2)", lineHeight:1.55, letterSpacing:"-0.005em"}}>
+            White-label кошелёк Альфа-Банка, встроенный в приложение и чек-аут авиакомпании. Клиентский путь, оплата, управление и рассрочка — с милями за каждую оплату.
+          </div>
+          <div style={{display:"flex",alignItems:"center",gap:13,marginTop:22,fontSize:12,color:"var(--ink-3)",letterSpacing:"0.02em"}}>
+            <div style={{display:"flex",alignItems:"center",gap:6}}>
+              <span style={{width:6,height:6,borderRadius:"50%",background:"var(--lime-deep)",boxShadow:"0 0 8px var(--lime-glow)"}}/>
+              Live прототип
+            </div>
+            <span className="dot"/>
+            <span>{journeys.length} сценариев</span>
+          </div>
+        </motion.div>
+      </div>
+      <motion.div initial={{opacity:0, y:16}} animate={{opacity:1, y:0}} transition={{duration:0.8, ease:EASE, delay:0.78}} style={{marginBottom:34}}>
+        <div className="eyebrow no-mark" style={{fontSize:10, letterSpacing:"0.16em", color:"var(--ink-3)", marginBottom:13, fontWeight:600}}>Для авиакомпаний</div>
+        <div style={{display:"flex", flexWrap:"wrap", gap:9}}>
+          {["S7 Airlines","Уральские авиалинии","NordStar","Победа","Азимут","и другие"].map((a,i,arr)=>{
+            const last = i === arr.length-1;
+            return (
+              <span key={i} style={{fontSize:12.5, fontWeight:500, color: last?"var(--ink-4)":"var(--ink-2)", padding:"8px 14px", border:"1px solid var(--line-2)", borderRadius:999, background: last?"transparent":"var(--surface-1)", display:"inline-flex", alignItems:"center", gap:8, letterSpacing:"-0.005em"}}>
+                {!last && <GAMark size={13} bg="transparent" flat={true} ink="#0C8FD6"/>}{a}
+              </span>
+            );
+          })}
+        </div>
+      </motion.div>
+      <ScenarioTabs activeJourney={activeJourney} setActiveJourney={setActiveJourney}/>
+    </section>
+  );
+}
+
+/* ============================================================
+   SCENARIO TABS — two groups, each with its own pill
+   ============================================================ */
+function TabRow({title, items, activeJourney, setActiveJourney, pillId}){
+  return (
+    <div style={{marginBottom:14}}>
+      <div className="eyebrow no-mark" style={{fontSize:10, letterSpacing:"0.16em", color:"var(--ink-3)", marginBottom:11, fontWeight:600}}>{title}</div>
+      <LayoutGroup id={pillId}>
+        <div style={{display:"inline-flex", background:"var(--surface-1)", border:"1px solid var(--line-2)", borderRadius:18, padding:5, gap:2, maxWidth:"100%", flexWrap:"wrap"}}>
+          {items.map(({j, gi})=>{
+            const active = gi === activeJourney;
+            return (
+              <button key={j.id} onClick={()=>setActiveJourney(gi)}
+                style={{position:"relative", padding:"12px 18px", borderRadius:14, fontSize:13.5, fontWeight:600, letterSpacing:"-0.005em", color: active ? "#fff" : "var(--ink-2)", display:"flex", alignItems:"center", gap:9, zIndex:1, background:"transparent", border:"none", cursor:"pointer", transition:"color 200ms"}}>
+                {active && (
+                  <motion.div layoutId={pillId+"-pill"} transition={{...SPRING.snappy}}
+                    style={{position:"absolute", inset:0, background:"var(--ink-1)", borderRadius:14, boxShadow:"0 8px 20px -6px rgba(10,10,10,0.30)", zIndex:-1}}/>
+                )}
+                {j.label}
+              </button>
+            );
+          })}
+        </div>
+      </LayoutGroup>
+    </div>
+  );
+}
+function ScenarioTabs({activeJourney, setActiveJourney}){
+  const journeyItems = journeys.map((j,gi)=>({j,gi})).filter(x=>x.j.group==="journey");
+  const capItems = journeys.map((j,gi)=>({j,gi})).filter(x=>x.j.group==="capability");
+  return (
+    <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} transition={{duration:0.8, ease:EASE, delay:0.85}}>
+      <TabRow title="Клиентский путь" items={journeyItems} activeJourney={activeJourney} setActiveJourney={setActiveJourney} pillId="grp-journey"/>
+      <TabRow title="Возможности кошелька" items={capItems} activeJourney={activeJourney} setActiveJourney={setActiveJourney} pillId="grp-cap"/>
+      <motion.div key={activeJourney} initial={{opacity:0, y:6}} animate={{opacity:1, y:0}} transition={{duration:0.4, ease:EASE}}
+        style={{fontSize:13, color:"var(--ink-3)", marginTop:8, letterSpacing:"-0.005em"}}>
+        {journeys[activeJourney].desc}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/* ============================================================
+   PROGRESS RAIL
+   ============================================================ */
+function ProgressRail({steps, active, onPick}){
+  const progress = active / Math.max(1, steps.length - 1);
+  return (
+    <div className="step-rail-wrap" style={{marginBottom:48}}>
+      <div style={{display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:16}}>
+        <div className="eyebrow" style={{margin:0}}>Шаги сценария</div>
+        <div className="num" style={{fontSize:11, color:"var(--ink-3)", fontWeight:500, letterSpacing:"0.04em"}}>
+          {String(active+1).padStart(2,"0")} <span style={{color:"var(--ink-4)"}}>/ {String(steps.length).padStart(2,"0")}</span>
+        </div>
+      </div>
+      <div style={{position:"relative", height:1, background:"var(--line-2)", marginBottom:18}}>
+        <motion.div animate={{width:`${progress*100}%`}} transition={SPRING.silky}
+          style={{position:"absolute", inset:0, background:"var(--lime-deep)", boxShadow:"0 0 12px var(--lime-glow)"}}/>
+      </div>
+      <div className="step-rail" style={{display:"grid", gridTemplateColumns:`repeat(${steps.length}, minmax(0,1fr))`, gap:8}}>
+        {steps.map((s, i)=>{
+          const isActive = i === active, isPast = i < active;
+          return (
+            <button key={i} className="step-rail-item" onClick={()=>onPick(i)}
+              style={{textAlign:"left", padding:"14px 0 0", borderTop:`1px solid ${isActive?"var(--lime-deep)":isPast?"var(--ink-2)":"var(--line-2)"}`, marginTop:-1, transition:"border-color 250ms", background:"transparent", position:"relative", cursor:"pointer"}}>
+              {isActive && (<motion.div layoutId="step-glow" transition={SPRING.silky} style={{position:"absolute", top:-3, left:0, right:0, height:5, background:"var(--lime)", filter:"blur(8px)", opacity:0.9}}/>)}
+              <div className="num" style={{fontSize:11, fontWeight:600, color: isActive?"var(--ink-1)":isPast?"var(--ink-2)":"var(--ink-4)", letterSpacing:"0.04em", marginBottom:6}}>{String(i+1).padStart(2,"0")}</div>
+              <div style={{fontSize:13, fontWeight:isActive?600:500, color: isActive?"var(--ink-1)":isPast?"var(--ink-2)":"var(--ink-3)", lineHeight:1.3, letterSpacing:"-0.005em"}}>{s.title}</div>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
 }
 
-/* ========== APP ========== */
-
-const AIRLINES=["S7 Airlines","Уральские авиалинии","NordStar","Победа","Азимут","+ другие"];
-
-function App(){
-  const[as,setAs]=useState(0);
-  const[st,setSt]=useState(0);
-  const[dir,setDir]=useState(1);
-  const[sm,setSm]=useState(true);
-  const sc=scenarios[as],step=sc.steps[st];
-  const touch=useRef({x:0,y:0,t:0});
-  useEffect(()=>{setSt(0)},[as]);
-  const go=(next,d)=>{const n=Math.max(0,Math.min(sc.steps.length-1,next));if(n!==st){setDir(d);setSt(n);}};
-  const onTS=e=>{const t=e.touches[0];touch.current={x:t.clientX,y:t.clientY,t:Date.now()};};
-  const onTE=e=>{const t=e.changedTouches[0],dx=t.clientX-touch.current.x,dy=t.clientY-touch.current.y,dt=Date.now()-touch.current.t;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3&&dt<700){dx<0?go(st+1,1):go(st-1,-1);}};
-
-  return(
-<div style={{minHeight:"100vh",background:BG,color:D}}>
-
-{/* ============ HERO ============ */}
-<header style={{background:D,color:"#fff",padding:"28px 40px 36px",position:"relative",overflow:"hidden"}}>
-  {/* decorative flight path */}
-  <svg className="hero-arc" width="460" height="300" viewBox="0 0 460 300" style={{position:"absolute",top:-16,right:-36,pointerEvents:"none"}} aria-hidden="true">
-    <path d="M24 262 Q240 44 436 128" stroke="rgba(255,255,255,.20)" strokeWidth="1.5" fill="none" strokeDasharray="2 6" strokeLinecap="round"/>
-    <circle cx="24" cy="262" r="4" fill="rgba(255,255,255,.5)"/>
-    <circle cx="436" cy="128" r="5" fill={R}/>
-    <circle cx="436" cy="128" r="11" fill="none" stroke={R} strokeOpacity=".45" strokeWidth="1.5"/>
-    <g transform="translate(336,78) rotate(30)"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff" fillOpacity=".82"/></g>
-  </svg>
-
-  <div style={{maxWidth:1280,margin:"0 auto",position:"relative"}}>
-    {/* top row */}
-    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:16,flexWrap:"wrap",marginBottom:40}}>
-      <div style={{display:"flex",alignItems:"center",gap:11}}>
-        <Mark size={32} radius={8}/>
-        <div style={{fontSize:13,fontWeight:600,letterSpacing:"-.01em"}}>Авиа&nbsp;Pay <span style={{color:"rgba(255,255,255,.4)",fontWeight:400}}>· Альфа-Банк / xPlatform</span></div>
+/* ============================================================
+   METRIC CELL
+   ============================================================ */
+function MetricCell({label, text, accent, style, cls}){
+  return (
+    <div className={cls} style={{position:"relative", ...style}}>
+      <div style={{display:"flex", alignItems:"center", gap:10, marginBottom:13}}>
+        <span style={{width:7, height:7, borderRadius:2, background: accent?"var(--lime-deep)":"var(--ink-1)", boxShadow: accent?"0 0 8px var(--lime-glow)":"none"}}/>
+        <span style={{fontSize:10, textTransform:"uppercase", letterSpacing:"0.14em", color: accent?"var(--ink-2)":"var(--ink-3)", fontWeight:700}}>{label}</span>
       </div>
-      <button onClick={()=>setSm(!sm)} style={{display:"flex",alignItems:"center",gap:8,background:"transparent",border:"1px solid rgba(255,255,255,.18)",padding:"8px 14px",borderRadius:999,fontSize:12,fontWeight:500,transition:"all .18s"}}
-        onMouseEnter={e=>e.currentTarget.style.background="rgba(255,255,255,.06)"}
-        onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
-        <span style={{width:6,height:6,borderRadius:"50%",background:sm?R:"rgba(255,255,255,.3)"}}/>
-        {sm?"Скрыть":"Показать"} метрики
+      <div style={{fontSize:17, color:"var(--ink-1)", lineHeight:1.35, letterSpacing:"-0.01em", fontWeight:500, textWrap:"pretty"}}>{text}</div>
+    </div>
+  );
+}
+
+/* ============================================================
+   STEP INFO — text + metrics + nav ("В начало" on last step)
+   ============================================================ */
+function StepInfo({step, stepIdx, totalSteps, showMetrics, onPrev, onNext, onRestart}){
+  const isLast = stepIdx === totalSteps - 1;
+  return (
+    <div style={{minWidth:0, paddingTop:8}}>
+      <AnimatePresence mode="wait">
+        <motion.div key={stepIdx} initial={{opacity:0, y:14}} animate={{opacity:1, y:0}} exit={{opacity:0, y:-10}} transition={{duration:0.4, ease:EASE}}>
+          <div style={{display:"flex", alignItems:"center", gap:12, marginBottom:22, flexWrap:"wrap"}}>
+            <span className="eyebrow" style={{margin:0}}>Шаг {stepIdx+1}</span>
+            <span style={{fontSize:11, color:"var(--ink-1)", fontWeight:500, padding:"5px 12px", border:"1px solid var(--line-2)", borderRadius:999, background:"var(--surface-1)"}}>{step.zone}</span>
+          </div>
+          <h2 style={{fontSize:"clamp(32px, 4.2vw, 60px)", fontWeight:700, letterSpacing:"-0.035em", lineHeight:1.03, color:"var(--ink-1)", margin:"0 0 22px", textWrap:"balance"}}>{step.title}</h2>
+          <p style={{fontSize:17, color:"var(--ink-2)", lineHeight:1.55, margin:"0 0 34px", letterSpacing:"-0.005em", maxWidth:600, textWrap:"pretty"}}>{step.desc}</p>
+          {showMetrics && step.metricPartner && (
+            <div className="metrics-grid" style={{display:"grid", gridTemplateColumns:"1fr 1fr", gap:0, borderTop:"1px solid var(--line-2)", borderBottom:"1px solid var(--line-2)"}}>
+              <MetricCell label="Ценность для авиакомпании" text={step.metricPartner} accent={false} cls="m-l" style={{padding:"26px 30px 26px 0", borderRight:"1px solid var(--line-2)"}}/>
+              <MetricCell label="Ценность для Альфа-Банка" text={step.metricBank} accent={true} cls="m-r" style={{padding:"26px 0 26px 30px"}}/>
+            </div>
+          )}
+        </motion.div>
+      </AnimatePresence>
+      <div style={{display:"flex", gap:10, marginTop:34}}>
+        <button disabled={stepIdx===0} onClick={onPrev}
+          style={{display:"flex", alignItems:"center", gap:8, padding:"13px 22px", border:"1px solid var(--line-2)", borderRadius:12, fontSize:13, fontWeight:600, color: stepIdx===0?"var(--ink-4)":"var(--ink-1)", background:"var(--surface-1)", cursor: stepIdx===0?"default":"pointer", opacity: stepIdx===0?0.5:1, transition:"background 200ms"}}
+          onMouseEnter={e=>{ if(stepIdx>0) e.currentTarget.style.background="var(--surface-2)"; }}
+          onMouseLeave={e=>{ if(stepIdx>0) e.currentTarget.style.background="var(--surface-1)"; }}>
+          <Ico d={ICONS.arrow_l} size={14}/> Назад
+        </button>
+        {isLast ? (
+          <button onClick={onRestart}
+            style={{display:"flex", alignItems:"center", gap:9, padding:"13px 26px", border:"none", borderRadius:12, fontSize:13, fontWeight:700, color:"var(--ink-1)", background:"var(--lime)", cursor:"pointer", transition:"background 200ms", boxShadow:"0 8px 24px -6px var(--lime-glow)"}}
+            onMouseEnter={e=>e.currentTarget.style.background="var(--lime-deep)"}
+            onMouseLeave={e=>e.currentTarget.style.background="var(--lime)"}>
+            <Ico d={ICONS.restart} size={14}/> В начало
+          </button>
+        ) : (
+          <button onClick={onNext}
+            style={{display:"flex", alignItems:"center", gap:10, padding:"13px 26px", border:"none", borderRadius:12, fontSize:13, fontWeight:600, color:"#fff", background:"var(--ink-1)", cursor:"pointer", transition:"opacity 200ms", boxShadow:"0 8px 24px -6px rgba(10,10,10,0.3)"}}
+            onMouseEnter={e=>e.currentTarget.style.opacity="0.86"}
+            onMouseLeave={e=>e.currentTarget.style.opacity="1"}>
+            Далее <Ico d={ICONS.arrow_r} size={14}/>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+   MOBILE STEP NAV
+   ============================================================ */
+function MobileStepNav({current, total, onPrev, onNext}){
+  const atStart = current === 0, atEnd = current === total - 1;
+  return (
+    <div className="mobile-step-nav" role="group" aria-label="Навигация по шагам">
+      <button type="button" aria-label="Предыдущий шаг" disabled={atStart} onClick={onPrev}>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 4L6 9l5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+      </button>
+      <div className="counter num">
+        <span style={{color:"var(--ink-1)"}}>{String(current+1).padStart(2,"0")}</span>
+        <span style={{opacity:.4,margin:"0 6px"}}>/</span>
+        <span style={{color:"var(--ink-3)"}}>{String(total).padStart(2,"0")}</span>
+      </div>
+      <button type="button" aria-label="Следующий шаг" disabled={atEnd} onClick={onNext}>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
       </button>
     </div>
+  );
+}
 
-    {/* title */}
-    <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) minmax(0,360px)",gap:48,alignItems:"end",marginBottom:32}}
-         className="hero-grid">
-      <div>
-        <div style={{fontSize:11,textTransform:"uppercase",letterSpacing:".18em",color:"rgba(255,255,255,.45)",marginBottom:14,fontWeight:500}}>Customer Journey Map</div>
-        <h1 style={{fontSize:"clamp(40px, 6vw, 76px)",fontWeight:700,letterSpacing:"-.035em",lineHeight:.98,margin:0}}>
-          Авиа <span style={{color:R}}>Pay</span>
-        </h1>
+/* ============================================================
+   PAY MODE TOGGLE — grouped payment modes
+   ============================================================ */
+function VariantToggle({journey, activeMode, setMode}){
+  if(!journey.variants) return null;
+  const keys = Object.keys(journey.variants);
+  const labels = journey.variantLabels || {};
+  const descs = journey.variantDescs || {};
+  return (
+    <div style={{marginBottom:34}}>
+      <div style={{display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:12, gap:16, flexWrap:"wrap"}}>
+        <div className="eyebrow" style={{margin:0}}>Сценарии внутри раздела</div>
+        <div style={{fontSize:12,color:"var(--ink-3)",fontWeight:500,letterSpacing:"-.005em"}}>Выберите сценарий внутри раздела</div>
       </div>
-      <div style={{paddingBottom:14}}>
-        <div style={{fontSize:15,color:"rgba(255,255,255,.72)",lineHeight:1.5,letterSpacing:"-.01em"}}>
-          Интерактивный клиентский путь продукта Авиа Pay — универсального платёжного кошелька для авиакомпаний-партнёров Альфа-Банка.
+      <LayoutGroup id={journey.id+"-variants"}>
+        <div style={{display:"grid",gridTemplateColumns:`repeat(${keys.length}, minmax(0, 1fr))`,gap:10}} className="variant-grid">
+          {keys.map((key,idx)=>{
+            const active = key === activeMode;
+            return (
+              <button key={key} onClick={()=>setMode(key)}
+                style={{position:"relative",textAlign:"left",padding:"16px 18px",borderRadius:16,border:active?"1px solid var(--ink-1)":"1px solid var(--line-2)",background:active?"var(--ink-1)":"var(--surface-1)",color:active?"#fff":"var(--ink-1)",cursor:"pointer",overflow:"hidden",minHeight:92,transition:"border-color 220ms, background 220ms, color 220ms",boxShadow:active?"0 14px 34px -18px rgba(10,33,80,.55)":"none"}}>
+                {active && <motion.div layoutId={journey.id+"-variant-pill"} transition={SPRING.snappy} style={{position:"absolute",inset:0,background:"var(--ink-1)",zIndex:0}}/>}
+                <div style={{position:"relative",zIndex:1}}>
+                  <div className="num" style={{fontSize:11,fontWeight:700,letterSpacing:".12em",opacity:active?.65:.45,marginBottom:10}}>0{idx+1}</div>
+                  <div style={{fontSize:15,fontWeight:700,letterSpacing:"-.015em",marginBottom:5,lineHeight:1.25}}>{labels[key] || key}</div>
+                  <div style={{fontSize:11,color:active?"rgba(255,255,255,.68)":"var(--ink-3)",lineHeight:1.35}}>{descs[key]}</div>
+                </div>
+              </button>
+            );
+          })}
         </div>
+      </LayoutGroup>
+    </div>
+  );
+}
+
+/* ============================================================
+   CJM SECTION
+   ============================================================ */
+function CJMSection({activeJourney, activeStep, setActiveStep, showMetrics, payMode, setPayMode}){
+  const j = journeys[activeJourney];
+  const hasVariants = !!j.variants;
+  const variantKeys = hasVariants ? Object.keys(j.variants) : [];
+  const currentMode = hasVariants && j.variants[payMode] ? payMode : variantKeys[0];
+  const steps = hasVariants ? j.variants[currentMode] : j.steps;
+  const safeStep = Math.min(activeStep, steps.length - 1);
+  const step = steps[safeStep];
+  return (
+    <section className="section" style={{maxWidth:1320, margin:"0 auto", padding:"50px 40px 100px", position:"relative"}}>
+      <VariantToggle journey={j} activeMode={currentMode} setMode={setPayMode}/>
+      <ProgressRail steps={steps} active={safeStep} onPick={setActiveStep}/>
+      <div className="work-grid" style={{display:"grid", gridTemplateColumns:"minmax(340px, 0.9fr) minmax(0, 1.2fr)", gap:80, alignItems:"start"}}>
+        <div className="phone-wrap" style={{display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:20}}>
+          <Phone screenKey={step.screen}/>
+          <MobileStepNav current={safeStep} total={steps.length}
+            onPrev={()=>setActiveStep(p=>Math.max(0, p-1))}
+            onNext={()=>setActiveStep(p=>Math.min(steps.length-1, p+1))}/>
+        </div>
+        <StepInfo step={step} stepIdx={safeStep} totalSteps={steps.length} showMetrics={showMetrics}
+          onPrev={()=>setActiveStep(p=>Math.max(0, p-1))}
+          onNext={()=>setActiveStep(p=>Math.min(steps.length-1, p+1))}
+          onRestart={()=>setActiveStep(0)}/>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   BENEFITS — 3 groups (Клиент / Авиакомпания / Альфа-Банк)
+   ============================================================ */
+function BenefitCard({item, index, inView, accentMode, large}){
+  const [hover, setHover] = useState(false);
+  return (
+    <motion.div
+      initial={{opacity:0, y:30}} animate={inView?{opacity:1, y:0}:{}} transition={{duration:0.7, ease:EASE, delay:index*0.06}}
+      onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} className={large?"b-large":""}
+      style={{gridColumn: large?"span 2":"span 1", gridRow:"span 1", background:"var(--surface-1)", border:"1px solid var(--line-1)", borderRadius:"var(--radius-lg)", padding:large?"34px 30px":"26px 22px", position:"relative", overflow:"hidden", transition:"border-color 300ms", cursor:"default"}}>
+      <motion.div animate={{opacity:hover?1:0}} transition={{duration:0.4}} style={{position:"absolute", inset:0, pointerEvents:"none", background:"radial-gradient(circle at 80% 0%, rgba(12,143,214,0.16), transparent 60%)"}}/>
+      <motion.div animate={{opacity:hover?1:0}} transition={{duration:0.3}} style={{position:"absolute", inset:0, borderRadius:"var(--radius-lg)", pointerEvents:"none", border:"1px solid var(--lime-deep)"}}/>
+      <div style={{position:"relative", zIndex:1, height:"100%", display:"flex", flexDirection:"column"}}>
+        <div style={{display:"flex", alignItems:"flex-start", justifyContent:"space-between", marginBottom:large?26:18, gap:16}}>
+          <motion.div animate={{y: hover?-2:0}} transition={{duration:0.3}}
+            style={{width:large?52:42, height:large?52:42, borderRadius:12, color:"var(--ink-1)", background: accentMode?"var(--lime)":"var(--surface-2)", border: accentMode?"1px solid var(--lime-deep)":"1px solid var(--line-2)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0}}>
+            <Ico d={ICONS[item.icon]} size={large?24:20}/>
+          </motion.div>
+          {item.accent && (
+            <div className="num" style={{fontSize: large?34:20, fontWeight:800, letterSpacing:"-0.03em", color:"var(--ink-1)", lineHeight:1, background: accentMode?"var(--lime)":"transparent", padding: accentMode?"4px 12px":0, borderRadius: accentMode?10:0}}>{item.accent}</div>
+          )}
+        </div>
+        <div style={{fontSize: large?22:16.5, fontWeight:600, color:"var(--ink-1)", marginBottom:9, letterSpacing:"-0.015em", lineHeight:1.2}}>{item.title}</div>
+        <div style={{fontSize: large?15:13, color:"var(--ink-3)", lineHeight:1.55, letterSpacing:"-0.005em", marginTop:"auto"}}>{item.desc}</div>
+      </div>
+    </motion.div>
+  );
+}
+function BenefitGroup({eyebrow, title, sub, items, accentMode}){
+  const [ref, inView] = useReveal(true, 0.15);
+  return (
+    <div ref={ref} style={{marginTop:72}}>
+      <motion.div initial={{opacity:0, y:20}} animate={inView?{opacity:1, y:0}:{}} transition={{duration:0.7, ease:EASE}} style={{marginBottom:40, maxWidth:680}}>
+        <div className="eyebrow" style={{color:"var(--ink-3)", marginBottom:13}}>{eyebrow}</div>
+        <h3 style={{fontSize:"clamp(30px, 4.4vw, 58px)", fontWeight:700, letterSpacing:"-0.035em", lineHeight:1.05, color:"var(--ink-1)", margin:"0 0 13px", textWrap:"balance"}}>{title}</h3>
+        <div style={{fontSize:15, color:"var(--ink-3)", letterSpacing:"-0.005em"}}>{sub}</div>
+      </motion.div>
+      <div className="bento-grid" style={{display:"grid", gridTemplateColumns:"repeat(3, minmax(0, 1fr))", gridAutoRows:"minmax(210px, auto)", gap:12}}>
+        {items.map((b, i)=>(<BenefitCard key={i} item={b} index={i} inView={inView} accentMode={accentMode} large={i===0}/>))}
       </div>
     </div>
+  );
+}
 
-    {/* airline chips */}
-    <div style={{marginBottom:30}}>
-      <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:"rgba(255,255,255,.4)",marginBottom:10,fontWeight:500}}>Авиакомпании</div>
-      <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
-        {AIRLINES.map((a,i)=>{const last=i===AIRLINES.length-1;return(
-          <span key={i} style={{fontSize:12,fontWeight:500,color:last?"rgba(255,255,255,.5)":"rgba(255,255,255,.85)",padding:"6px 12px",border:"1px solid rgba(255,255,255,.16)",borderRadius:999,letterSpacing:"-.005em",display:"inline-flex",alignItems:"center",gap:7,background:last?"transparent":"rgba(255,255,255,.03)"}}>
-            {!last&&<Plane size={11} color="rgba(255,255,255,.55)" deg={45}/>}{a}
-          </span>);})}
-      </div>
-    </div>
-
-    {/* segmented control */}
-    <div>
-      <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:"rgba(255,255,255,.4)",marginBottom:10,fontWeight:500}}>Сценарий</div>
-      <div style={{display:"inline-flex",background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.1)",borderRadius:14,padding:4,gap:2,flexWrap:"wrap",maxWidth:"100%"}}>
-        {scenarios.map((s,i)=>(
-          <button key={s.id} onClick={()=>{setDir(i>=as?1:-1);setAs(i);setSt(0);}}
-            style={{background:i===as?"#fff":"transparent",color:i===as?D:"rgba(255,255,255,.7)",padding:"10px 18px",borderRadius:10,fontSize:13,fontWeight:600,letterSpacing:"-.01em",transition:"all .18s",display:"flex",alignItems:"center",gap:8}}>
-            <span style={{display:"inline-flex",width:18,height:18,alignItems:"center",justifyContent:"center",borderRadius:"50%",background:i===as?D:"rgba(255,255,255,.12)",color:i===as?"#fff":"rgba(255,255,255,.8)",fontSize:10,fontWeight:700}} className="num">{i+1}</span>
-            {s.label}
-          </button>))}
-      </div>
-      <div style={{fontSize:12,color:"rgba(255,255,255,.55)",marginTop:10,letterSpacing:"-.005em"}}>{sc.desc}</div>
-    </div>
-  </div>
-</header>
-
-{/* ============ MAIN ============ */}
-<main style={{maxWidth:1280,margin:"0 auto",padding:"32px 40px 24px"}}>
-
-  {/* progress rail */}
-  <section style={{marginBottom:36}}>
-    <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:14}}>
-      <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:G1,fontWeight:600}}>Шаги сценария</div>
-      <div style={{fontSize:11,color:G1,fontWeight:500}} className="num">{st+1} / {sc.steps.length}</div>
-    </div>
-    <div style={{position:"relative",height:2,background:G3,marginBottom:12}}>
-      <div style={{position:"absolute",inset:0,width:`${(st/(sc.steps.length-1))*100}%`,background:R,transition:"width .2s"}}/>
-    </div>
-    <div style={{display:"grid",gridTemplateColumns:`repeat(${sc.steps.length}, minmax(0, 1fr))`,gap:4}} className="steps-row">
-      {sc.steps.map((s,i)=>{
-        const active=i===st, past=i<st;
-        return(
-          <button key={i} onClick={()=>go(i,i>=st?1:-1)}
-            style={{textAlign:"left",padding:"10px 8px 0 0",borderTop:`2px solid ${active?R:past?D:G3}`,marginTop:-1,transition:"all .18s",background:"transparent"}}>
-            <div style={{fontSize:11,fontWeight:600,color:active?R:past?D:G2,letterSpacing:".02em",marginBottom:4}} className="num">
-              {String(i+1).padStart(2,"0")}
-            </div>
-            <div style={{fontSize:12,fontWeight:active?600:500,color:active?D:past?D:G1,lineHeight:1.25,letterSpacing:"-.01em"}}>
-              {s.title}
-            </div>
-          </button>);
-      })}
-    </div>
-  </section>
-
-  {/* work area */}
-  <section style={{display:"grid",gridTemplateColumns:"auto 1fr",gap:56,alignItems:"start"}} className="work-grid">
-    <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:16}}>
-      <div onTouchStart={onTS} onTouchEnd={onTE} style={{touchAction:"pan-y",userSelect:"none"}}>
-        <Phone screenKey={step.screen} animKey={as+"-"+st} dir={dir}/>
-      </div>
-      <div style={{display:"flex",alignItems:"center",gap:7}} role="tablist" aria-label="Шаги">
-        {sc.steps.map((_,i)=>(
-          <button key={i} onClick={()=>go(i,i>=st?1:-1)} aria-label={"Шаг "+(i+1)} aria-selected={i===st}
-            className="dot" style={{height:6,width:i===st?22:6,borderRadius:3,background:i===st?R:G3,padding:0,border:"none",cursor:"pointer"}}/>
-        ))}
-      </div>
-      <div className="swipe-hint" style={{alignItems:"center",gap:8,color:G2,fontSize:11,fontWeight:500,letterSpacing:".02em"}}>
-        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M8.5 3L4.5 7l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-        Свайп для навигации
-        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M5.5 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-      </div>
-    </div>
-
-    <div style={{minWidth:0,paddingTop:8}}>
-      <div key={as+"-"+st} className="info-in">
-      <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:18,flexWrap:"wrap"}}>
-        <span style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:G1,fontWeight:600}}>Шаг {st+1}</span>
-        <span style={{width:3,height:3,borderRadius:"50%",background:G2}}/>
-        <span style={{fontSize:11,color:D,fontWeight:500,padding:"3px 10px",border:"1px solid "+G3,borderRadius:999}}>{step.zone}</span>
-      </div>
-
-      <h2 style={{fontSize:"clamp(28px, 3.6vw, 44px)",fontWeight:700,letterSpacing:"-.03em",lineHeight:1.05,color:D,margin:"0 0 16px",textWrap:"balance"}}>
-        {step.title}
-      </h2>
-
-      <p style={{fontSize:16,color:G1,lineHeight:1.55,margin:"0 0 28px",letterSpacing:"-.005em",maxWidth:580,textWrap:"pretty"}}>
-        {step.desc}
-      </p>
-
-      {sm&&step.metricPartner&&(
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:0,borderTop:"1px solid "+G3,borderBottom:"1px solid "+G3}} className="metrics-grid">
-        <div style={{padding:"22px 24px 22px 0",borderRight:"1px solid "+G3}} className="metric-cell-l">
-          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:12}}>
-            <span style={{width:5,height:5,background:D,borderRadius:1}}/>
-            <span style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:G1,fontWeight:600}}>Ценность для партнёра</span>
+function VisionSection(){
+  const [ref, inView] = useReveal(true, 0.15);
+  return (
+    <section ref={ref} className="section" style={{maxWidth:1320, margin:"0 auto", padding:"10px 40px 70px"}}>
+      <motion.div initial={{opacity:0, y:20}} animate={inView?{opacity:1, y:0}:{}} transition={{duration:0.7, ease:EASE}} style={{background:"linear-gradient(135deg, var(--ink-1), #17386e)", borderRadius:"var(--radius-xl)", padding:"42px", color:"#fff", position:"relative", overflow:"hidden"}}>
+        <div style={{position:"absolute",right:-80,top:-120,width:360,height:360,borderRadius:"50%",background:"rgba(46,174,238,0.28)",filter:"blur(20px)"}}/>
+        <div style={{position:"relative",zIndex:1,display:"grid",gridTemplateColumns:"minmax(0,0.9fr) minmax(0,1.25fr)",gap:34,alignItems:"start"}} className="hero-grid">
+          <div>
+            <div className="eyebrow" style={{color:"rgba(255,255,255,0.65)",marginBottom:16}}>Видение · Кошелёк будущего</div>
+            <h3 style={{fontSize:"clamp(34px,4.6vw,64px)",fontWeight:800,letterSpacing:"-.045em",lineHeight:1.02,margin:"0 0 16px",textWrap:"balance"}}>Кошелёк как финансовое ядро поездки</h3>
+            <p style={{fontSize:16,lineHeight:1.55,color:"rgba(255,255,255,0.72)",margin:0,maxWidth:500}}>Вау-эффект не в наборе отдельных функций, а в предсказуемости: кошелёк понимает контекст рейса, снижает тревожность пассажира и предлагает действие до того, как клиент пойдёт в поддержку.</p>
           </div>
-          <div style={{fontSize:16,color:D,lineHeight:1.4,letterSpacing:"-.01em",fontWeight:500,textWrap:"pretty"}}>
-            {step.metricPartner}
+          <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10}} className="bento-grid">
+            {futureVisionCards.map((c,i)=>(
+              <motion.div key={i} initial={{opacity:0,y:20}} animate={inView?{opacity:1,y:0}:{}} transition={{duration:0.55,ease:EASE,delay:i*0.04}} style={{background:"rgba(255,255,255,0.08)",border:"1px solid rgba(255,255,255,0.12)",borderRadius:18,padding:18,backdropFilter:"blur(14px)"}}>
+                <div style={{width:38,height:38,borderRadius:12,background:"var(--lime)",color:"var(--ink-1)",display:"flex",alignItems:"center",justifyContent:"center",marginBottom:14}}><Ico d={ICONS[c.icon]} size={20}/></div>
+                <div style={{fontSize:15,fontWeight:750,letterSpacing:"-.01em",marginBottom:7}}>{c.title}</div>
+                <div style={{fontSize:12.5,lineHeight:1.45,color:"rgba(255,255,255,0.64)"}}>{c.desc}</div>
+              </motion.div>
+            ))}
           </div>
         </div>
-        <div style={{padding:"22px 0 22px 24px",position:"relative"}} className="metric-cell-r">
-          <div style={{position:"absolute",left:24,top:22,bottom:22,width:2,background:R}}/>
-          <div style={{paddingLeft:14}}>
-            <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:12}}>
-              <span style={{width:5,height:5,background:R,borderRadius:1}}/>
-              <span style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:R,fontWeight:600}}>Ценность для Альфа-Банка</span>
-            </div>
-            <div style={{fontSize:16,color:D,lineHeight:1.4,letterSpacing:"-.01em",fontWeight:500,textWrap:"pretty"}}>
-              {step.metricBank}
-            </div>
-          </div>
-        </div>
-      </div>)}
+      </motion.div>
+    </section>
+  );
+}
+
+function BenefitsSection(){
+  return (
+    <section className="section" style={{maxWidth:1320, margin:"0 auto", padding:"30px 40px 70px"}}>
+      <BenefitGroup eyebrow="01 / Клиент" title="Преимущества для клиента" sub="Что получает покупатель авиакомпании" items={benefitsClient} accentMode={true}/>
+      <BenefitGroup eyebrow="02 / Авиакомпания" title="Преимущества для авиакомпании" sub="Что даёт партнёру встроенный кошелёк" items={benefitsPartner} accentMode={false}/>
+      <BenefitGroup eyebrow="03 / Альфа-Банк" title="Ценность для Альфа-Банка" sub="Стратегические эффекты партнёрского канала" items={benefitsBank} accentMode={true}/>
+    </section>
+  );
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+function Footer(){
+  return (
+    <footer style={{maxWidth:1320, margin:"0 auto", padding:"40px 40px 60px", borderTop:"1px solid var(--line-1)", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:16}}>
+      <div style={{display:"flex", alignItems:"center", gap:12}}>
+        <GAMark size={24} radius={6}/>
+        <span style={{fontSize:11, color:"var(--ink-3)", fontWeight:500, letterSpacing:"-0.005em"}}>Авиа Кошелёк · кошелёк для авиакомпаний · 2026</span>
       </div>
+      <span style={{fontSize:11, color:"var(--ink-4)", letterSpacing:"0.04em"}}>Услугу оказывает АО «Альфа-Банк»</span>
+    </footer>
+  );
+}
 
-      {/* nav */}
-      <div style={{display:"flex",gap:8,marginTop:32}}>
-        <button disabled={st===0} onClick={()=>go(st-1,-1)}
-          style={{display:"flex",alignItems:"center",gap:8,padding:"12px 20px",border:"1px solid "+G3,borderRadius:10,fontSize:13,fontWeight:600,color:st===0?G2:D,background:"#fff",cursor:st===0?"default":"pointer",transition:"all .18s",opacity:st===0?.5:1}}>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8.5 3L4.5 7l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-          Назад
-        </button>
-        <button disabled={st===sc.steps.length-1} onClick={()=>go(st+1,1)}
-          style={{display:"flex",alignItems:"center",gap:8,padding:"12px 22px",border:"none",borderRadius:10,fontSize:13,fontWeight:600,color:"#fff",background:st===sc.steps.length-1?G2:R,cursor:st===sc.steps.length-1?"default":"pointer",transition:"all .18s"}}>
-          Далее
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.5 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-        </button>
-      </div>
+/* ============================================================
+   APP
+   ============================================================ */
+function App(){
+  const [activeJourney, setActiveJourney] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
+  const [payMode, setPayMode] = useState("online");
+  const [showMetrics, setShowMetrics] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  useGlobalSpotlight();
+  useEffect(()=>{ setActiveStep(0); }, [activeJourney, payMode]);
+  useEffect(()=>{
+    const onScroll = ()=> setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive:true});
+    return ()=>window.removeEventListener('scroll', onScroll);
+  },[]);
+  return (
+    <div style={{minHeight:"100vh"}}>
+      <Navbar showMetrics={showMetrics} setShowMetrics={setShowMetrics} scrolled={scrolled}/>
+      <Hero activeJourney={activeJourney} setActiveJourney={setActiveJourney}/>
+      <CJMSection activeJourney={activeJourney} activeStep={activeStep} setActiveStep={setActiveStep} showMetrics={showMetrics} payMode={payMode} setPayMode={setPayMode}/>
+      <VisionSection/>
+      <BenefitsSection/>
+      <Footer/>
     </div>
-  </section>
-
-  {/* ============ BENEFITS ============ */}
-  {sm&&(
-  <section style={{marginTop:96}}>
-    <div style={{marginBottom:28}}>
-      <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:G1,fontWeight:600,marginBottom:10}}>01 / Партнёр</div>
-      <h3 style={{fontSize:"clamp(26px, 3vw, 36px)",fontWeight:700,letterSpacing:"-.025em",lineHeight:1.1,color:D,margin:"0 0 8px"}}>Преимущества для авиакомпании</h3>
-      <div style={{fontSize:14,color:G1,letterSpacing:"-.005em"}}>Что получает бизнес от интеграции Авиа Pay</div>
-    </div>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(3, minmax(0, 1fr))",borderTop:"1px solid "+G3}} className="benefits-grid">
-      {benefitsPartner.map((b,i)=>(
-        <div key={i} style={{padding:"26px 24px 28px",borderBottom:"1px solid "+G3,borderRight:(i%3!==2)?"1px solid "+G3:"none"}} className="benefit-cell">
-          <div style={{color:D,marginBottom:16,opacity:.85}}><Ico d={ICONS[b.icon]} size={24}/></div>
-          <div style={{fontSize:16,fontWeight:600,color:D,marginBottom:6,letterSpacing:"-.015em",lineHeight:1.2}}>{b.title}</div>
-          <div style={{fontSize:13,color:G1,lineHeight:1.5,letterSpacing:"-.005em"}}>{b.desc}</div>
-        </div>))}
-    </div>
-
-    <div style={{marginTop:56,marginBottom:28}}>
-      <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:".14em",color:R,fontWeight:600,marginBottom:10}}>02 / Альфа-Банк</div>
-      <h3 style={{fontSize:"clamp(26px, 3vw, 36px)",fontWeight:700,letterSpacing:"-.025em",lineHeight:1.1,color:D,margin:"0 0 8px"}}>Ценность для Альфа-Банка</h3>
-      <div style={{fontSize:14,color:G1,letterSpacing:"-.005em"}}>Стратегические эффекты от партнёрского канала авиалиний</div>
-    </div>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(3, minmax(0, 1fr))",borderTop:"1px solid "+G3}} className="benefits-grid">
-      {benefitsBank.map((b,i)=>(
-        <div key={i} style={{padding:"26px 24px 28px",borderBottom:"1px solid "+G3,borderRight:(i%3!==2)?"1px solid "+G3:"none",position:"relative"}} className="benefit-cell">
-          <div style={{color:R,marginBottom:16}}><Ico d={ICONS[b.icon]} size={24}/></div>
-          <div style={{fontSize:16,fontWeight:600,color:D,marginBottom:6,letterSpacing:"-.015em",lineHeight:1.2}}>{b.title}</div>
-          <div style={{fontSize:13,color:G1,lineHeight:1.5,letterSpacing:"-.005em"}}>{b.desc}</div>
-        </div>))}
-    </div>
-  </section>)}
-
-  {/* footer */}
-  <footer style={{marginTop:80,paddingTop:24,borderTop:"1px solid "+G3,display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}>
-    <div style={{display:"flex",alignItems:"center",gap:10}}>
-      <Mark size={22} radius={5} tone="ink"/>
-      <span style={{fontSize:11,color:G1,fontWeight:500,letterSpacing:"-.005em"}}>АО «Альфа-Банк» · xPlatform · Авиа Pay · 2026</span>
-    </div>
-    <span style={{fontSize:11,color:G2,letterSpacing:".02em"}}>v1.0 · концепт</span>
-  </footer>
-
-</main>
-
-{/* ============ RESPONSIVE ============ */}
-<style>{`
-@media (max-width: 1200px){
-  .hero-arc{opacity:.55;}
-}
-@media (max-width: 1024px){
-  .hero-grid{grid-template-columns: 1fr !important; gap: 20px !important; align-items: start !important;}
-  .hero-grid > div:last-child{padding-bottom: 0 !important;}
-}
-@media (max-width: 900px){
-  .work-grid{grid-template-columns: 1fr !important; gap: 36px !important;}
-  .swipe-hint{display: inline-flex !important;}
-  .benefits-grid{grid-template-columns: repeat(2, minmax(0, 1fr)) !important;}
-  .benefit-cell:nth-child(3n){border-right: 1px solid ${G3} !important;}
-  .benefit-cell:nth-child(2n){border-right: none !important;}
-}
-@media (max-width: 640px){
-  .hero-arc{display:none;}
-}
-@media (max-width: 720px){
-  header{padding: 22px 20px 28px !important;}
-  main{padding: 24px 20px 20px !important;}
-  .steps-row{display: flex !important; overflow-x: auto; gap: 8px !important; padding-bottom: 6px;}
-  .steps-row > button{flex: 0 0 130px;}
-  .metrics-grid{grid-template-columns: 1fr !important;}
-  .metric-cell-l{border-right: none !important; border-bottom: 1px solid ${G3} !important; padding: 20px 0 !important;}
-  .metric-cell-r{padding: 20px 0 20px 14px !important;}
-  .metric-cell-r > div:first-child{left: 0 !important;}
-  .metric-cell-r > div:last-child{padding-left: 16px !important;}
-  .benefits-grid{grid-template-columns: 1fr !important;}
-  .benefit-cell{border-right: none !important;}
-}
-@media (max-width: 480px){
-  h1{font-size: 44px !important;}
-}
-`}</style>
-
-</div>);
+  );
 }
 
-ReactDOM.render(<App/>,document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App/>);
 </script>
 </body>
 </html>
