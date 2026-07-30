@@ -1354,19 +1354,6 @@ function Hero({activeJourney, setActiveJourney}){
           </div>
         </motion.div>
       </div>
-      <motion.div initial={{opacity:0, y:16}} animate={{opacity:1, y:0}} transition={{duration:0.8, ease:EASE, delay:0.78}} style={{marginBottom:34}}>
-        <div className="eyebrow no-mark" style={{fontSize:10, letterSpacing:"0.16em", color:"var(--ink-3)", marginBottom:13, fontWeight:600}}>Для авиакомпаний</div>
-        <div style={{display:"flex", flexWrap:"wrap", gap:9}}>
-          {["S7 Airlines","Уральские авиалинии","NordStar","Победа","Азимут","и другие"].map((a,i,arr)=>{
-            const last = i === arr.length-1;
-            return (
-              <span key={i} style={{fontSize:12.5, fontWeight:500, color: last?"var(--ink-4)":"var(--ink-2)", padding:"8px 14px", border:"1px solid var(--line-2)", borderRadius:999, background: last?"transparent":"var(--surface-1)", display:"inline-flex", alignItems:"center", gap:8, letterSpacing:"-0.005em"}}>
-                {!last && <GAMark size={13} bg="transparent" flat={true} ink="#0C8FD6"/>}{a}
-              </span>
-            );
-          })}
-        </div>
-      </motion.div>
       <ScenarioTabs activeJourney={activeJourney} setActiveJourney={setActiveJourney}/>
     </section>
   );
